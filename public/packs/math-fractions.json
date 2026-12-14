@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 1,
+  "id": "math-fractions",
+  "version": "1.0.0",
+  "subject": "Mathematics",
+  "topic": "Adding and subtracting fractions",
+  "level": "Grades 4–6",
+  "locale": "en",
+  "description": "Understand what a fraction's parts mean, make equivalent fractions, find a common denominator, then add and subtract fractions with unlike denominators, including mixed numbers.",
+  "skills": [
+    {
+      "id": "fraction-meaning",
+      "name": "Understand and compare fractions",
+      "description": "Know that the denominator names how many equal parts the whole is cut into, so more parts means smaller parts, and use that to compare fractions."
+    },
+    {
+      "id": "equivalent-fractions",
+      "name": "Make equivalent fractions",
+      "description": "Rewrite a fraction with a new denominator without changing its value, by multiplying (or dividing) the numerator and the denominator by the same number."
+    },
+    {
+      "id": "common-denominator",
+      "name": "Find a common denominator",
+      "description": "Choose a denominator both fractions can share and rename both fractions, numerator and denominator, in that size of part."
+    },
+    {
+      "id": "add-subtract-unlike",
+      "name": "Add and subtract unlike fractions",
+      "description": "Add or subtract fractions with different denominators by renaming them as same-size parts, then simplify or write the result as a mixed number."
+    }
+  ],
+  "prerequisites": [
+    {
+      "skill": "equivalent-fractions",
+      "requires": ["fraction-meaning"],
+      "why": "To see that two fractions are equal, you need to know the denominator tells the size of the parts."
+    },
+    {
+      "skill": "common-denominator",
+      "requires": ["equivalent-fractions"],
+      "why": "Renaming fractions to a common denominator is making equivalent fractions on purpose."
+    },
+    {
+      "skill": "add-subtract-unlike",
+      "requires": ["common-denominator"],
+      "why": "You can only add or subtract parts once they are the same size, which means a common denominator."
+    }
+  ],
+  "questions": [
+    {
+      "id": "frac-mean-01",
+      "skills": ["fraction-meaning"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "A pizza is cut into equal slices. In the fraction [[frac 3 8]], what does the 8 tell you?",
+      "choices": [
+        { "id": "a", "text": "The pizza is cut into 8 equal slices." },
+        { "id": "b", "text": "8 slices were eaten." },
+        { "id": "c", "text": "Each slice is bigger than the slices in [[frac 3 4]] of the same pizza.", "misconception": "bigger-denominator-bigger" }
+      ],
+      "answer": "a",
+      "explanation": "The denominator, the bottom number, tells how many equal parts the whole is cut into. 3/8 means the pizza is cut into 8 equal slices and we are talking about 3 of them. Cutting into 8 slices makes each slice smaller than cutting into 4.",
+      "hint": "The bottom number counts the parts the whole is cut into. The top number counts the parts you have."
+    },
+    {
+      "id": "frac-mean-02",
+      "skills": ["fraction-meaning"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Two same-size chocolate bars. One is split equally among 3 friends, the other equally among 5 friends. Which is bigger: [[frac 1 3]] or [[frac 1 5]] of a bar?",
+      "choices": [
+        { "id": "a", "text": "[[frac 1 3]]" },
+        { "id": "b", "text": "[[frac 1 5]]", "misconception": "bigger-denominator-bigger" },
+        { "id": "c", "text": "They are the same size, because both are 1 piece." }
+      ],
+      "answer": "a",
+      "explanation": "Sharing a bar among 3 people gives bigger pieces than sharing it among 5. So 1/3 is bigger than 1/5. A bigger denominator means the whole is cut into more, smaller pieces.",
+      "hint": "Would you rather share a bar with 2 other friends or with 4 other friends?"
+    },
+    {
+      "id": "frac-mean-03",
+      "skills": ["fraction-meaning"],
+      "difficulty": 1,
+      "kind": "short",
+      "prompt": "Which is bigger, [[frac 1 4]] or [[frac 1 10]]? Type the bigger fraction, like 1/2.",
+      "accept": ["1/4"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["1/10"], "misconception": "bigger-denominator-bigger" }
+      ],
+      "explanation": "1/4 means one of 4 equal parts; 1/10 means one of 10 equal parts. Cutting the same whole into 10 parts makes each part smaller, so 1/4 is bigger.",
+      "hint": "Picture one strip cut into 4 pieces and an identical strip cut into 10 pieces."
+    },
+    {
+      "id": "frac-mean-04",
+      "skills": ["fraction-meaning"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Put these in order from smallest to largest: [[frac 1 2]], [[frac 1 8]], [[frac 1 4]].",
+      "choices": [
+        { "id": "a", "text": "[[frac 1 8]], [[frac 1 4]], [[frac 1 2]]" },
+        { "id": "b", "text": "[[frac 1 2]], [[frac 1 4]], [[frac 1 8]]", "misconception": "bigger-denominator-bigger" },
+        { "id": "c", "text": "[[frac 1 4]], [[frac 1 2]], [[frac 1 8]]" }
+      ],
+      "answer": "a",
+      "explanation": "All three are one piece. The more pieces the whole is cut into, the smaller each piece. Eighths are smallest, then quarters, then halves: 1/8, 1/4, 1/2.",
+      "hint": "Each fraction is 1 piece. Which whole is cut into the most pieces?"
+    },
+    {
+      "id": "frac-mean-05",
+      "skills": ["fraction-meaning"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Which is greater: [[frac 3 4]] or [[frac 3 8]]?",
+      "choices": [
+        { "id": "a", "text": "[[frac 3 4]]" },
+        { "id": "b", "text": "[[frac 3 8]]", "misconception": "bigger-denominator-bigger" },
+        { "id": "c", "text": "They are equal, because both have 3 parts." }
+      ],
+      "answer": "a",
+      "explanation": "Both fractions have 3 parts, but quarters are bigger parts than eighths. Three quarters is more than three eighths. In fact 3/4 is the same as 6/8.",
+      "hint": "Both have 3 pieces. Which pieces are bigger, quarters or eighths?"
+    },
+    {
+      "id": "frac-mean-06",
+      "skills": ["fraction-meaning"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "Maya ate [[frac 2 5]] of a cake. Leo ate [[frac 2 3]] of a cake the same size. Type the fraction eaten by the person who ate more.",
+      "accept": ["2/3"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["2/5"], "misconception": "bigger-denominator-bigger" }
+      ],
+      "explanation": "Both ate 2 pieces. Leo's cake was cut into 3 pieces and Maya's into 5, so Leo's pieces were bigger. Leo ate more: 2/3.",
+      "hint": "Same number of pieces each. Whose pieces were bigger?"
+    },
+    {
+      "id": "frac-mean-07",
+      "skills": ["fraction-meaning"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Which is greater: [[frac 2 3]] or [[frac 3 5]]?",
+      "choices": [
+        { "id": "a", "text": "[[frac 2 3]]" },
+        { "id": "b", "text": "[[frac 3 5]]", "misconception": "bigger-denominator-bigger" },
+        { "id": "c", "text": "They are equal." }
+      ],
+      "answer": "a",
+      "explanation": "Bigger numbers do not make a bigger fraction. Rename both as fifteenths: 2/3 is 10/15 and 3/5 is 9/15. Ten fifteenths is more than nine fifteenths, so 2/3 is greater.",
+      "hint": "Try renaming both as fifteenths, or ask how far each is from one whole."
+    },
+    {
+      "id": "frac-equiv-01",
+      "skills": ["equivalent-fractions"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Which fraction is equal to [[frac 1 2]]?",
+      "choices": [
+        { "id": "a", "text": "[[frac 2 4]]" },
+        { "id": "b", "text": "[[frac 1 4]]", "misconception": "unequal-scaling" },
+        { "id": "c", "text": "[[frac 2 3]]", "misconception": "unequal-scaling" }
+      ],
+      "answer": "a",
+      "explanation": "Cut each half into 2 equal pieces: now there are 4 pieces in the whole and the half covers 2 of them. 1/2 equals 2/4, because the top and bottom were both multiplied by 2.",
+      "hint": "If you cut every piece into 2, what happens to the number of shaded pieces?"
+    },
+    {
+      "id": "frac-equiv-02",
+      "skills": ["equivalent-fractions"],
+      "difficulty": 1,
+      "kind": "short",
+      "prompt": "How many sixths are equal to [[frac 1 3]]? Type a whole number.",
+      "accept": ["2"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["1"], "misconception": "unequal-scaling" },
+        { "answers": ["4"], "misconception": "unequal-scaling" }
+      ],
+      "explanation": "To turn thirds into sixths, cut every third into 2 pieces. The denominator goes from 3 to 6, and the one shaded third becomes 2 shaded sixths. So 1/3 = 2/6.",
+      "hint": "What do you multiply 3 by to get 6? Do the same to the top."
+    },
+    {
+      "id": "frac-equiv-03",
+      "skills": ["equivalent-fractions"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Which fraction is equal to [[frac 3 4]]?",
+      "choices": [
+        { "id": "a", "text": "[[frac 6 8]]" },
+        { "id": "b", "text": "[[frac 3 8]]", "misconception": "unequal-scaling" },
+        { "id": "c", "text": "[[frac 5 6]]", "misconception": "unequal-scaling" },
+        { "id": "d", "text": "[[frac 6 4]]", "misconception": "unequal-scaling" }
+      ],
+      "answer": "a",
+      "explanation": "Multiply the top and the bottom by the same number. 3 times 2 is 6 and 4 times 2 is 8, so 3/4 = 6/8. Changing only one number, or adding 2 to both, changes the size of the fraction.",
+      "hint": "Whatever you multiply the bottom by, you must multiply the top by too."
+    },
+    {
+      "id": "frac-equiv-04",
+      "skills": ["equivalent-fractions"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "How many fifteenths are equal to [[frac 2 5]]? Type a whole number.",
+      "accept": ["6"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["2"], "misconception": "unequal-scaling" },
+        { "answers": ["12"], "misconception": "unequal-scaling" }
+      ],
+      "explanation": "5 times 3 is 15, so each fifth is cut into 3 pieces. The 2 fifths become 2 times 3, which is 6 fifteenths. So 2/5 = 6/15.",
+      "hint": "5 times what makes 15? Multiply the 2 by the same number."
+    },
+    {
+      "id": "frac-equiv-05",
+      "skills": ["equivalent-fractions"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Jo says [[frac 3 5]] = [[frac 6 8]] because she added 3 to the top and 3 to the bottom. Is she right?",
+      "choices": [
+        { "id": "a", "text": "No. You must multiply the top and bottom by the same number, so [[frac 3 5]] = [[frac 6 10]]." },
+        { "id": "b", "text": "Yes. Doing the same thing to the top and the bottom always keeps a fraction equal.", "misconception": "unequal-scaling" },
+        { "id": "c", "text": "Yes. [[frac 6 8]] has bigger numbers, so it is just a bigger way to write it.", "misconception": "bigger-denominator-bigger" }
+      ],
+      "answer": "a",
+      "explanation": "Adding the same number to top and bottom changes the value: 3/5 is 0.6 but 6/8 is 0.75. Multiplying top and bottom by the same number keeps it equal, because it just cuts every piece into the same number of smaller pieces. 3/5 = 6/10.",
+      "hint": "Check with a picture: is 6 out of 8 the same amount as 3 out of 5?"
+    },
+    {
+      "id": "frac-equiv-06",
+      "skills": ["equivalent-fractions"],
+      "difficulty": 3,
+      "kind": "short",
+      "prompt": "Simplify [[frac 12 18]] into thirds. How many thirds is it? Type a whole number.",
+      "accept": ["2"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["12"], "misconception": "unequal-scaling" },
+        { "answers": ["4"], "misconception": "unequal-scaling" }
+      ],
+      "explanation": "18 divided by 6 is 3, so divide the top by 6 too: 12 divided by 6 is 2. 12/18 = 2/3. Dividing top and bottom by the same number keeps the fraction the same size.",
+      "hint": "What do you divide 18 by to get 3? Divide 12 by the same number."
+    },
+    {
+      "id": "frac-equiv-07",
+      "skills": ["equivalent-fractions"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Which pair shows two equal fractions?",
+      "choices": [
+        { "id": "a", "text": "[[frac 4 10]] and [[frac 6 15]]" },
+        { "id": "b", "text": "[[frac 4 10]] and [[frac 5 11]]", "misconception": "unequal-scaling" },
+        { "id": "c", "text": "[[frac 3 4]] and [[frac 3 8]]", "misconception": "unequal-scaling" },
+        { "id": "d", "text": "[[frac 2 3]] and [[frac 3 2]]" }
+      ],
+      "answer": "a",
+      "explanation": "4/10 simplifies to 2/5 (divide top and bottom by 2), and 6/15 simplifies to 2/5 (divide top and bottom by 3). Both equal 2/5. Adding 1 to top and bottom, or changing only the bottom, makes a different fraction.",
+      "hint": "Simplify each fraction as far as it will go and compare."
+    },
+    {
+      "id": "frac-common-01",
+      "skills": ["common-denominator"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Which number works as a common denominator for [[frac 1 2]] and [[frac 1 4]]?",
+      "choices": [
+        { "id": "a", "text": "4" },
+        { "id": "b", "text": "6", "misconception": "add-across" },
+        { "id": "c", "text": "2", "misconception": "keep-one-denominator" }
+      ],
+      "answer": "a",
+      "explanation": "A common denominator must be a number both 2 and 4 divide into. Halves can be cut into quarters, so 4 works: 1/2 = 2/4. Adding the denominators gives 6, which quarters cannot be renamed into. Quarters cannot be written as halves either, so 2 does not work.",
+      "hint": "Can halves be cut into quarters? Can quarters be grouped into halves exactly?"
+    },
+    {
+      "id": "frac-common-02",
+      "skills": ["common-denominator"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "To add [[frac 1 3]] and [[frac 1 6]], Aisha rewrites both as sixths. What is [[frac 1 3]] written in sixths?",
+      "choices": [
+        { "id": "a", "text": "[[frac 2 6]]" },
+        { "id": "b", "text": "[[frac 1 6]]", "misconception": "numerator-not-renamed" },
+        { "id": "c", "text": "[[frac 4 6]]", "misconception": "unequal-scaling" }
+      ],
+      "answer": "a",
+      "explanation": "Each third is cut into 2 sixths, so the denominator doubles from 3 to 6 and the numerator doubles from 1 to 2. 1/3 = 2/6.",
+      "hint": "The bottom was multiplied by 2. What must happen to the top?"
+    },
+    {
+      "id": "frac-common-03",
+      "skills": ["common-denominator"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "What is the smallest common denominator for [[frac 1 4]] and [[frac 1 6]]? Type a whole number.",
+      "accept": ["12"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["10"], "misconception": "add-across" },
+        { "answers": ["6", "4"], "misconception": "keep-one-denominator" }
+      ],
+      "explanation": "List multiples of 4: 4, 8, 12, 16. Multiples of 6: 6, 12, 18. The first number in both lists is 12, so 12 is the smallest common denominator. 24 also works but is not the smallest.",
+      "hint": "Count by 4s and by 6s. Where do the lists first meet?"
+    },
+    {
+      "id": "frac-common-04",
+      "skills": ["common-denominator"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Rewrite [[frac 2 3]] and [[frac 1 4]] with the common denominator 12.",
+      "choices": [
+        { "id": "a", "text": "[[frac 8 12]] and [[frac 3 12]]" },
+        { "id": "b", "text": "[[frac 2 12]] and [[frac 1 12]]", "misconception": "numerator-not-renamed" },
+        { "id": "c", "text": "[[frac 11 12]] and [[frac 9 12]]", "misconception": "unequal-scaling" }
+      ],
+      "answer": "a",
+      "explanation": "3 times 4 is 12, so multiply the top of 2/3 by 4 too: 8/12. 4 times 3 is 12, so multiply the top of 1/4 by 3 too: 3/12.",
+      "hint": "For each fraction, what did you multiply the bottom by to reach 12? Multiply the top by the same number."
+    },
+    {
+      "id": "frac-common-05",
+      "skills": ["common-denominator"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "To work out [[frac 1 2]] + [[frac 3 8]], you first rename [[frac 1 2]] as eighths. How many eighths is [[frac 1 2]]? Type a whole number.",
+      "accept": ["4"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["1"], "misconception": "numerator-not-renamed" },
+        { "answers": ["7"], "misconception": "unequal-scaling" }
+      ],
+      "explanation": "2 times 4 is 8, so each half is cut into 4 eighths. One half becomes 1 times 4, which is 4 eighths. So 1/2 = 4/8.",
+      "hint": "How many eighths fit in one half of a strip?"
+    },
+    {
+      "id": "frac-common-06",
+      "skills": ["common-denominator"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Which shows [[frac 3 5]] and [[frac 1 2]] correctly rewritten with a common denominator?",
+      "choices": [
+        { "id": "a", "text": "[[frac 6 10]] and [[frac 5 10]]" },
+        { "id": "b", "text": "[[frac 3 10]] and [[frac 1 10]]", "misconception": "numerator-not-renamed" },
+        { "id": "c", "text": "[[frac 3 5]] and [[frac 1 5]]", "misconception": "keep-one-denominator" },
+        { "id": "d", "text": "[[frac 8 10]] and [[frac 9 10]]", "misconception": "unequal-scaling" }
+      ],
+      "answer": "a",
+      "explanation": "10 is a multiple of both 5 and 2. 3/5: 5 times 2 is 10, so 3 times 2 is 6, giving 6/10. 1/2: 2 times 5 is 10, so 1 times 5 is 5, giving 5/10.",
+      "hint": "Find a number both 5 and 2 go into, then rename the top and bottom of each fraction."
+    },
+    {
+      "id": "frac-common-07",
+      "skills": ["common-denominator"],
+      "difficulty": 3,
+      "kind": "short",
+      "prompt": "To compare [[frac 5 6]] and [[frac 7 9]], rename both as eighteenths. How many eighteenths is [[frac 5 6]]? Type a whole number.",
+      "accept": ["15"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["5"], "misconception": "numerator-not-renamed" },
+        { "answers": ["17"], "misconception": "unequal-scaling" }
+      ],
+      "explanation": "6 times 3 is 18, so multiply the top by 3 too: 5 times 3 is 15. 5/6 = 15/18. For comparison, 7/9 = 14/18, so 5/6 is the bigger fraction.",
+      "hint": "6 times what makes 18?"
+    },
+    {
+      "id": "frac-add-01",
+      "skills": ["add-subtract-unlike"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "What is [[frac 1 2]] + [[frac 1 4]]?",
+      "choices": [
+        { "id": "a", "text": "[[frac 3 4]]" },
+        { "id": "b", "text": "[[frac 2 6]]", "misconception": "add-across" },
+        { "id": "c", "text": "[[frac 2 4]]", "misconception": "keep-one-denominator" }
+      ],
+      "answer": "a",
+      "explanation": "Rename the half as quarters: 1/2 = 2/4. Then 2 quarters plus 1 quarter is 3 quarters, 3/4. The denominator stays 4 because it names the size of the pieces.",
+      "hint": "How many quarters are in one half?"
+    },
+    {
+      "id": "frac-add-02",
+      "skills": ["add-subtract-unlike"],
+      "difficulty": 1,
+      "kind": "short",
+      "prompt": "Work out [[frac 1 3]] + [[frac 1 6]]. Type your answer as a fraction, like 3/5.",
+      "accept": ["1/2"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["2/9"], "misconception": "add-across" },
+        { "answers": ["2/6"], "misconception": "numerator-not-renamed" },
+        { "answers": ["2/3"], "misconception": "keep-one-denominator" }
+      ],
+      "explanation": "Rename 1/3 as sixths: 1/3 = 2/6. Then 2 sixths plus 1 sixth is 3 sixths, 3/6, which simplifies to 1/2.",
+      "hint": "How many sixths are in one third?"
+    },
+    {
+      "id": "frac-add-03",
+      "skills": ["add-subtract-unlike"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "What is [[frac 2 3]] + [[frac 1 4]]?",
+      "choices": [
+        { "id": "a", "text": "[[frac 11 12]]" },
+        { "id": "b", "text": "[[frac 3 7]]", "misconception": "add-across" },
+        { "id": "c", "text": "[[frac 3 12]]", "misconception": "numerator-not-renamed" },
+        { "id": "d", "text": "[[frac 3 4]]", "misconception": "keep-one-denominator" }
+      ],
+      "answer": "a",
+      "explanation": "Use twelfths: 2/3 = 8/12 and 1/4 = 3/12. Eight twelfths plus three twelfths is eleven twelfths, 11/12.",
+      "hint": "Rename both fractions as twelfths first, top and bottom."
+    },
+    {
+      "id": "frac-add-04",
+      "skills": ["add-subtract-unlike"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "Work out [[frac 3 4]] − [[frac 1 3]]. Type your answer as a fraction.",
+      "accept": ["5/12"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["2/1", "2"], "misconception": "add-across" },
+        { "answers": ["2/12"], "misconception": "numerator-not-renamed" },
+        { "answers": ["2/4", "2/3"], "misconception": "keep-one-denominator" }
+      ],
+      "explanation": "Use twelfths: 3/4 = 9/12 and 1/3 = 4/12. Nine twelfths take away four twelfths leaves five twelfths, 5/12.",
+      "hint": "What denominator can both quarters and thirds be renamed into?"
+    },
+    {
+      "id": "frac-add-05",
+      "skills": ["add-subtract-unlike"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "What is [[frac 5 6]] − [[frac 1 2]]?",
+      "choices": [
+        { "id": "a", "text": "[[frac 1 3]]" },
+        { "id": "b", "text": "[[frac 4 4]]", "misconception": "add-across" },
+        { "id": "c", "text": "[[frac 4 6]]", "misconception": "keep-one-denominator" }
+      ],
+      "answer": "a",
+      "explanation": "Rename the half as sixths: 1/2 = 3/6. Five sixths take away three sixths is two sixths, 2/6, which simplifies to 1/3.",
+      "hint": "How many sixths are in one half?"
+    },
+    {
+      "id": "frac-add-06",
+      "skills": ["add-subtract-unlike"],
+      "difficulty": 3,
+      "kind": "short",
+      "prompt": "Work out [[frac 3 4]] + [[frac 2 3]]. Type a fraction or a mixed number, like 1 1/2.",
+      "accept": ["17/12", "1 5/12"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["5/7"], "misconception": "add-across" },
+        { "answers": ["5/12"], "misconception": "numerator-not-renamed" },
+        { "answers": ["5/4", "1 1/4", "5/3", "1 2/3"], "misconception": "keep-one-denominator" }
+      ],
+      "explanation": "Use twelfths: 3/4 = 9/12 and 2/3 = 8/12. Nine twelfths plus eight twelfths is seventeen twelfths, 17/12. Twelve twelfths make one whole, so this is 1 and 5/12.",
+      "hint": "Rename both as twelfths, add, then see if you have more than one whole."
+    },
+    {
+      "id": "frac-add-07",
+      "skills": ["add-subtract-unlike"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "What is 1 [[frac 1 2]] + 2 [[frac 1 3]]?",
+      "choices": [
+        { "id": "a", "text": "3 [[frac 5 6]]" },
+        { "id": "b", "text": "3 [[frac 2 5]]", "misconception": "add-across" },
+        { "id": "c", "text": "3 [[frac 2 6]]", "misconception": "numerator-not-renamed" },
+        { "id": "d", "text": "3 [[frac 2 3]]", "misconception": "keep-one-denominator" }
+      ],
+      "answer": "a",
+      "explanation": "Add the wholes: 1 plus 2 is 3. Add the fractions using sixths: 1/2 = 3/6 and 1/3 = 2/6, so 3/6 plus 2/6 is 5/6. Together that is 3 and 5/6.",
+      "hint": "Add the whole numbers, then add the fractions after renaming them as sixths."
+    }
+  ],
+  "transferQuestions": [
+    {
+      "id": "frac-transfer-01",
+      "skills": ["fraction-meaning"],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "Number line instead of shapes or sharing; asks about distance to 1.",
+      "prompt": "On a number line from 0 to 1, point A is at [[frac 1 3]] and point B is at [[frac 1 6]]. Which point is closer to 1?",
+      "choices": [
+        { "id": "a", "text": "Point A" },
+        { "id": "b", "text": "Point B", "misconception": "bigger-denominator-bigger" },
+        { "id": "c", "text": "They are the same distance from 1." }
+      ],
+      "answer": "a",
+      "explanation": "1/3 is bigger than 1/6, because thirds are bigger pieces than sixths. The bigger number sits further along the line, closer to 1. In sixths, A is at 2/6 and B is at 1/6.",
+      "hint": "Which is bigger, a third or a sixth? Bigger numbers sit further right."
+    },
+    {
+      "id": "frac-transfer-02",
+      "skills": ["equivalent-fractions"],
+      "difficulty": 2,
+      "kind": "short",
+      "context": "Recipe measuring with a different-size measuring cup.",
+      "prompt": "A pancake recipe needs [[frac 3 4]] cup of milk. Your only measuring scoop holds [[frac 1 8]] cup. How many scoops of milk do you need? Type a whole number.",
+      "accept": ["6"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["3"], "misconception": "unequal-scaling" },
+        { "answers": ["7"], "misconception": "unequal-scaling" }
+      ],
+      "explanation": "Each quarter cup is 2 eighth-cups, because 4 times 2 is 8. Three quarters is 3 times 2, which is 6 eighths. So 3/4 cup = 6/8 cup, which is 6 scoops.",
+      "hint": "How many eighth-cup scoops make one quarter cup?"
+    },
+    {
+      "id": "frac-transfer-03",
+      "skills": ["common-denominator", "fraction-meaning"],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "Comparing lengths of wood in a woodwork setting.",
+      "prompt": "In woodwork class you have two boards. One is [[frac 5 8]] metre long and the other is [[frac 3 4]] metre long. Which board is longer?",
+      "choices": [
+        { "id": "a", "text": "The [[frac 3 4]] metre board" },
+        { "id": "b", "text": "The [[frac 5 8]] metre board", "misconception": "bigger-denominator-bigger" },
+        { "id": "c", "text": "They are the same length." }
+      ],
+      "answer": "a",
+      "explanation": "Rename 3/4 as eighths: 3/4 = 6/8. Six eighths is more than five eighths, so the 3/4 metre board is longer by 1/8 metre.",
+      "hint": "Write both lengths in eighths of a metre."
+    },
+    {
+      "id": "frac-transfer-04",
+      "skills": ["add-subtract-unlike"],
+      "difficulty": 2,
+      "kind": "short",
+      "context": "Fractions of an hour, answered in minutes.",
+      "prompt": "Ravi reads for [[frac 1 2]] hour before school and [[frac 1 3]] hour after school. How many minutes does he read altogether? Type a whole number of minutes.",
+      "accept": ["50"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["24"], "misconception": "add-across" },
+        { "answers": ["20"], "misconception": "numerator-not-renamed" },
+        { "answers": ["40", "60"], "misconception": "keep-one-denominator" }
+      ],
+      "explanation": "Half an hour is 30 minutes and a third of an hour is 20 minutes, so together he reads 50 minutes. With fractions: 1/2 = 3/6 and 1/3 = 2/6, so 3/6 plus 2/6 is 5/6 of an hour, and 5/6 of 60 minutes is 50 minutes.",
+      "hint": "Minutes are a common unit: how many minutes in half an hour, and in a third of an hour?"
+    },
+    {
+      "id": "frac-transfer-05",
+      "skills": ["common-denominator", "add-subtract-unlike"],
+      "difficulty": 3,
+      "kind": "choice",
+      "context": "Combines a comparison with an addition in a walking-distance story.",
+      "prompt": "Lena walked [[frac 2 3]] km on Monday and [[frac 3 4]] km on Tuesday. On which day did she walk further, and how far did she walk in total?",
+      "choices": [
+        { "id": "a", "text": "Tuesday; 1 [[frac 5 12]] km in total" },
+        { "id": "b", "text": "Tuesday; [[frac 5 7]] km in total", "misconception": "add-across" },
+        { "id": "c", "text": "Tuesday; [[frac 5 12]] km in total", "misconception": "numerator-not-renamed" },
+        { "id": "d", "text": "Monday; 1 [[frac 5 12]] km in total" }
+      ],
+      "answer": "a",
+      "explanation": "Use twelfths: 2/3 = 8/12 and 3/4 = 9/12. Nine twelfths is more, so Tuesday was further. The total is 8/12 plus 9/12, which is 17/12, or 1 and 5/12 km.",
+      "hint": "Rename both distances as twelfths. That lets you compare and add."
+    },
+    {
+      "id": "frac-transfer-06",
+      "skills": ["add-subtract-unlike"],
+      "difficulty": 3,
+      "kind": "short",
+      "context": "Moving along a ruler, a number line in inches.",
+      "prompt": "A beetle sits at the [[frac 3 8]] inch mark on a ruler. It crawls [[frac 1 2]] inch further along. At which mark does it stop? Type a fraction.",
+      "accept": ["7/8"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["4/10", "2/5"], "misconception": "add-across" },
+        { "answers": ["4/8"], "misconception": "numerator-not-renamed" },
+        { "answers": ["4/2", "2"], "misconception": "keep-one-denominator" }
+      ],
+      "explanation": "Half an inch is 4 eighths of an inch. Starting at 3 eighths and moving 4 eighths more lands on 7 eighths: 3/8 plus 4/8 is 7/8 inch.",
+      "hint": "Ruler marks are in eighths. How many eighths make half an inch?"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "add-across",
+      "label": "Adds (or subtracts) the tops and the bottoms",
+      "description": "Treats a fraction as two separate whole numbers, so 1/2 + 1/3 becomes 2/5, or uses the sum of the denominators as the common denominator.",
+      "skills": ["add-subtract-unlike", "common-denominator"],
+      "intervention": "i-same-size-pieces",
+      "prerequisiteGap": "fraction-meaning"
+    },
+    {
+      "id": "bigger-denominator-bigger",
+      "label": "Thinks bigger numbers mean a bigger fraction",
+      "description": "Reads the denominator like a whole number, so believes 1/8 is bigger than 1/4, or that a fraction written with bigger numbers is bigger.",
+      "skills": ["fraction-meaning"],
+      "intervention": "i-more-parts-smaller"
+    },
+    {
+      "id": "unequal-scaling",
+      "label": "Changes the top and bottom differently",
+      "description": "When making an equivalent fraction, multiplies only the denominator (1/2 becomes 1/4), or adds the same number to the top and bottom (1/2 becomes 2/3), which changes the fraction's value.",
+      "skills": ["equivalent-fractions", "common-denominator"],
+      "intervention": "i-cut-every-piece",
+      "prerequisiteGap": "fraction-meaning"
+    },
+    {
+      "id": "keep-one-denominator",
+      "label": "Keeps one of the original denominators",
+      "description": "Uses one of the fractions' own denominators without renaming the other fraction, so 1/2 + 1/4 becomes 2/4 and 2/3 + 1/4 becomes 3/4.",
+      "skills": ["add-subtract-unlike", "common-denominator"],
+      "intervention": "i-rename-both",
+      "prerequisiteGap": "common-denominator"
+    },
+    {
+      "id": "numerator-not-renamed",
+      "label": "Renames the denominator but not the numerator",
+      "description": "Changes both fractions to the common denominator but keeps the old numerators, so 2/3 + 1/4 becomes 2/12 + 1/12 = 3/12.",
+      "skills": ["common-denominator", "add-subtract-unlike"],
+      "intervention": "i-rename-numerator",
+      "prerequisiteGap": "equivalent-fractions"
+    }
+  ],
+  "interventions": [
+    {
+      "id": "i-same-size-pieces",
+      "title": "Same-size pieces first",
+      "steps": [
+        "Picture two paper strips the same length. Shade 1/2 of the first strip and 1/3 of the second.",
+        "Are the shaded pieces the same size? No: a half is bigger than a third, so you cannot just count them together.",
+        "Cut both strips into sixths. The half covers 3 sixths, and the third covers 2 sixths.",
+        "Now the pieces match. 3 sixths plus 2 sixths is 5 sixths, so 1/2 + 1/3 = 5/6.",
+        "The denominator stays 6: it is the name of the piece size, like 'sixths', not something to add."
+      ],
+      "workedExample": "1/4 + 1/2: rename 1/2 as 2/4. Then 1 quarter + 2 quarters = 3 quarters, so the answer is 3/4, not 2/6.",
+      "tryIt": { "prompt": "Work out 1/2 + 1/4 by renaming the half as quarters.", "accept": ["3/4", "3 quarters", "three quarters"] },
+      "reteach": "Draw two equal bars on the board, one showing 1/2 and one showing 1/3 shaded. Ask: 'If 1/2 + 1/3 were 2/5, the answer would be less than 1/2. Can adding something make it smaller?' Have pupils fold paper strips into halves and thirds, then refold both into sixths and count shaded sixths. Finish with three quick board examples where pupils say 'same-size pieces first' before adding."
+    },
+    {
+      "id": "i-more-parts-smaller",
+      "title": "More parts means smaller parts",
+      "steps": [
+        "Picture three paper strips the same length.",
+        "Fold the first into 2 equal parts, the second into 4, the third into 8.",
+        "Put one part from each strip side by side. The half is longest, then the quarter, then the eighth is shortest.",
+        "The denominator counts how many parts the whole is split into. More parts means each part is smaller.",
+        "So 1/8 is smaller than 1/4, even though 8 is bigger than 4."
+      ],
+      "workedExample": "Compare 1/3 and 1/5: a bar shared by 3 people gives bigger pieces than the same bar shared by 5. So 1/3 > 1/5.",
+      "tryIt": { "prompt": "Which is bigger, 1/6 or 1/3?", "accept": ["1/3", "one third", "a third"] },
+      "reteach": "Give each pupil three equal strips of paper. Fold them into halves, quarters and eighths and label one part of each. Line the parts up under a fraction wall drawn on the board. Ask pupils to complete the sentence 'The bigger the denominator, the ___ the piece' and then sort five unit fractions (1/2, 1/3, 1/5, 1/8, 1/10) from smallest to largest on the board."
+    },
+    {
+      "id": "i-cut-every-piece",
+      "title": "Cut every piece the same way",
+      "steps": [
+        "Picture a bar cut into 2 equal parts with 1 part shaded. That is 1/2.",
+        "Now cut every part into 3 smaller pieces. The bar has 2 times 3, which is 6 pieces.",
+        "The shaded part was also cut into 3, so 1 times 3, which is 3 pieces are shaded.",
+        "The shaded amount did not change, so 1/2 = 3/6. Both the top and the bottom were multiplied by 3.",
+        "If you change only the bottom, or add instead of multiply, the shaded amount changes and the fraction is no longer equal."
+      ],
+      "workedExample": "2/3 as twelfths: 3 times 4 is 12, so cut each third into 4 pieces. The 2 shaded thirds become 2 times 4, which is 8 pieces. 2/3 = 8/12.",
+      "tryIt": { "prompt": "Write 3/4 as eighths. How many eighths?", "accept": ["6", "6/8", "six"] },
+      "reteach": "On the board, draw a rectangle split into 4 columns with 3 shaded (3/4). Draw one horizontal line across the whole rectangle and ask pupils to count all pieces and shaded pieces (8 and 6). Repeat with two lines (12 and 9). Then show the claim '1/2 = 2/3 because I added 1 to both' and have pupils draw both fractions on paper to see they are different sizes."
+    },
+    {
+      "id": "i-rename-both",
+      "title": "Both fractions must match",
+      "steps": [
+        "Picture 2/3 of a bar and 1/4 of an identical bar. Thirds and quarters are different sizes.",
+        "You cannot call both of them quarters: thirds are not quarters, so keeping the 4 is not fair to the 2/3.",
+        "Find a piece size both can be cut into. Count by 3s and by 4s: 12 appears in both lists.",
+        "Cut both bars into twelfths. 2/3 becomes 8/12 and 1/4 becomes 3/12.",
+        "Now both are twelfths, so add: 8 twelfths + 3 twelfths = 11 twelfths, 11/12."
+      ],
+      "workedExample": "1/2 + 1/4: quarters work for both, but the half must also be renamed. 1/2 = 2/4, so 2/4 + 1/4 = 3/4, not 2/4.",
+      "tryIt": { "prompt": "Rename both fractions in 1/3 + 1/2 as sixths, then add.", "accept": ["5/6", "5 sixths", "five sixths"] },
+      "reteach": "Write 1/2 + 1/4 = 2/4 on the board and ask pupils to test it with paper: fold one strip into halves and one into quarters, shade, and lay them end to end. They will see more than half a strip is shaded, so 2/4 (a half) is too small. Then practise a 'list the multiples' routine on the board for three pairs of denominators (3 and 4, 2 and 5, 4 and 6) before adding."
+    },
+    {
+      "id": "i-rename-numerator",
+      "title": "The top changes too",
+      "steps": [
+        "Picture 2/3 of a bar: 3 parts, 2 shaded.",
+        "To make twelfths, cut every part into 4 pieces. Now there are 12 pieces.",
+        "Each of the 2 shaded parts was also cut into 4, so 8 pieces are shaded, not 2.",
+        "So 2/3 = 8/12. Whatever you multiply the bottom by, you multiply the top by.",
+        "Check: 2/12 would be a tiny sliver, much less than 2/3 of the bar."
+      ],
+      "workedExample": "1/4 as twelfths: 4 times 3 is 12, so 1 times 3 is 3. 1/4 = 3/12, not 1/12.",
+      "tryIt": { "prompt": "Write 3/5 as tenths. How many tenths?", "accept": ["6", "6/10", "six"] },
+      "reteach": "Draw a pizza on the board cut into 3 slices with 2 shaded. Ask pupils to cut every slice into 4 on their own paper drawing and count the shaded pieces aloud. Write 2/3 = ?/12 and fill in 8 together, then show the wrong version 2/12 and have pupils shade it to see it is much smaller. Practise four quick rename-the-top questions on mini whiteboards or scrap paper, saying 'times the top, times the bottom' each time."
+    }
+  ],
+  "accessibilityNotes": [
+    "All fractions use [[frac]] markup so they are rendered as MathML and read aloud as 'a over b'.",
+    "No question depends on a picture: area and bar models are described in words in prompts, explanations and interventions.",
+    "Typed answers accept fractions (3/4), mixed numbers (1 1/2) and decimals, compared by value.",
+    "Paper-strip and folding activities in the teacher reteach notes can be done by touch, and a learner can describe or count pieces aloud instead of shading."
+  ]
+}

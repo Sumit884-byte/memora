@@ -1,0 +1,679 @@
+{
+  "schemaVersion": 1,
+  "id": "spanish-basics",
+  "version": "1.0.0",
+  "subject": "Language learning",
+  "topic": "Spanish for beginners: articles, gender agreement and ser vs estar",
+  "level": "Beginner (A1)",
+  "locale": "en",
+  "description": "Everyday Spanish words, el/la/un/una, making adjectives match their nouns, and choosing between ser and estar. Instructions are in English.",
+  "skills": [
+    { "id": "core-vocab", "name": "Core vocabulary", "description": "Recognise everyday Spanish nouns and adjectives, including words that look like English but mean something else." },
+    { "id": "gender-articles", "name": "Noun gender and articles", "description": "Choose el, la, los, las, un or una to match a noun's gender and number, including common exceptions such as el día and la mano." },
+    { "id": "adjective-agreement", "name": "Adjective agreement", "description": "Make an adjective match the noun it describes in gender and number, and place it after the noun." },
+    { "id": "ser-estar", "name": "Ser vs estar", "description": "Use ser for identity, origin and lasting characteristics, and estar for location and temporary states." }
+  ],
+  "prerequisites": [
+    { "skill": "gender-articles", "requires": ["core-vocab"], "why": "You need to know the noun before you can choose its article." },
+    { "skill": "adjective-agreement", "requires": ["gender-articles"], "why": "An adjective copies the noun's gender and number, so you must know the noun's gender first." },
+    { "skill": "ser-estar", "requires": ["core-vocab"], "why": "Choosing ser or estar depends on understanding what the rest of the sentence means." }
+  ],
+  "questions": [
+    {
+      "id": "cv-01",
+      "skills": ["core-vocab"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Which Spanish word means \"book\"?",
+      "choices": [
+        { "id": "a", "text": "el libro" },
+        { "id": "b", "text": "la librería", "misconception": "false-cognates" },
+        { "id": "c", "text": "la biblioteca" }
+      ],
+      "answer": "a",
+      "explanation": "El libro means the book. La librería is a bookshop, and la biblioteca is a library. All three come from the same root, but only libro is the book itself.",
+      "hint": "Which word is the object you read, not the place you find it?"
+    },
+    {
+      "id": "cv-02",
+      "skills": ["core-vocab"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "What is the opposite of \"grande\" (big)?",
+      "choices": [
+        { "id": "a", "text": "largo", "misconception": "false-cognates" },
+        { "id": "b", "text": "pequeño" },
+        { "id": "c", "text": "alto" }
+      ],
+      "answer": "b",
+      "explanation": "Pequeño means small, the opposite of grande. Largo looks like large but means long. Alto means tall.",
+      "hint": "Think small, not long or tall."
+    },
+    {
+      "id": "cv-03",
+      "skills": ["core-vocab"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "Translate into Spanish, with the article: \"the library\" (the place where you borrow books).",
+      "accept": ["la biblioteca", "biblioteca"],
+      "errorPatterns": [
+        { "answers": ["la librería", "librería", "el librería"], "misconception": "false-cognates" }
+      ],
+      "explanation": "A library is la biblioteca. La librería looks like library, but it is a shop where you buy books.",
+      "hint": "It is not librería. That is where you pay for books."
+    },
+    {
+      "id": "cv-04",
+      "skills": ["core-vocab"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Your friend Carmen smiles and says: \"¡Estoy embarazada!\" What is her news?",
+      "choices": [
+        { "id": "a", "text": "She is embarrassed.", "misconception": "false-cognates" },
+        { "id": "b", "text": "She is pregnant." },
+        { "id": "c", "text": "She is engaged." }
+      ],
+      "answer": "b",
+      "explanation": "Embarazada means pregnant. It looks like embarrassed, but to say you are embarrassed you would say tengo vergüenza or me da vergüenza.",
+      "hint": "This is a famous false friend. The meaning is not the English look-alike."
+    },
+    {
+      "id": "cv-05",
+      "skills": ["core-vocab"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Your teacher says: \"Pon tus papeles en la carpeta.\" Where should your papers go?",
+      "choices": [
+        { "id": "a", "text": "On the carpet", "misconception": "false-cognates" },
+        { "id": "b", "text": "In the folder" },
+        { "id": "c", "text": "In the bin" }
+      ],
+      "answer": "b",
+      "explanation": "La carpeta is a folder. A carpet is la alfombra. Carpeta and carpet look alike but are false friends.",
+      "hint": "Where would a teacher want you to keep papers safe?"
+    },
+    {
+      "id": "cv-06",
+      "skills": ["core-vocab"],
+      "difficulty": 3,
+      "kind": "short",
+      "prompt": "A sign above a door in a Spanish station says SALIDA. A friend thinks the Spanish word éxito means \"exit\". In one English word, what does SALIDA mean?",
+      "accept": ["exit", "way out", "the exit"],
+      "errorPatterns": [
+        { "answers": ["success", "entrance", "entry"], "misconception": "false-cognates" }
+      ],
+      "explanation": "Salida means exit or way out. Éxito is a false friend: it means success, not exit. The entrance is la entrada.",
+      "hint": "Salir means to leave or go out."
+    },
+    {
+      "id": "ga-01",
+      "skills": ["gender-articles"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Choose the article: ___ mesa (the table).",
+      "choices": [
+        { "id": "a", "text": "el" },
+        { "id": "b", "text": "la" },
+        { "id": "c", "text": "los" }
+      ],
+      "answer": "b",
+      "explanation": "Mesa is a feminine singular noun, so it takes la: la mesa. Los is for masculine plural nouns.",
+      "hint": "Is mesa one table or many? Masculine or feminine?"
+    },
+    {
+      "id": "ga-02",
+      "skills": ["gender-articles"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Complete: Tengo ___ foto de mi familia. (I have a photo of my family.)",
+      "choices": [
+        { "id": "a", "text": "un", "misconception": "a-means-feminine" },
+        { "id": "b", "text": "una" }
+      ],
+      "answer": "b",
+      "explanation": "Foto is short for la fotografía, so it stays feminine even though it ends in -o: una foto, la foto.",
+      "hint": "Foto is a shortened form of a longer word. What does the long word end in?"
+    },
+    {
+      "id": "ga-03",
+      "skills": ["gender-articles"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Choose the article: ___ día (the day).",
+      "choices": [
+        { "id": "a", "text": "la", "misconception": "a-means-feminine" },
+        { "id": "b", "text": "el" }
+      ],
+      "answer": "b",
+      "explanation": "Día is masculine even though it ends in -a: el día, as in buenos días. Ending in -a is a strong clue, not a rule.",
+      "hint": "Think of the greeting buenos días. Is buenos masculine or feminine?"
+    },
+    {
+      "id": "ga-04",
+      "skills": ["gender-articles"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Choose the article: ___ mano (the hand).",
+      "choices": [
+        { "id": "a", "text": "el", "misconception": "a-means-feminine" },
+        { "id": "b", "text": "la" }
+      ],
+      "answer": "b",
+      "explanation": "Mano is feminine even though it ends in -o: la mano. It is one of the few common exceptions to the -o pattern.",
+      "hint": "This is a well-known exception to the -o pattern."
+    },
+    {
+      "id": "ga-05",
+      "skills": ["gender-articles"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "Write \"the map\" in Spanish, with the article.",
+      "accept": ["el mapa"],
+      "errorPatterns": [
+        { "answers": ["la mapa", "una mapa"], "misconception": "a-means-feminine" }
+      ],
+      "explanation": "Mapa is masculine even though it ends in -a: el mapa.",
+      "hint": "Mapa belongs with día and problema: an -a word that is masculine."
+    },
+    {
+      "id": "ga-06",
+      "skills": ["gender-articles"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Which phrase is correct?",
+      "choices": [
+        { "id": "a", "text": "la problema", "misconception": "a-means-feminine" },
+        { "id": "b", "text": "el problema" },
+        { "id": "c", "text": "una problema", "misconception": "a-means-feminine" }
+      ],
+      "answer": "b",
+      "explanation": "Problema is masculine: el problema, un problema. Many words ending in -ma that come from Greek, such as el problema, el tema and el programa, are masculine.",
+      "hint": "Problema belongs with tema and programa."
+    },
+    {
+      "id": "ga-07",
+      "skills": ["gender-articles"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "Make it plural, with the article: el día → ?",
+      "accept": ["los días"],
+      "errorPatterns": [
+        { "answers": ["las días", "las dias"], "misconception": "a-means-feminine" }
+      ],
+      "explanation": "El becomes los in the plural, and día adds -s: los días. Día stays masculine in the plural.",
+      "hint": "The plural of el is los; the plural of la is las."
+    },
+    {
+      "id": "ga-08",
+      "skills": ["gender-articles"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Which list has every article correct?",
+      "choices": [
+        { "id": "a", "text": "la día, el mano, la mapa", "misconception": "a-means-feminine" },
+        { "id": "b", "text": "el día, el mano, el mapa", "misconception": "a-means-feminine" },
+        { "id": "c", "text": "el día, la mano, el mapa" },
+        { "id": "d", "text": "la día, la mano, la mapa", "misconception": "a-means-feminine" }
+      ],
+      "answer": "c",
+      "explanation": "All three are exceptions to the ending pattern: el día and el mapa are masculine although they end in -a, and la mano is feminine although it ends in -o.",
+      "hint": "All three words break the usual -o and -a pattern."
+    },
+    {
+      "id": "aa-01",
+      "skills": ["adjective-agreement"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Complete: La casa es ___ . (white)",
+      "choices": [
+        { "id": "a", "text": "blanco", "misconception": "agrees-with-speaker" },
+        { "id": "b", "text": "blanca" },
+        { "id": "c", "text": "blancos", "misconception": "agrees-with-speaker" }
+      ],
+      "answer": "b",
+      "explanation": "Casa is feminine and singular, so the adjective is feminine singular too: la casa es blanca.",
+      "hint": "Look at the noun the adjective describes: la casa."
+    },
+    {
+      "id": "aa-02",
+      "skills": ["adjective-agreement"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Which is the natural Spanish for \"a red car\"?",
+      "choices": [
+        { "id": "a", "text": "un rojo coche", "misconception": "adjective-before-noun" },
+        { "id": "b", "text": "un coche rojo" },
+        { "id": "c", "text": "un coche roja", "misconception": "agrees-with-speaker" }
+      ],
+      "answer": "b",
+      "explanation": "Colour adjectives come after the noun in Spanish and match it: coche is masculine, so un coche rojo.",
+      "hint": "In Spanish the thing comes first, then its description."
+    },
+    {
+      "id": "aa-03",
+      "skills": ["adjective-agreement"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "María is describing her father: \"Mi padre es ___ .\" (tall)",
+      "choices": [
+        { "id": "a", "text": "alta", "misconception": "agrees-with-speaker" },
+        { "id": "b", "text": "alto" },
+        { "id": "c", "text": "altos", "misconception": "agrees-with-speaker" }
+      ],
+      "answer": "b",
+      "explanation": "The adjective describes mi padre, one man, so it is masculine singular: alto. It does not matter that María, the speaker, is a woman.",
+      "hint": "Who is tall: María or her father?"
+    },
+    {
+      "id": "aa-04",
+      "skills": ["adjective-agreement"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "Translate into Spanish: \"the black cats\" (more than one male or mixed group of cats).",
+      "accept": ["los gatos negros"],
+      "errorPatterns": [
+        { "answers": ["los negros gatos", "los negro gatos"], "misconception": "adjective-before-noun" },
+        { "answers": ["los gatos negro", "los gatos negra", "los gatos negras"], "misconception": "agrees-with-speaker" }
+      ],
+      "explanation": "Noun first, then adjective, and both are masculine plural: los gatos negros.",
+      "hint": "Order: article, noun, adjective. Every word gets the plural ending."
+    },
+    {
+      "id": "aa-05",
+      "skills": ["adjective-agreement"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Pedro writes about his sister's house. Which sentence is correct?",
+      "choices": [
+        { "id": "a", "text": "Mi hermana tiene una casa amarillo.", "misconception": "agrees-with-speaker" },
+        { "id": "b", "text": "Mi hermana tiene una amarilla casa.", "misconception": "adjective-before-noun" },
+        { "id": "c", "text": "Mi hermana tiene una casa amarilla." }
+      ],
+      "answer": "c",
+      "explanation": "Amarillo describes casa, which is feminine, so it becomes amarilla, and it goes after the noun: una casa amarilla. Pedro being male does not change it.",
+      "hint": "Match the adjective to casa, not to Pedro."
+    },
+    {
+      "id": "aa-06",
+      "skills": ["adjective-agreement"],
+      "difficulty": 3,
+      "kind": "short",
+      "prompt": "Complete with the correct form of bonito (pretty): Las flores son ___ .",
+      "accept": ["bonitas"],
+      "errorPatterns": [
+        { "answers": ["bonito", "bonitos", "bonita"], "misconception": "agrees-with-speaker" }
+      ],
+      "explanation": "Las flores is feminine plural, so the adjective is feminine plural: bonitas. Flor ends in -r, so the article las is your clue to its gender.",
+      "hint": "The article las tells you two things: feminine and plural."
+    },
+    {
+      "id": "aa-07",
+      "skills": ["adjective-agreement"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Ana says: \"Tengo dos perros ___ .\" (small)",
+      "choices": [
+        { "id": "a", "text": "pequeñas", "misconception": "agrees-with-speaker" },
+        { "id": "b", "text": "pequeño", "misconception": "agrees-with-speaker" },
+        { "id": "c", "text": "pequeños" },
+        { "id": "d", "text": "pequeña", "misconception": "agrees-with-speaker" }
+      ],
+      "answer": "c",
+      "explanation": "The adjective describes dos perros, which is masculine plural, so it is pequeños. Ana being a woman does not make it pequeñas.",
+      "hint": "Count the dogs, and check whether perro is masculine or feminine."
+    },
+    {
+      "id": "se-01",
+      "skills": ["ser-estar"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Complete: Madrid ___ en España.",
+      "choices": [
+        { "id": "a", "text": "es", "misconception": "ser-for-location-state" },
+        { "id": "b", "text": "está" }
+      ],
+      "answer": "b",
+      "explanation": "Location uses estar, even for places that never move: Madrid está en España.",
+      "hint": "The sentence says where something is."
+    },
+    {
+      "id": "se-02",
+      "skills": ["ser-estar"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Complete: Yo ___ estudiante. (I am a student.)",
+      "choices": [
+        { "id": "a", "text": "soy" },
+        { "id": "b", "text": "estoy", "misconception": "ser-for-location-state" }
+      ],
+      "answer": "a",
+      "explanation": "What you are, such as your job or role, uses ser: yo soy estudiante.",
+      "hint": "Is this who you are, or where or how you are right now?"
+    },
+    {
+      "id": "se-03",
+      "skills": ["ser-estar"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "Write the correct present-tense form of ser or estar: Hoy mi hermano ___ cansado. (Today my brother is tired.)",
+      "accept": ["está"],
+      "errorPatterns": [
+        { "answers": ["es", "son", "ser"], "misconception": "ser-for-location-state" }
+      ],
+      "explanation": "Being tired is a temporary state, so it uses estar: mi hermano está cansado.",
+      "hint": "Will he still be tired after a good sleep?"
+    },
+    {
+      "id": "se-04",
+      "skills": ["ser-estar"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "You waited too long to eat. Complete: La sopa ___ fría.",
+      "choices": [
+        { "id": "a", "text": "es", "misconception": "ser-for-location-state" },
+        { "id": "b", "text": "está" }
+      ],
+      "answer": "b",
+      "explanation": "The soup has cooled down; that is its condition right now, so it uses estar: la sopa está fría.",
+      "hint": "Is cold a lasting trait of this soup, or how it is at the moment?"
+    },
+    {
+      "id": "se-05",
+      "skills": ["ser-estar"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Complete: Los libros ___ en la mesa.",
+      "choices": [
+        { "id": "a", "text": "son", "misconception": "ser-for-location-state" },
+        { "id": "b", "text": "están" },
+        { "id": "c", "text": "está" }
+      ],
+      "answer": "b",
+      "explanation": "The sentence gives a location, so it uses estar, and los libros is plural, so the form is están.",
+      "hint": "Where are they? And how many books are there?"
+    },
+    {
+      "id": "se-06",
+      "skills": ["ser-estar"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Which sentence means \"Lucía is bored\" (right now, in a long meeting)?",
+      "choices": [
+        { "id": "a", "text": "Lucía es aburrida.", "misconception": "ser-for-location-state" },
+        { "id": "b", "text": "Lucía está aburrida." },
+        { "id": "c", "text": "Lucía está aburrido.", "misconception": "agrees-with-speaker" }
+      ],
+      "answer": "b",
+      "explanation": "Feeling bored is a temporary state, so it uses estar: Lucía está aburrida. With ser, Lucía es aburrida means Lucía is boring, a characteristic.",
+      "hint": "The verb changes the meaning: bored right now, or a boring person?"
+    },
+    {
+      "id": "se-07",
+      "skills": ["ser-estar"],
+      "difficulty": 3,
+      "kind": "short",
+      "prompt": "Complete with ser or estar: Nosotros ___ de México, pero ahora ___ en Canadá. Write both verbs separated by a comma.",
+      "accept": ["somos, estamos", "somos estamos"],
+      "errorPatterns": [
+        { "answers": ["somos, somos", "somos somos", "estamos, estamos", "estamos estamos", "estamos, somos", "estamos somos"], "misconception": "ser-for-location-state" }
+      ],
+      "explanation": "Where you come from is origin, so it uses ser: somos de México. Where you are now is location, so it uses estar: estamos en Canadá.",
+      "hint": "Origin uses one verb; current location uses the other."
+    }
+  ],
+  "transferQuestions": [
+    {
+      "id": "tr-01",
+      "skills": ["core-vocab"],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "Reading a real-style text message instead of translating single words.",
+      "prompt": "Read Laura's text message. Where is Laura right now?",
+      "figure": {
+        "type": "passage",
+        "text": "¡Hola! Estoy en la librería del centro. Compro un libro para mi madre. ¿Nos vemos a las seis en la biblioteca para estudiar?",
+        "source": "Text message from Laura (fictional)",
+        "alt": "A short text message from Laura; its text follows."
+      },
+      "choices": [
+        { "id": "a", "text": "At the library", "misconception": "false-cognates" },
+        { "id": "b", "text": "At a bookshop" },
+        { "id": "c", "text": "At her mother's house" }
+      ],
+      "answer": "b",
+      "explanation": "Laura says estoy en la librería, so she is in a bookshop buying a book. The library, la biblioteca, is where she wants to meet at six.",
+      "hint": "Two different places are mentioned. Which one is she in now?"
+    },
+    {
+      "id": "tr-02",
+      "skills": ["gender-articles"],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "Using a café menu as evidence for a noun's gender.",
+      "prompt": "A café chalkboard says \"Menú del día\". Del is a short form of de + el. What does this tell you about the word día?",
+      "figure": {
+        "type": "list",
+        "items": ["CAFÉ LUNA", "Menú del día: 12 euros", "Sopa de verduras", "Pollo con patatas", "Flan de la casa"],
+        "alt": "A café chalkboard menu: Café Luna, menu of the day 12 euros, vegetable soup, chicken with potatoes, house flan."
+      },
+      "choices": [
+        { "id": "a", "text": "Día is feminine, so the menu has a mistake.", "misconception": "a-means-feminine" },
+        { "id": "b", "text": "Día is masculine, even though it ends in -a." },
+        { "id": "c", "text": "Del can be used with any noun, so it tells you nothing." }
+      ],
+      "answer": "b",
+      "explanation": "Del only replaces de + el, so día must take el: it is masculine even though it ends in -a. With a feminine noun the menu would say de la, as in flan de la casa.",
+      "hint": "Compare del día with de la casa on the same board."
+    },
+    {
+      "id": "tr-03",
+      "skills": ["adjective-agreement"],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "Writing a caption for a photo instead of completing a sentence.",
+      "prompt": "You are writing a caption for a holiday photo. The list describes what is in the photo. Which caption is correct?",
+      "figure": {
+        "type": "list",
+        "items": ["one white house", "two black dogs", "a red door"],
+        "alt": "The photo shows one white house, two black dogs and a red door."
+      },
+      "choices": [
+        { "id": "a", "text": "Una casa blanca, dos perros negros y una puerta roja." },
+        { "id": "b", "text": "Una casa blanco, dos perros negro y una puerta rojo.", "misconception": "agrees-with-speaker" },
+        { "id": "c", "text": "Una blanca casa, dos negros perros y una roja puerta.", "misconception": "adjective-before-noun" }
+      ],
+      "answer": "a",
+      "explanation": "Each colour goes after its noun and matches it: casa blanca (feminine singular), perros negros (masculine plural), puerta roja (feminine singular).",
+      "hint": "Check each adjective against its own noun, one at a time."
+    },
+    {
+      "id": "tr-04",
+      "skills": ["ser-estar"],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "Choosing verbs inside a short dialogue instead of a single sentence.",
+      "prompt": "Read the phone call. Which set of verbs fills gaps 1, 2 and 3?",
+      "figure": {
+        "type": "passage",
+        "text": "Ana: ¡Hola, Marcos! ¿Dónde (1) ___? Marcos: (2) ___ en el café, cerca de la plaza. Ana: ¿Y cómo (3) ___? Marcos: Un poco cansado, pero bien.",
+        "source": "Phone call between two friends (fictional)",
+        "alt": "A short dialogue with three gaps; its text follows."
+      },
+      "choices": [
+        { "id": "a", "text": "(1) estás, (2) Estoy, (3) estás" },
+        { "id": "b", "text": "(1) eres, (2) Soy, (3) eres", "misconception": "ser-for-location-state" },
+        { "id": "c", "text": "(1) estás, (2) Soy, (3) eres", "misconception": "ser-for-location-state" }
+      ],
+      "answer": "a",
+      "explanation": "Gaps 1 and 2 ask and answer where Marcos is, which is location: estás, estoy. Gap 3 asks how he feels right now, a temporary state: estás.",
+      "hint": "Location and how someone feels right now both use the same verb."
+    },
+    {
+      "id": "tr-05",
+      "skills": ["ser-estar"],
+      "difficulty": 3,
+      "kind": "short",
+      "context": "Filling in a postcard that mixes a lasting characteristic with a location.",
+      "prompt": "Fill the two gaps in this postcard with ser or estar. Write both verbs separated by a comma.",
+      "figure": {
+        "type": "passage",
+        "text": "¡Hola desde Barcelona! La ciudad (1) ___ muy antigua y el hotel (2) ___ cerca de la playa. ¡Un abrazo!",
+        "source": "Holiday postcard (fictional)",
+        "alt": "A postcard with two gaps; its text follows."
+      },
+      "accept": ["es, está", "es está"],
+      "errorPatterns": [
+        { "answers": ["es, es", "es es", "está, está", "está está", "está, es", "está es"], "misconception": "ser-for-location-state" }
+      ],
+      "explanation": "Being old is a lasting characteristic of the city, so ser: la ciudad es muy antigua. Where the hotel is, is location, so estar: el hotel está cerca de la playa.",
+      "hint": "Gap 1 describes what the city is like; gap 2 says where something is."
+    },
+    {
+      "id": "tr-06",
+      "skills": ["adjective-agreement", "gender-articles"],
+      "difficulty": 3,
+      "kind": "short",
+      "context": "Combining article choice and agreement to write a postcard phrase from English.",
+      "prompt": "On your postcard you want to write \"the white beaches\". Write it in Spanish. (Playa is feminine.)",
+      "accept": ["las playas blancas"],
+      "errorPatterns": [
+        { "answers": ["las blancas playas", "los blancos playas"], "misconception": "adjective-before-noun" },
+        { "answers": ["las playas blanco", "las playas blancos", "las playas blanca", "los playas blancos"], "misconception": "agrees-with-speaker" }
+      ],
+      "explanation": "Playas is feminine plural, so the article is las and the adjective is blancas, placed after the noun: las playas blancas.",
+      "hint": "Article, noun, adjective, and all three must be feminine plural."
+    },
+    {
+      "id": "tr-07",
+      "skills": ["core-vocab", "gender-articles"],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "Reading a shopping list and spotting a false friend in a new setting.",
+      "prompt": "Your host family's shopping list for the new school year is below. Which item is for keeping your papers in?",
+      "figure": {
+        "type": "list",
+        "items": ["una carpeta azul", "un lápiz", "una alfombra para el cuarto", "un mapa de la ciudad"],
+        "alt": "A shopping list: a blue folder, a pencil, a rug for the bedroom, a map of the city."
+      },
+      "choices": [
+        { "id": "a", "text": "una carpeta azul" },
+        { "id": "b", "text": "una alfombra para el cuarto", "misconception": "false-cognates" },
+        { "id": "c", "text": "un mapa de la ciudad" }
+      ],
+      "answer": "a",
+      "explanation": "Una carpeta is a folder, the place for papers. Una alfombra is a carpet or rug. Notice too that the list says un mapa: mapa is masculine although it ends in -a.",
+      "hint": "Carpeta is a false friend: it does not mean carpet."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "a-means-feminine",
+      "label": "Decides gender only from the last letter",
+      "description": "Assumes every noun ending in -a is feminine and every noun ending in -o is masculine, so writes la día, la mapa, la problema or el mano, un foto.",
+      "skills": ["gender-articles"],
+      "intervention": "i-gender-exceptions"
+    },
+    {
+      "id": "agrees-with-speaker",
+      "label": "Makes the adjective match the speaker, not the noun",
+      "description": "Chooses the adjective ending from the person speaking (or leaves the default -o form) instead of copying the gender and number of the noun it describes, as in María: mi padre es alta, or los gatos negro.",
+      "skills": ["adjective-agreement"],
+      "intervention": "i-agree-with-noun",
+      "prerequisiteGap": "gender-articles"
+    },
+    {
+      "id": "adjective-before-noun",
+      "label": "Puts the adjective before the noun, English-style",
+      "description": "Copies English word order, writing un rojo coche or los negros gatos instead of putting descriptive adjectives such as colours after the noun.",
+      "skills": ["adjective-agreement"],
+      "intervention": "i-noun-first"
+    },
+    {
+      "id": "ser-for-location-state",
+      "label": "Uses ser for location or temporary states",
+      "description": "Treats ser and estar as the same English \"to be\", so uses ser for where something is (Madrid es en España) or how someone feels right now (es cansado), or uses estar for identity and origin.",
+      "skills": ["ser-estar"],
+      "intervention": "i-ser-estar"
+    },
+    {
+      "id": "false-cognates",
+      "label": "Trusts English look-alike words (false friends)",
+      "description": "Assumes a Spanish word means the English word it resembles: embarazada as embarrassed, librería as library, carpeta as carpet, largo as large, éxito as exit.",
+      "skills": ["core-vocab"],
+      "intervention": "i-false-friends"
+    }
+  ],
+  "interventions": [
+    {
+      "id": "i-gender-exceptions",
+      "title": "The ending is a clue, not a rule",
+      "steps": [
+        "Most nouns ending in -o are masculine and most ending in -a are feminine. That is a good first guess.",
+        "But a few very common words break the pattern. Learn them as a small group: el día, el mapa, el problema, el tema, la mano, la foto.",
+        "Always learn a new noun together with its article, as one unit: not día, but el día.",
+        "Use clues you already know: buenos días shows that día is masculine."
+      ],
+      "workedExample": "the problem → problema ends in -a, but it is one of the exceptions → el problema. The hand → mano ends in -o, but it is an exception → la mano.",
+      "tryIt": { "prompt": "Write \"the map\" with its article.", "accept": ["el mapa"] },
+      "reteach": "Teacher-facing: draw two columns on the board headed EL and LA. Read out ten nouns, including el día, el mapa, el problema, la mano and la foto mixed with regular words. Students write each word on paper in a column, then compare with a partner. Circle the five exceptions in a different colour on the board and have the class say them aloud with their articles. Leave the exceptions list on the board for the rest of the lesson."
+    },
+    {
+      "id": "i-agree-with-noun",
+      "title": "Find the noun, copy its ending",
+      "steps": [
+        "Find the adjective in the sentence.",
+        "Ask: which thing or person does it describe? That noun is the boss, not the speaker.",
+        "Check the noun: is it masculine or feminine? One or more than one? The article helps: el, la, los, las.",
+        "Give the adjective the same gender and number: -o, -a, -os or -as."
+      ],
+      "workedExample": "María says: mi padre es ___ (tall). The adjective describes mi padre, one man → masculine singular → alto. Mi padre es alto.",
+      "tryIt": { "prompt": "Complete with blanco: las casas ___", "accept": ["blancas"] },
+      "reteach": "Teacher-facing: write four nouns on the board with their articles: el gato, la casa, los gatos, las casas. Draw an arrow from each article to an empty space after the noun. Ask the class to fill in negro for each one, saying out loud which ending the article tells them to use. Then write a sentence spoken by a named girl about a boy (Ana: mi hermano es ___) and ask who the adjective describes before anyone writes it."
+    },
+    {
+      "id": "i-noun-first",
+      "title": "Thing first, then describe it",
+      "steps": [
+        "In English the colour comes first: a red car.",
+        "In Spanish you name the thing first, then describe it: un coche rojo.",
+        "Use the pattern: article, noun, adjective.",
+        "Then check the adjective ending matches the noun."
+      ],
+      "workedExample": "the black cats → article los, noun gatos, adjective negros → los gatos negros.",
+      "tryIt": { "prompt": "Write \"a white house\" in Spanish.", "accept": ["una casa blanca"] },
+      "reteach": "Teacher-facing: write article, noun and adjective on three separate pieces of paper for several phrases (una / casa / blanca, los / gatos / negros). Give groups the shuffled pieces and ask them to build each phrase in Spanish order, then read it aloud. On the board, draw three boxes labelled article, noun, adjective as a fixed template for the class to copy."
+    },
+    {
+      "id": "i-ser-estar",
+      "title": "What it is, or where and how it is right now",
+      "steps": [
+        "Ser tells you what something is: who someone is, their job, where they come from, what they are like.",
+        "Estar tells you where something is and how it is right now: location, feelings, temporary conditions.",
+        "Ask two questions: Is it about location? Use estar. Is it a state that can change soon? Use estar.",
+        "If it is identity, origin or a lasting characteristic, use ser."
+      ],
+      "workedExample": "Somos de México (origin → ser), pero ahora estamos en Canadá (location → estar). Lucía está aburrida means she feels bored now; Lucía es aburrida means she is a boring person.",
+      "tryIt": { "prompt": "Ser or estar? El café ___ caliente. (The coffee is hot right now.) Write the verb form.", "accept": ["está"] },
+      "reteach": "Teacher-facing: draw two large boxes on the board, SER (what it is) and ESTAR (where and how it is now). Read out short English sentences: I am a teacher, I am tired, the bank is next to the park, she is from Peru, the soup is cold. Students hold up a paper marked S or E for each. Discuss any split votes, and write the Spanish sentence in the correct box each time."
+    },
+    {
+      "id": "i-false-friends",
+      "title": "False friends: check before you trust",
+      "steps": [
+        "Some Spanish words look like English words but mean something different. These are false friends.",
+        "Learn the most common ones as pairs: embarazada means pregnant, librería means bookshop, carpeta means folder, largo means long, éxito means success.",
+        "When a word looks like English, check whether the meaning makes sense in the sentence.",
+        "For each false friend, also learn the word you actually want: biblioteca for library, alfombra for carpet, grande for large, salida for exit."
+      ],
+      "workedExample": "Estoy en la librería comprando un libro. You buy things in a shop, so librería means bookshop. A library would be la biblioteca.",
+      "tryIt": { "prompt": "In one English word, what does la carpeta mean?", "accept": ["folder", "a folder", "the folder", "file"] },
+      "reteach": "Teacher-facing: write six false friends on the left of the board (embarazada, librería, carpeta, largo, éxito, ropa) and their real meanings jumbled on the right (pregnant, bookshop, folder, long, success, clothes). Students match them on paper, then the class writes one short sentence for each that makes the real meaning obvious. Point out the word learners actually need for the English look-alike (library = biblioteca, carpet = alfombra)."
+    }
+  ],
+  "accessibilityNotes": [
+    "All Spanish text uses standard accents; typed answers are accepted without accents, and the missing accent is pointed out.",
+    "Figures are a short text message, a menu, a photo description list, a dialogue and a postcard, all given as plain text so they work with screen readers.",
+    "Explanations name the noun, its gender and number in words so they make sense read aloud.",
+    "Instructions are in English; Spanish words in prompts are short, so a screen reader set to English may mispronounce them but they remain readable letter by letter."
+  ]
+}

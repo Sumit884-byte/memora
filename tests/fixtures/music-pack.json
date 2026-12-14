@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "music-note-values",
+  "version": "1.0.0",
+  "subject": "Music",
+  "topic": "Note values and beats",
+  "locale": "en",
+  "description": "Test fixture: a subject the engine has never seen.",
+  "skills": [
+    { "id": "note-values", "name": "Know note values", "description": "Whole = 4 beats, half = 2, quarter = 1." },
+    { "id": "bar-math", "name": "Count beats in a bar", "description": "Add note values to fill a bar." }
+  ],
+  "prerequisites": [{ "skill": "bar-math", "requires": ["note-values"], "why": "You add note values." }],
+  "questions": [
+    { "id": "nv-1", "skills": ["note-values"], "difficulty": 1, "kind": "choice", "prompt": "How many beats is a half note?", "choices": [{ "id": "a", "text": "1", "misconception": "filled-longer" }, { "id": "b", "text": "2" }, { "id": "c", "text": "4" }], "answer": "b", "explanation": "A half note is half of a 4-beat whole note: 2 beats." },
+    { "id": "nv-2", "skills": ["note-values"], "difficulty": 1, "kind": "choice", "prompt": "How many beats is a whole note?", "choices": [{ "id": "a", "text": "4" }, { "id": "b", "text": "1", "misconception": "filled-longer" }], "answer": "a", "explanation": "A whole note lasts 4 beats." },
+    { "id": "nv-3", "skills": ["note-values"], "difficulty": 2, "kind": "short", "prompt": "How many quarter notes fit in a whole note?", "accept": ["4"], "numeric": true, "errorPatterns": [{ "answers": ["1"], "misconception": "filled-longer" }], "explanation": "4 × 1 beat = 4 beats." },
+    { "id": "nv-4", "skills": ["note-values"], "difficulty": 2, "kind": "choice", "prompt": "Which is longer?", "choices": [{ "id": "a", "text": "Half note" }, { "id": "b", "text": "Quarter note", "misconception": "filled-longer" }], "answer": "a", "explanation": "2 beats is longer than 1." },
+    { "id": "nv-5", "skills": ["note-values"], "difficulty": 3, "kind": "short", "prompt": "How many beats is a dotted half note?", "accept": ["3"], "numeric": true, "explanation": "The dot adds half the value: 2 + 1 = 3." },
+    { "id": "bm-1", "skills": ["bar-math"], "difficulty": 1, "kind": "short", "prompt": "Half + quarter + quarter = how many beats?", "accept": ["4"], "numeric": true, "errorPatterns": [{ "answers": ["3"], "misconception": "count-notes" }], "explanation": "2 + 1 + 1 = 4." },
+    { "id": "bm-2", "skills": ["bar-math"], "difficulty": 1, "kind": "choice", "prompt": "Two half notes fill how many beats?", "choices": [{ "id": "a", "text": "2", "misconception": "count-notes" }, { "id": "b", "text": "4" }], "answer": "b", "explanation": "2 + 2 = 4." },
+    { "id": "bm-3", "skills": ["bar-math"], "difficulty": 2, "kind": "short", "prompt": "A 4-beat bar has a half note. How many quarter notes complete it?", "accept": ["2"], "numeric": true, "explanation": "4 − 2 = 2 beats = 2 quarter notes." },
+    { "id": "bm-4", "skills": ["bar-math"], "difficulty": 2, "kind": "choice", "prompt": "Whole note + half note = ?", "choices": [{ "id": "a", "text": "6 beats" }, { "id": "b", "text": "2 beats", "misconception": "count-notes" }], "answer": "a", "explanation": "4 + 2 = 6." },
+    { "id": "bm-5", "skills": ["bar-math"], "difficulty": 3, "kind": "short", "prompt": "Dotted half + quarter = ?", "accept": ["4"], "numeric": true, "explanation": "3 + 1 = 4." }
+  ],
+  "transferQuestions": [
+    { "id": "tr-1", "skills": ["note-values"], "difficulty": 2, "kind": "choice", "context": "A drum pattern", "prompt": "A drummer hits once and lets it ring 2 beats. Which note?", "choices": [{ "id": "a", "text": "Half note" }, { "id": "b", "text": "Whole note", "misconception": "filled-longer" }], "answer": "a", "explanation": "2 beats is a half note." },
+    { "id": "tr-2", "skills": ["bar-math"], "difficulty": 2, "kind": "short", "context": "A 3-beat waltz", "prompt": "A waltz bar has 3 beats. Half note plus how many quarter notes?", "accept": ["1"], "numeric": true, "errorPatterns": [{ "answers": ["2"], "misconception": "count-notes" }], "explanation": "3 − 2 = 1." }
+  ],
+  "misconceptions": [
+    { "id": "filled-longer", "label": "Thinks shorter notes last longer", "description": "Confuses how notes look with how long they last.", "skills": ["note-values"], "intervention": "i-filled" },
+    { "id": "count-notes", "label": "Counts notes, not beats", "description": "Counts each note as one beat.", "skills": ["bar-math"], "intervention": "i-count", "prerequisiteGap": "note-values" }
+  ],
+  "interventions": [
+    { "id": "i-filled", "title": "Clap it", "steps": ["Clap a whole note: hold for 4.", "Clap a half note: hold for 2."], "tryIt": { "prompt": "Beats in a half note?", "accept": ["2"] }, "reteach": "Clap note values together." },
+    { "id": "i-count", "title": "Beats, not notes", "steps": ["Write each note's beats under it.", "Add the beats."], "reteach": "Write beat numbers under notes on the board." }
+  ],
+  "accessibilityNotes": ["All note values are described in words."]
+}

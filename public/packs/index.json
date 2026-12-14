@@ -1,0 +1,9 @@
+{
+  "packs": [
+    { "id": "science-ecosystems", "file": "science-ecosystems.json" },
+    { "id": "math-fractions", "file": "math-fractions.json" },
+    { "id": "reading-evidence", "file": "reading-evidence.json" },
+    { "id": "history-sources", "file": "history-sources.json" },
+    { "id": "spanish-basics", "file": "spanish-basics.json" }
+  ]
+}

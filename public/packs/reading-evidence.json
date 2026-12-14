@@ -1,0 +1,1338 @@
+{
+  "schemaVersion": 1,
+  "id": "reading-evidence",
+  "version": "1.0.0",
+  "subject": "Reading",
+  "topic": "Vocabulary in context and claim/evidence",
+  "level": "Grades 5–8",
+  "locale": "en",
+  "description": "Use context clues to work out unfamiliar words, then tell a claim from its evidence and judge whether the evidence really supports it.",
+  "skills": [
+    {
+      "id": "context-clues",
+      "name": "Use context clues to infer meaning",
+      "description": "Work out what an unfamiliar or multi-meaning word means from definition, synonym, antonym, and example clues in the sentence."
+    },
+    {
+      "id": "clue-types",
+      "name": "Identify the type of context clue",
+      "description": "Name whether a clue is a definition, synonym, antonym, or example, using signal words."
+    },
+    {
+      "id": "claim-vs-evidence",
+      "name": "Distinguish a claim from evidence",
+      "description": "Find the position a writer takes and tell it apart from the topic and from the facts offered to support it."
+    },
+    {
+      "id": "evidence-support",
+      "name": "Judge whether evidence supports a claim",
+      "description": "Decide whether evidence is relevant to the claim and whether there is enough of it."
+    }
+  ],
+  "prerequisites": [
+    {
+      "skill": "clue-types",
+      "requires": [
+        "context-clues"
+      ],
+      "why": "Naming a clue type is easier once you can already use a clue to work out a word’s meaning."
+    },
+    {
+      "skill": "evidence-support",
+      "requires": [
+        "claim-vs-evidence"
+      ],
+      "why": "You need to know which sentence is the claim and which is evidence before you can judge whether one supports the other."
+    }
+  ],
+  "questions": [
+    {
+      "id": "re-cc-01",
+      "skills": [
+        "context-clues"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Read the sentence: \"The puppy was so timid that it hid behind the couch whenever a visitor came in.\" What does timid mean?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Shy and easily frightened"
+        },
+        {
+          "id": "b",
+          "text": "On a schedule",
+          "misconception": "ignores-context"
+        },
+        {
+          "id": "c",
+          "text": "Loud and excited"
+        },
+        {
+          "id": "d",
+          "text": "Very tiny",
+          "misconception": "ignores-context"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The puppy hides whenever a visitor comes in. Hiding from people is what a shy, easily frightened animal does, so timid means shy and fearful.",
+      "hint": "What does the puppy do when someone new arrives?"
+    },
+    {
+      "id": "re-cc-02",
+      "skills": [
+        "context-clues"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Read the sentence: \"After the storm, the hikers rested on the bank of the river and watched the water rush by.\" What does bank mean here?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The land along the side of a river"
+        },
+        {
+          "id": "b",
+          "text": "A building that keeps money safe",
+          "misconception": "ignores-context"
+        },
+        {
+          "id": "c",
+          "text": "To tip an airplane sideways when turning",
+          "misconception": "ignores-context"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Bank has several meanings. In this sentence the hikers rest on the bank of the river and watch the water, so it means the land along the edge of the river, not a place for money.",
+      "hint": "Where could hikers sit and watch a river rush by?"
+    },
+    {
+      "id": "re-cc-03",
+      "skills": [
+        "context-clues"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Read the sentence: \"Unlike her brother, who was always cheerful, Rosa was often morose, especially on rainy Mondays.\" What does morose mean?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Gloomy and sad"
+        },
+        {
+          "id": "b",
+          "text": "Cheerful and bright",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "c",
+          "text": "Having more rows",
+          "misconception": "ignores-context"
+        },
+        {
+          "id": "d",
+          "text": "Busy and rushed"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The word unlike signals a contrast. Rosa is the opposite of her cheerful brother, and rainy Mondays fit a low mood, so morose means gloomy and sad.",
+      "hint": "The word \"unlike\" tells you Rosa is different from her brother. How?"
+    },
+    {
+      "id": "re-cc-04",
+      "skills": [
+        "context-clues"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Read the sentence: \"Our town gets many kinds of precipitation, such as rain, sleet, snow, and hail.\" What does precipitation mean?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Water that falls from the sky"
+        },
+        {
+          "id": "b",
+          "text": "Taking part in an activity",
+          "misconception": "ignores-context"
+        },
+        {
+          "id": "c",
+          "text": "Very cold weather"
+        },
+        {
+          "id": "d",
+          "text": "Getting ready ahead of time",
+          "misconception": "ignores-context"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The words such as introduce examples: rain, sleet, snow, and hail. What do they have in common? They are all water falling from the sky. Rain is not always cold, so cold weather is too narrow.",
+      "hint": "What do rain, sleet, snow, and hail all have in common?"
+    },
+    {
+      "id": "re-cc-05",
+      "skills": [
+        "context-clues"
+      ],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "Read the sentences: \"After walking all day without lunch, the hikers were famished. Each of them ate three plates of pasta.\" Write one word that means the same as famished.",
+      "accept": [
+        "hungry",
+        "starving",
+        "starved",
+        "ravenous",
+        "very hungry",
+        "extremely hungry"
+      ],
+      "errorPatterns": [
+        {
+          "answers": [
+            "famous",
+            "famed",
+            "well known",
+            "known"
+          ],
+          "misconception": "ignores-context"
+        }
+      ],
+      "explanation": "The hikers had no lunch all day and then ate three plates of pasta each. That tells you famished means very hungry, or starving.",
+      "hint": "What would you feel after a whole day with no lunch?"
+    },
+    {
+      "id": "re-cc-06",
+      "skills": [
+        "context-clues"
+      ],
+      "difficulty": 3,
+      "kind": "short",
+      "prompt": "Read the sentences: \"The judge wanted to stay fair. She refused to read any news stories about the case, so that nothing could sway her before the trial began.\" Write one word that means the same as sway in this sentence.",
+      "accept": [
+        "influence",
+        "persuade",
+        "convince",
+        "affect",
+        "pressure",
+        "bias",
+        "change",
+        "move"
+      ],
+      "errorPatterns": [
+        {
+          "answers": [
+            "swing",
+            "rock",
+            "wobble",
+            "shake",
+            "dance"
+          ],
+          "misconception": "ignores-context"
+        }
+      ],
+      "explanation": "Sway can mean to swing back and forth, like a tree in the wind. But here the judge wants to stay fair and avoids news stories, so sway means to influence her thinking.",
+      "hint": "Why would a fair judge avoid news stories before a trial?"
+    },
+    {
+      "id": "re-cc-07",
+      "skills": [
+        "context-clues"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Read the passage. What does invaluable mean?",
+      "figure": {
+        "type": "passage",
+        "text": "Marcus thought the old bicycle was worthless, but his grandmother said it was invaluable. \"It belonged to your great-grandfather,\" she said. \"No amount of money could replace it.\"",
+        "source": "Original story",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "So precious that no price is high enough"
+        },
+        {
+          "id": "b",
+          "text": "Worth nothing at all",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "c",
+          "text": "Not useful anymore",
+          "misconception": "ignores-context"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The word but shows that Grandmother disagrees with Marcus, who thinks the bike is worthless. She says no amount of money could replace it, so invaluable means extremely precious. The prefix in- can trick you here, but the context shows the real meaning.",
+      "hint": "Does Grandmother agree or disagree with Marcus? Look for the word \"but\"."
+    },
+    {
+      "id": "re-cc-08",
+      "skills": [
+        "context-clues"
+      ],
+      "difficulty": 1,
+      "kind": "short",
+      "prompt": "Read the sentence: \"After the big clean-up, the kitchen was immaculate, without a single crumb or speck of dust.\" Write one word that means the same as immaculate.",
+      "accept": [
+        "clean",
+        "spotless",
+        "perfect",
+        "neat",
+        "tidy",
+        "pristine",
+        "very clean",
+        "sparkling"
+      ],
+      "errorPatterns": [
+        {
+          "answers": [
+            "immature",
+            "childish",
+            "messy"
+          ],
+          "misconception": "ignores-context"
+        }
+      ],
+      "explanation": "The kitchen has not a single crumb or speck of dust after a clean-up. So immaculate means perfectly clean, or spotless.",
+      "hint": "What is the kitchen missing?"
+    },
+    {
+      "id": "re-ct-01",
+      "skills": [
+        "clue-types"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "What kind of context clue helps you understand herbivore? \"A herbivore is an animal that eats only plants.\"",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Definition clue: the sentence tells what the word means"
+        },
+        {
+          "id": "b",
+          "text": "Synonym clue: a word with a similar meaning is nearby"
+        },
+        {
+          "id": "c",
+          "text": "Antonym clue: a word with the opposite meaning is nearby",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "d",
+          "text": "Example clue: the sentence gives examples of the word",
+          "misconception": "ignores-signal-words"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The sentence says a herbivore is an animal that eats only plants. It tells you exactly what the word means, so it is a definition clue.",
+      "hint": "Does the sentence tell you what the word is?"
+    },
+    {
+      "id": "re-ct-02",
+      "skills": [
+        "clue-types"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "What kind of context clue helps you understand marine animals? \"Josh likes to draw marine animals, such as starfish, crabs, and sea snails.\"",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Definition clue: the sentence tells what the word means",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "b",
+          "text": "Synonym clue: a word with a similar meaning is nearby",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "c",
+          "text": "Antonym clue: a word with the opposite meaning is nearby",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "d",
+          "text": "Example clue: the sentence gives examples of the word"
+        }
+      ],
+      "answer": "d",
+      "explanation": "The words such as introduce a list: starfish, crabs, and sea snails. These are examples of marine animals, so it is an example clue.",
+      "hint": "Look for the words \"such as\"."
+    },
+    {
+      "id": "re-ct-03",
+      "skills": [
+        "clue-types"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "What kind of context clue helps you understand arduous? \"The first test was arduous, but the second one was easy enough to finish in ten minutes.\"",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Definition clue: the sentence tells what the word means",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "b",
+          "text": "Synonym clue: a word with a similar meaning is nearby",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "c",
+          "text": "Antonym clue: a word with the opposite meaning is nearby"
+        },
+        {
+          "id": "d",
+          "text": "Example clue: the sentence gives examples of the word"
+        }
+      ],
+      "answer": "c",
+      "explanation": "The word but signals a contrast. The second test was easy, so the first test was the opposite: hard. Easy is the opposite of arduous, so this is an antonym clue.",
+      "hint": "What does the word \"but\" tell you about the two tests?"
+    },
+    {
+      "id": "re-ct-04",
+      "skills": [
+        "clue-types"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "What kind of context clue helps you understand fragile? \"The old map was fragile. It was so delicate that Mia held it only by the edges.\"",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Definition clue: the sentence tells what the word means"
+        },
+        {
+          "id": "b",
+          "text": "Synonym clue: a word with a similar meaning is nearby"
+        },
+        {
+          "id": "c",
+          "text": "Antonym clue: a word with the opposite meaning is nearby",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "d",
+          "text": "Example clue: the sentence gives examples of the word",
+          "misconception": "ignores-signal-words"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The next sentence uses the word delicate, which means almost the same thing as fragile. A nearby word with a similar meaning is a synonym clue.",
+      "hint": "Which word in the second sentence means almost the same as fragile?"
+    },
+    {
+      "id": "re-ct-05",
+      "skills": [
+        "clue-types"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Read the sentence: \"Lena is usually talkative; however, today she was reticent and barely said a word.\" Which word signals the clue that helps you understand reticent?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "however"
+        },
+        {
+          "id": "b",
+          "text": "usually",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "c",
+          "text": "today",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "d",
+          "text": "she"
+        }
+      ],
+      "answer": "a",
+      "explanation": "However is a signal word for contrast. It tells you that today Lena was the opposite of talkative, so reticent means quiet. Usually and today tell you when, not how the ideas connect.",
+      "hint": "Which word works like \"but\"?"
+    },
+    {
+      "id": "re-ct-06",
+      "skills": [
+        "clue-types"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Which sentence uses an antonym clue to explain the word frugal?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dad is frugal; he is careful never to waste money.",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "b",
+          "text": "Unlike his cousin, who spends every dollar the day he gets it, Dad is frugal."
+        },
+        {
+          "id": "c",
+          "text": "Dad is frugal in many ways, such as reusing foil and fixing old shoes.",
+          "misconception": "ignores-signal-words"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The word unlike signals a contrast. Dad is the opposite of a cousin who spends every dollar, so frugal must mean careful with money. The other sentences use a definition clue and an example clue.",
+      "hint": "An antonym clue shows the opposite. Look for a contrast word."
+    },
+    {
+      "id": "re-ct-07",
+      "skills": [
+        "clue-types"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "What kind of context clue helps you understand isolated? \"The village was isolated, or cut off from other towns, because the only road had washed away.\"",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Definition clue: the sentence tells what the word means"
+        },
+        {
+          "id": "b",
+          "text": "Synonym clue: a word with a similar meaning is nearby"
+        },
+        {
+          "id": "c",
+          "text": "Antonym clue: a word with the opposite meaning is nearby",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "d",
+          "text": "Example clue: the sentence gives examples of the word",
+          "misconception": "ignores-signal-words"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Here the word or does not offer a choice between two different things. It introduces a restatement: cut off from other towns. That phrase tells you what isolated means, so it is a definition clue.",
+      "hint": "Is \"or\" giving you a choice here, or saying the same thing in other words?"
+    },
+    {
+      "id": "re-ce-01",
+      "skills": [
+        "claim-vs-evidence"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Read the passage. What is the writer’s claim?",
+      "figure": {
+        "type": "passage",
+        "text": "Our town should build a skate park. Last year, police gave out 40 warnings to kids skating in parking lots. A skate park would give young skaters a safe, legal place to ride.",
+        "source": "Student opinion piece (original)",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Skate parks",
+          "misconception": "topic-as-claim"
+        },
+        {
+          "id": "b",
+          "text": "Our town should build a skate park."
+        },
+        {
+          "id": "c",
+          "text": "Police gave out 40 warnings last year."
+        },
+        {
+          "id": "d",
+          "text": "Skateboarding in our town",
+          "misconception": "topic-as-claim"
+        }
+      ],
+      "answer": "b",
+      "explanation": "A claim is a statement the writer wants you to agree with. The writer argues that the town should build a skate park. Skate parks is only the topic, and the 40 warnings is evidence that supports the claim.",
+      "hint": "A claim is a full sentence someone could agree or disagree with."
+    },
+    {
+      "id": "re-ce-02",
+      "skills": [
+        "claim-vs-evidence"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Read the passage. Which sentence is evidence?",
+      "figure": {
+        "type": "passage",
+        "text": "Every school should have a garden. At Pine Hill Middle School, students who worked in the garden ate twice as many vegetables at lunch as they did before. Gardens are simply the best thing a school can have. Everyone knows gardens are great.",
+        "source": "School newsletter (original)",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Every school should have a garden.",
+          "misconception": "opinion-as-evidence"
+        },
+        {
+          "id": "b",
+          "text": "At Pine Hill Middle School, students who worked in the garden ate twice as many vegetables at lunch."
+        },
+        {
+          "id": "c",
+          "text": "Gardens are simply the best thing a school can have.",
+          "misconception": "opinion-as-evidence"
+        },
+        {
+          "id": "d",
+          "text": "Everyone knows gardens are great.",
+          "misconception": "opinion-as-evidence"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Evidence is information that can be checked, like facts, numbers, or results. Only the Pine Hill sentence gives something you could check. The other sentences are opinions, and saying everyone knows something does not make it evidence.",
+      "hint": "Which sentence gives something you could check or measure?"
+    },
+    {
+      "id": "re-ce-03",
+      "skills": [
+        "claim-vs-evidence"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Read the passage. Which best states the writer’s claim?",
+      "figure": {
+        "type": "passage",
+        "text": "Many people think video games are a waste of time. However, some strategy games may help players plan ahead. In one study, students who played a strategy game for a month did better on a planning test than students who did not play.",
+        "source": "Magazine article (original)",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Video games",
+          "misconception": "topic-as-claim"
+        },
+        {
+          "id": "b",
+          "text": "Some strategy games may help players plan ahead."
+        },
+        {
+          "id": "c",
+          "text": "Many people think video games are a waste of time."
+        },
+        {
+          "id": "d",
+          "text": "A study about students and games",
+          "misconception": "topic-as-claim"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The word however shows the writer turning to their own point: some strategy games may help players plan ahead. The first sentence is what other people think, and video games is just the topic.",
+      "hint": "Look at what comes after \"however\"."
+    },
+    {
+      "id": "re-ce-04",
+      "skills": [
+        "claim-vs-evidence"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "A writer claims, \"Our library needs longer evening hours.\" Which sentence is evidence for this claim?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The library is the heart of our town, and I strongly believe it deserves more hours.",
+          "misconception": "opinion-as-evidence"
+        },
+        {
+          "id": "b",
+          "text": "Last month, 85 people joined a waiting list for the evening study room."
+        },
+        {
+          "id": "c",
+          "text": "Longer hours! Longer hours! We need longer hours!",
+          "misconception": "opinion-as-evidence"
+        },
+        {
+          "id": "d",
+          "text": "The library building was finished in 1952.",
+          "misconception": "related-not-relevant"
+        }
+      ],
+      "answer": "b",
+      "explanation": "A waiting list of 85 people is a fact you could check, and it shows more people want evening time. Strong feelings and repeating the claim are not evidence, and the year the building was finished has nothing to do with opening hours.",
+      "hint": "Which sentence gives a checkable fact about evening use?"
+    },
+    {
+      "id": "re-ce-05",
+      "skills": [
+        "claim-vs-evidence"
+      ],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "Read the sentence: \"Bikes are the smartest way to get to school, and anyone who disagrees is wrong.\" Is this sentence a claim or evidence? Type one word.",
+      "accept": [
+        "claim",
+        "a claim",
+        "opinion"
+      ],
+      "errorPatterns": [
+        {
+          "answers": [
+            "evidence",
+            "fact",
+            "proof"
+          ],
+          "misconception": "opinion-as-evidence"
+        }
+      ],
+      "explanation": "This sentence is a claim. It tells you what the writer believes, but it gives no facts, numbers, or examples. Saying it forcefully, or saying others are wrong, does not turn it into evidence.",
+      "hint": "Does the sentence give any fact you could check?"
+    },
+    {
+      "id": "re-ce-06",
+      "skills": [
+        "claim-vs-evidence"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Read the passage. Which sentence is the only real evidence?",
+      "figure": {
+        "type": "passage",
+        "text": "Recess should be longer. Recess should be longer because it is important. Teachers at Oak School found that students answered 15 percent more questions correctly in the hour after a 20-minute recess than after a 10-minute recess. Truly, recess is important.",
+        "source": "Letter to the principal (original)",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Teachers at Oak School found that students answered 15 percent more questions correctly after a 20-minute recess."
+        },
+        {
+          "id": "b",
+          "text": "Recess should be longer because it is important.",
+          "misconception": "opinion-as-evidence"
+        },
+        {
+          "id": "c",
+          "text": "Truly, recess is important.",
+          "misconception": "opinion-as-evidence"
+        }
+      ],
+      "answer": "a",
+      "explanation": "Only the Oak School sentence reports something that was measured. The other sentences repeat the claim in different words. Saying something again, or adding the word truly, does not make it evidence.",
+      "hint": "Which sentence reports something someone measured?"
+    },
+    {
+      "id": "re-ce-07",
+      "skills": [
+        "claim-vs-evidence"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "A student writes, \"The topic of my essay is plastic straws.\" Her teacher says she still needs a claim. Which sentence would be a claim?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Plastic straws.",
+          "misconception": "topic-as-claim"
+        },
+        {
+          "id": "b",
+          "text": "This essay is about plastic straws and the ocean.",
+          "misconception": "topic-as-claim"
+        },
+        {
+          "id": "c",
+          "text": "Our cafeteria should replace plastic straws with paper ones."
+        },
+        {
+          "id": "d",
+          "text": "Plastic straws are made from oil."
+        }
+      ],
+      "answer": "c",
+      "explanation": "A claim takes a position that someone could argue against. Saying the cafeteria should replace plastic straws takes a side. Naming the topic, or saying what the essay is about, does not take a side, and the fact about oil could be evidence.",
+      "hint": "Could someone disagree with it?"
+    },
+    {
+      "id": "re-es-01",
+      "skills": [
+        "evidence-support"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Claim: \"Drinking water during a race helps runners perform better.\" Which evidence best supports this claim?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "In a test, runners who drank water every 15 minutes ran 10 percent farther than runners who did not."
+        },
+        {
+          "id": "b",
+          "text": "Water covers most of Earth’s surface.",
+          "misconception": "related-not-relevant"
+        },
+        {
+          "id": "c",
+          "text": "Running is a popular sport around the world.",
+          "misconception": "related-not-relevant"
+        },
+        {
+          "id": "d",
+          "text": "Every coach I know says water is the best.",
+          "misconception": "opinion-as-evidence"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The test compares runners who drank water with runners who did not, and shows a difference in how far they ran. The other choices are about water or running, but they do not show that water helps runners.",
+      "hint": "Which choice connects drinking water to running better?"
+    },
+    {
+      "id": "re-es-02",
+      "skills": [
+        "evidence-support"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Claim: \"Our class hamster, Peanut, is most active at night.\" Which evidence best supports this claim?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A night camera showed Peanut running on her wheel from 10 p.m. to 4 a.m."
+        },
+        {
+          "id": "b",
+          "text": "Wild hamsters come from dry, desert areas.",
+          "misconception": "related-not-relevant"
+        },
+        {
+          "id": "c",
+          "text": "Peanut is the cutest hamster in the whole school.",
+          "misconception": "opinion-as-evidence"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The night camera shows what Peanut actually does at night. Where wild hamsters come from is about hamsters, but not about when Peanut is active, and being cute is an opinion.",
+      "hint": "Which choice shows what Peanut does at night?"
+    },
+    {
+      "id": "re-es-03",
+      "skills": [
+        "evidence-support"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Read the passage. A classmate says all three numbered details support the claim. Is she right?",
+      "figure": {
+        "type": "passage",
+        "text": "Our school should keep the art room open at lunch. (1) Last spring, when it was open, about 60 students used it each week. (2) The art room was painted blue in 2019. (3) In a survey, most students who used it said lunchtime art helped them feel calm before afternoon classes.",
+        "source": "Student council proposal (original)",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, because all three details are about the art room.",
+          "misconception": "related-not-relevant"
+        },
+        {
+          "id": "b",
+          "text": "No, because the paint color does not give a reason to keep the room open."
+        },
+        {
+          "id": "c",
+          "text": "No, because the survey only shows feelings, so it cannot be evidence."
+        }
+      ],
+      "answer": "b",
+      "explanation": "Details 1 and 3 give reasons to keep the room open: many students used it, and they said it helped them. Detail 2 is about the art room, but its paint color gives no reason to open it at lunch. Being on the same topic is not the same as supporting the claim.",
+      "hint": "For each detail, ask: does this give a reason to keep the room open?"
+    },
+    {
+      "id": "re-es-04",
+      "skills": [
+        "evidence-support"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Claim: \"Most students at Ridge School walk to school.\" Evidence: \"My best friend and I walk to school every day.\" Does this evidence support the claim well?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Yes, because it is about walking to school.",
+          "misconception": "related-not-relevant"
+        },
+        {
+          "id": "b",
+          "text": "No, because two students are not enough to show what most students do."
+        },
+        {
+          "id": "c",
+          "text": "Yes, because the writer sounds very sure.",
+          "misconception": "opinion-as-evidence"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The claim is about most students in the whole school. Two students are far too few to show that. Good evidence would be a count or survey of many students.",
+      "hint": "How many students would you need to know about to say \"most\"?"
+    },
+    {
+      "id": "re-es-05",
+      "skills": [
+        "evidence-support"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Claim: \"Elm Street needs a crossing guard in the morning.\" Which new evidence would best strengthen this claim?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A traffic count showing 300 cars pass Elm Street between 7:30 and 8:00 a.m., the same time 120 students cross."
+        },
+        {
+          "id": "b",
+          "text": "Elm Street is named after the trees that once lined it.",
+          "misconception": "related-not-relevant"
+        },
+        {
+          "id": "c",
+          "text": "Parents feel very, very strongly that a guard is needed.",
+          "misconception": "opinion-as-evidence"
+        },
+        {
+          "id": "d",
+          "text": "Crossing guards usually wear bright orange vests.",
+          "misconception": "related-not-relevant"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The traffic count shows many cars and many students using the street at the same time, which is exactly the danger a crossing guard would fix. The street name and the vests are related, but they do not show a need. Strong feelings are not evidence.",
+      "hint": "Which choice shows why the morning crossing is risky?"
+    },
+    {
+      "id": "re-es-06",
+      "skills": [
+        "evidence-support"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Claim: \"Cats make better pets than dogs.\" Evidence: \"Cats can sleep up to 16 hours a day.\" Why is this weak evidence?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "It is a true fact about cats, but it does not explain why sleeping a lot makes cats better pets."
+        },
+        {
+          "id": "b",
+          "text": "It is not weak; any true fact about cats supports the claim.",
+          "misconception": "related-not-relevant"
+        },
+        {
+          "id": "c",
+          "text": "It would become strong if the writer repeated it several times.",
+          "misconception": "opinion-as-evidence"
+        }
+      ],
+      "answer": "a",
+      "explanation": "A fact can be true and still not support a claim. The writer never connects sleeping a lot to being a better pet. To support the claim, the evidence must show a reason cats are better.",
+      "hint": "Does the fact connect to being a better pet?"
+    }
+  ],
+  "transferQuestions": [
+    {
+      "id": "re-tq-01",
+      "skills": [
+        "context-clues"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "An advertisement: persuasive product language instead of a story.",
+      "prompt": "Read the advertisement. What does luminous mean?",
+      "figure": {
+        "type": "passage",
+        "text": "Introducing GlowBuddy, the luminous night-light! Its soft beam fills your room, so you never stumble in the dark again.",
+        "source": "Advertisement (fictional product)",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Giving off light"
+        },
+        {
+          "id": "b",
+          "text": "Made of aluminum",
+          "misconception": "ignores-context"
+        },
+        {
+          "id": "c",
+          "text": "Very large and heavy"
+        },
+        {
+          "id": "d",
+          "text": "Loose and roomy",
+          "misconception": "ignores-context"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The ad says the night-light has a soft beam that fills the room so you do not stumble in the dark. So luminous means giving off light.",
+      "hint": "What does a night-light do?"
+    },
+    {
+      "id": "re-tq-02",
+      "skills": [
+        "clue-types"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "A science article excerpt with the signal phrase \"that is\".",
+      "prompt": "Read the science article excerpt. What kind of context clue helps you understand nocturnal?",
+      "figure": {
+        "type": "passage",
+        "text": "Many desert animals are nocturnal; that is, they are active at night and sleep during the hot day. Foxes, owls, and some lizards come out after sunset to hunt.",
+        "source": "Science article (original)",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Definition clue: the sentence tells what the word means"
+        },
+        {
+          "id": "b",
+          "text": "Synonym clue: a word with a similar meaning is nearby"
+        },
+        {
+          "id": "c",
+          "text": "Antonym clue: a word with the opposite meaning is nearby",
+          "misconception": "ignores-signal-words"
+        },
+        {
+          "id": "d",
+          "text": "Example clue: the sentence gives examples of the word"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The phrase that is introduces a meaning: active at night and asleep during the day. That is a definition clue. The next sentence also gives examples of nocturnal animals, but the clue that tells you what the word means is the definition.",
+      "hint": "What does the phrase \"that is\" usually introduce?"
+    },
+    {
+      "id": "re-tq-03",
+      "skills": [
+        "evidence-support"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "An online product review mixing excitement, facts and unrelated details.",
+      "prompt": "Read the product review. Which part best supports the idea that the battery lasts a long time?",
+      "figure": {
+        "type": "passage",
+        "text": "Five stars! These headphones are AMAZING!!! Best purchase ever. I charged them on Sunday night and was still listening on Saturday morning without charging again. Also, the box was a lovely shade of green.",
+        "source": "Product review (fictional)",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "These headphones are AMAZING!!!",
+          "misconception": "opinion-as-evidence"
+        },
+        {
+          "id": "b",
+          "text": "I charged them on Sunday night and was still listening on Saturday morning without charging again."
+        },
+        {
+          "id": "c",
+          "text": "The box was a lovely shade of green.",
+          "misconception": "related-not-relevant"
+        },
+        {
+          "id": "d",
+          "text": "Five stars!",
+          "misconception": "opinion-as-evidence"
+        }
+      ],
+      "answer": "b",
+      "explanation": "Listening from Sunday to Saturday on one charge is a specific detail about the battery. Capital letters, exclamation marks, and star ratings show feelings, not evidence, and the box color has nothing to do with the battery.",
+      "hint": "Which part tells you something specific about the battery?"
+    },
+    {
+      "id": "re-tq-04",
+      "skills": [
+        "claim-vs-evidence"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "A letter to the editor of a local newspaper, where the claim appears in the middle.",
+      "prompt": "Read the letter to the editor. What is the writer’s claim?",
+      "figure": {
+        "type": "passage",
+        "text": "Dear Editor, I have lived in Maple Falls for thirty years. Every summer, the town pool closes at 6 p.m. I believe the town should keep the pool open until 8 p.m. in July and August. Last July, lifeguards turned away more than 200 people who arrived after 6 p.m. Sincerely, A. Ortiz",
+        "source": "Letter to the editor (fictional)",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "The town pool",
+          "misconception": "topic-as-claim"
+        },
+        {
+          "id": "b",
+          "text": "The town should keep the pool open until 8 p.m. in July and August."
+        },
+        {
+          "id": "c",
+          "text": "Last July, lifeguards turned away more than 200 people."
+        },
+        {
+          "id": "d",
+          "text": "Summer in Maple Falls",
+          "misconception": "topic-as-claim"
+        }
+      ],
+      "answer": "b",
+      "explanation": "The writer wants readers to agree that the pool should stay open until 8 p.m. in summer. The pool is only the topic, and the 200 people turned away is evidence for the claim. Notice that the claim is in the middle of the letter, not the first sentence.",
+      "hint": "Look for the sentence that says what the writer believes should happen."
+    },
+    {
+      "id": "re-tq-05",
+      "skills": [
+        "context-clues"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "context": "A recipe: a familiar word with a special cooking meaning.",
+      "prompt": "Read the recipe step. What does fold mean here?",
+      "figure": {
+        "type": "passage",
+        "text": "Step 4: Fold the whipped egg whites into the batter. Use a spatula to gently lift the batter up and over the whites, turning the bowl as you go, so the air bubbles are not crushed.",
+        "source": "Recipe (original)",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Mix in gently by lifting and turning"
+        },
+        {
+          "id": "b",
+          "text": "Bend something flat in half, like paper",
+          "misconception": "ignores-context"
+        },
+        {
+          "id": "c",
+          "text": "Give up, like folding in a card game",
+          "misconception": "ignores-context"
+        },
+        {
+          "id": "d",
+          "text": "Stir as fast as possible"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The recipe explains how: gently lift the batter over the whites and turn the bowl so the bubbles are not crushed. In cooking, fold means to mix in gently. Stirring fast would crush the bubbles.",
+      "hint": "Read the second sentence. How does it tell you to move the spatula?"
+    },
+    {
+      "id": "re-tq-06",
+      "skills": [
+        "evidence-support",
+        "claim-vs-evidence"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "context": "A science article excerpt: judging whether a study is enough for a bigger claim.",
+      "prompt": "Read the science article excerpt. A reader says, \"This proves that every kind of bird sings higher in every city.\" Is the evidence enough for that claim?",
+      "figure": {
+        "type": "passage",
+        "text": "Researchers recorded 30 robins in quiet parks and 30 robins along busy streets in one city. The street robins sang notes about 20 percent higher. The scientists think the birds may sing higher to be heard over traffic noise.",
+        "source": "Science article (original)",
+        "alt": "A short passage; its text follows."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "No. The study only looked at robins in one city, so it cannot prove something about every bird in every city."
+        },
+        {
+          "id": "b",
+          "text": "Yes, because the study is about birds and cities.",
+          "misconception": "related-not-relevant"
+        },
+        {
+          "id": "c",
+          "text": "Yes, because scientists did the study, so whatever anyone says about it must be true.",
+          "misconception": "opinion-as-evidence"
+        }
+      ],
+      "answer": "a",
+      "explanation": "The evidence is about 60 robins in one city. That supports a careful claim about those robins, but it is not enough to say every bird in every city sings higher. Even the scientists only say the birds may sing higher.",
+      "hint": "How many kinds of birds, and how many cities, were studied?"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "ignores-context",
+      "label": "Guesses from the word alone, not the sentence",
+      "description": "Picks the familiar everyday meaning of a multi-meaning word (bank as a place for money) or a word that looks or sounds similar (famished as famous), instead of checking what the sentence says.",
+      "skills": [
+        "context-clues"
+      ],
+      "intervention": "i-ignores-context"
+    },
+    {
+      "id": "ignores-signal-words",
+      "label": "Skips signal words like but, unlike, such as, or that is",
+      "description": "Does not notice the small words that show how a clue connects to the new word, so a contrast clue is read as a same-meaning clue, or a definition is mistaken for an example.",
+      "skills": [
+        "context-clues",
+        "clue-types"
+      ],
+      "intervention": "i-signal-words",
+      "prerequisiteGap": "context-clues"
+    },
+    {
+      "id": "opinion-as-evidence",
+      "label": "Treats strong opinion or repetition as evidence",
+      "description": "Accepts a confident, emotional, or repeated statement (“Everyone knows…”, capital letters, saying it again) as if it were evidence, instead of looking for facts that can be checked.",
+      "skills": [
+        "claim-vs-evidence",
+        "evidence-support"
+      ],
+      "intervention": "i-opinion-evidence"
+    },
+    {
+      "id": "related-not-relevant",
+      "label": "Accepts any related fact as support",
+      "description": "Thinks a fact supports a claim just because it is on the same topic, without checking whether it gives a reason to believe the claim or whether there is enough of it.",
+      "skills": [
+        "evidence-support"
+      ],
+      "intervention": "i-related-relevant",
+      "prerequisiteGap": "claim-vs-evidence"
+    },
+    {
+      "id": "topic-as-claim",
+      "label": "Confuses the topic with the claim",
+      "description": "Names what the text is about (skate parks) instead of the position the writer takes (the town should build a skate park).",
+      "skills": [
+        "claim-vs-evidence"
+      ],
+      "intervention": "i-topic-claim"
+    }
+  ],
+  "interventions": [
+    {
+      "id": "i-ignores-context",
+      "title": "Test the meaning in the sentence",
+      "steps": [
+        "Cover the hard word with your finger.",
+        "Read the whole sentence and the one after it. Ask: what would make sense in this spot?",
+        "Say a meaning in your own words.",
+        "Put your meaning back into the sentence and read it again. If it sounds silly, try another meaning.",
+        "Be careful with words that look like other words. Famished is not famous. Check the sentence, not the spelling."
+      ],
+      "workedExample": "\"The geese landed on the bank of the pond.\" Does a money building make sense next to a pond? No. Land at the edge of the pond? Yes. So bank means the edge of the water.",
+      "tryIt": {
+        "prompt": "\"The cook put a pinch of salt in the soup.\" Here, pinch means a small ___. Type one word.",
+        "accept": [
+          "amount",
+          "bit",
+          "little",
+          "sprinkle",
+          "dash",
+          "touch"
+        ]
+      },
+      "reteach": "Write three sentences on the board that use the same word in different ways, for example: \"I left my money at the bank.\" \"We fished from the river bank.\" \"The pilot had to bank the plane to the left.\" Ask students to draw a quick sketch of each meaning on scrap paper. Then write one new sentence and have students vote by holding up one, two or three fingers for which meaning fits, explaining which words in the sentence told them. Finish with a look-alike pair such as famished and famous, and have students swap each into a sentence to hear which one makes sense."
+    },
+    {
+      "id": "i-signal-words",
+      "title": "Spot the signal word first",
+      "steps": [
+        "Before guessing the meaning, circle any signal word near the hard word.",
+        "But, unlike, however, and instead mean the clue is the opposite. That is an antonym clue.",
+        "Such as, for example, and including mean a list of examples follows. That is an example clue.",
+        "Is, means, that is, and or with commas often give the meaning. That is a definition clue.",
+        "Also, and like, or a word with nearly the same meaning nearby, point to a synonym clue."
+      ],
+      "workedExample": "\"Unlike the noisy hallway, the library was serene.\" Signal word: unlike. So serene is the opposite of noisy. It means calm and quiet. This is an antonym clue.",
+      "tryIt": {
+        "prompt": "\"The soup was bland, but the salsa was full of flavor.\" Which word is the signal word?",
+        "accept": [
+          "but"
+        ]
+      },
+      "reteach": "Draw a four-column chart on the board with the headings Definition, Synonym, Antonym, and Example. Under each heading, list two or three signal words with the class (for example: means, or, that is / also, like / but, unlike, however / such as, including). Read six short sentences aloud, one at a time. Students write the signal word they hear on paper and hold it up, then the class decides together which column it belongs in and what the hard word means. Leave the chart up as a reference."
+    },
+    {
+      "id": "i-opinion-evidence",
+      "title": "Can you check it?",
+      "steps": [
+        "Read the sentence and ask: could someone check this by counting, measuring, looking it up, or watching?",
+        "If yes, it may be evidence. If no, it is an opinion or a claim.",
+        "Watch for loud words like truly, everyone knows, best ever, or capital letters. They show feelings, not facts.",
+        "If a sentence says the claim again in new words, it is still the claim, not evidence."
+      ],
+      "workedExample": "\"Pizza Friday is the best lunch ever!\" Can you check it? No, it is a feeling. \"On Pizza Fridays, 40 more students buy school lunch.\" Can you check it? Yes, you could count. That one is evidence.",
+      "tryIt": {
+        "prompt": "Is this evidence or opinion? \"Everybody knows that summer is the best season.\" Type one word.",
+        "accept": [
+          "opinion",
+          "claim",
+          "not evidence"
+        ]
+      },
+      "reteach": "Write eight short sentences on the board, a mix of checkable facts and strong opinions, including at least one that repeats a claim with more emphasis (for example, \"Homework is useless. Truly, homework is useless!\"). Students fold a paper in half and label the sides \"Can check\" and \"Can’t check,\" then sort each sentence by number. Discuss the ones that cause disagreement, and ask: what would you need to do to check it? Point out that saying something louder or more often never moves it to the Can check side."
+    },
+    {
+      "id": "i-related-relevant",
+      "title": "Does it give a reason?",
+      "steps": [
+        "Say the claim out loud.",
+        "Read the evidence and add the word \"because\": claim, because evidence.",
+        "Ask: does that sentence make sense as a reason? Same topic is not enough.",
+        "Then ask: is there enough evidence? One or two people cannot show what most people do."
+      ],
+      "workedExample": "Claim: our class needs a bigger bookshelf. Try: \"We need a bigger bookshelf because books were invented long ago.\" That is not a reason. Try: \"We need a bigger bookshelf because 30 books are stacked on the floor.\" That is a reason, so it supports the claim.",
+      "tryIt": {
+        "prompt": "Claim: \"The park needs more trash cans.\" Does this support it: \"The park has a pond with ducks\"? Type yes or no.",
+        "accept": [
+          "no"
+        ]
+      },
+      "reteach": "Write one claim on the board, such as \"Our school should have a longer lunch period.\" Read aloud six facts one at a time, some relevant (for example, \"Last week, 50 students did not finish eating before the bell\"), some only related (\"The cafeteria has twelve tables\"), and one with too little evidence (\"My friend was hungry once\"). For each, the class says the claim, then the word because, then the fact, and gives a thumbs up if it works as a reason or a thumbs down if it does not. Tally the strong reasons on the board and discuss why same topic is not the same as support."
+    },
+    {
+      "id": "i-topic-claim",
+      "title": "Topic plus position equals claim",
+      "steps": [
+        "First find the topic: what is the text about? It is usually just a few words.",
+        "Then ask: what does the writer think about the topic, or want to happen?",
+        "A claim is a full sentence that someone could disagree with.",
+        "Test it: can you say \"I disagree\" to it? If not, you have only found the topic."
+      ],
+      "workedExample": "Topic: school uniforms. Can you disagree with \"school uniforms\"? No, it is only a topic. Claim: \"Our school should not require uniforms.\" Can you disagree? Yes. That is the claim.",
+      "tryIt": {
+        "prompt": "Topic: \"four-day school weeks.\" Is \"Four-day school weeks\" a topic or a claim? Type one word.",
+        "accept": [
+          "topic",
+          "a topic"
+        ]
+      },
+      "reteach": "Write three topics on the board, such as pets in class, longer recess, and phones at school. For each, students write one sentence on scrap paper that takes a position. Collect a few and read them aloud; the class responds \"I agree\" or \"I disagree.\" Then read a bare topic aloud and point out that no one can agree or disagree with it. Finish by writing the formula on the board: Topic + what the writer thinks = Claim."
+    }
+  ],
+  "accessibilityNotes": [
+    "All passages are short, original texts presented as text, so they work with screen readers and read-aloud.",
+    "Every question can be answered from the text alone; there are no images.",
+    "Short-answer questions accept common synonyms, so learners are not penalised for choosing a different correct word.",
+    "Explanations repeat the key words from the passage so they make sense when heard without looking at the screen."
+  ]
+}

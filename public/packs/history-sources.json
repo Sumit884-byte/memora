@@ -1,0 +1,751 @@
+{
+  "schemaVersion": 1,
+  "id": "history-sources",
+  "version": "1.0.0",
+  "subject": "History",
+  "topic": "Source reliability and evidence",
+  "level": "Grades 6–9",
+  "locale": "en",
+  "description": "Tell primary from secondary sources, ask who made a source, when and why, weigh reliability and bias, and decide what a source can and cannot show as evidence.",
+  "skills": [
+    {
+      "id": "primary-secondary",
+      "name": "Primary vs secondary sources",
+      "description": "Decide whether a source was made by someone at the time or with direct experience (primary), or later by someone working from other sources (secondary), for a given question."
+    },
+    {
+      "id": "sourcing",
+      "name": "Source a document",
+      "description": "Before reading closely, find out who made a source, when, why (purpose) and for whom (audience)."
+    },
+    {
+      "id": "reliability-bias",
+      "name": "Judge reliability and bias",
+      "description": "Weigh how far to trust a source using corroboration, closeness in time and place, and the author's motive, without throwing away biased sources."
+    },
+    {
+      "id": "evidence-use",
+      "name": "Use sources as evidence",
+      "description": "Decide what a source can and cannot show about a historical claim, and how much evidence a claim needs."
+    }
+  ],
+  "prerequisites": [
+    {
+      "skill": "sourcing",
+      "requires": ["primary-secondary"],
+      "why": "Knowing when a source was made and by whom starts with telling first-hand sources from later ones."
+    },
+    {
+      "skill": "reliability-bias",
+      "requires": ["sourcing"],
+      "why": "You cannot judge a source's motive or closeness to events until you know who made it, when and why."
+    },
+    {
+      "skill": "evidence-use",
+      "requires": ["reliability-bias"],
+      "why": "Deciding what a source can prove depends on how far it can be trusted and whether other sources agree."
+    }
+  ],
+  "questions": [
+    {
+      "id": "src-ps-01",
+      "skills": ["primary-secondary"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "You are studying life in a mill town in the 1840s. Which of these is a primary source?",
+      "choices": [
+        { "id": "a", "text": "A letter written by a mill worker in 1840" },
+        { "id": "b", "text": "A school textbook chapter about mill towns, written in 2015", "misconception": "authority-equals-reliable" },
+        { "id": "c", "text": "A documentary about 1840s mill towns, made in 2001", "misconception": "date-made-vs-events" }
+      ],
+      "answer": "a",
+      "explanation": "A primary source was made at the time, or by someone who experienced the events. The mill worker's 1840 letter fits. The textbook and the documentary were made much later by people working from other sources, so they are secondary, even though they are about the 1840s.",
+      "hint": "Which one was made by someone who was actually there at the time?"
+    },
+    {
+      "id": "src-ps-02",
+      "skills": ["primary-secondary"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Which is the best description of a primary source?",
+      "choices": [
+        { "id": "a", "text": "A source made at the time of the events, or by someone who experienced them" },
+        { "id": "b", "text": "The most important source on a topic", "misconception": "primary-means-true" },
+        { "id": "c", "text": "A source that is always accurate", "misconception": "primary-means-true" },
+        { "id": "d", "text": "The oldest book in the library", "misconception": "authority-equals-reliable" }
+      ],
+      "answer": "a",
+      "explanation": "Primary describes where a source comes from: made at the time, or by someone with first-hand experience. It does not mean most important, and it does not mean accurate. Primary sources can be mistaken or one-sided.",
+      "hint": "Primary is about when and by whom a source was made, not how good it is."
+    },
+    {
+      "id": "src-ps-03",
+      "skills": ["primary-secondary"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "Read the passage. For a study of mill workers in the 1840s, is this a primary or a secondary source? Type primary or secondary.",
+      "figure": {
+        "type": "passage",
+        "text": "Mill workers in the 1840s often worked twelve-hour days. Many were young women who had left farms to earn wages, and their letters home show both pride in their pay and complaints about the noise and the long hours.",
+        "source": "From a history book written by a historian in 1998 (fictional)",
+        "alt": "A short passage from a 1998 history book about 1840s mill workers; its text follows."
+      },
+      "accept": ["secondary", "secondary source", "a secondary source"],
+      "errorPatterns": [
+        { "answers": ["primary", "primary source", "a primary source"], "misconception": "date-made-vs-events" }
+      ],
+      "explanation": "It is secondary. The book describes the 1840s, but it was written in 1998 by a historian who used other sources, such as workers' letters. A source is dated by when it was made, not by the time it describes.",
+      "hint": "When was the passage written, and was the writer there?"
+    },
+    {
+      "id": "src-ps-04",
+      "skills": ["primary-secondary"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "A newspaper printed in 1912 reports the sinking of the steamship Marigold (a fictional ship) the week before. For studying the sinking, what kind of source is the newspaper?",
+      "choices": [
+        { "id": "a", "text": "Primary, because it was made at the time, close to the event" },
+        { "id": "b", "text": "Secondary, because a newspaper is not an important enough source", "misconception": "primary-means-true" },
+        { "id": "c", "text": "Secondary, because the reporter might have got some facts wrong", "misconception": "primary-means-true" }
+      ],
+      "answer": "a",
+      "explanation": "The newspaper was made a week after the event, so it is a primary source for the sinking. Whether it is primary has nothing to do with how important it is or whether it got everything right. A primary source can still contain mistakes.",
+      "hint": "Ask only: when was it made, compared with the event?"
+    },
+    {
+      "id": "src-ps-05",
+      "skills": ["primary-secondary"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "A school textbook about ancient Rome was printed in 1985. For which question would this textbook be a primary source?",
+      "choices": [
+        { "id": "a", "text": "What were schoolchildren taught about Rome in 1985?" },
+        { "id": "b", "text": "How was ancient Rome governed?", "misconception": "authority-equals-reliable" },
+        { "id": "c", "text": "What did Roman soldiers eat?", "misconception": "date-made-vs-events" }
+      ],
+      "answer": "a",
+      "explanation": "Whether a source is primary depends on the question. For ancient Rome itself, a 1985 textbook is secondary: it was written about two thousand years later. But it was made in 1985, so it is first-hand evidence of what schools taught in 1985.",
+      "hint": "The textbook was made in 1985. Which question is about 1985?"
+    },
+    {
+      "id": "src-ps-06",
+      "skills": ["primary-secondary", "reliability-bias"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Maya says: \"This 1850 letter is a primary source, so everything in it must be true.\" What is the problem with her reasoning?",
+      "choices": [
+        { "id": "a", "text": "Primary tells you when and by whom a source was made, not whether it is accurate; letter writers can be mistaken or exaggerate" },
+        { "id": "b", "text": "There is no problem: primary sources are first-hand, so they are accurate", "misconception": "primary-means-true" },
+        { "id": "c", "text": "There is no problem: the letter is very old, and older sources are more reliable", "misconception": "authority-equals-reliable" },
+        { "id": "d", "text": "A letter is always a secondary source" }
+      ],
+      "answer": "a",
+      "explanation": "Being primary means the letter comes from the time. It does not make it true. The writer may have misunderstood events, exaggerated, or wanted to impress the reader. Age does not make a source accurate either.",
+      "hint": "Can someone who was there still get things wrong?"
+    },
+    {
+      "id": "src-ps-07",
+      "skills": ["primary-secondary"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "A photograph of a busy street, taken in 1930, appears in a history book published in 2005. Under it is a caption written by the book's author. For studying that street in 1930, which part is a primary source?",
+      "choices": [
+        { "id": "a", "text": "The photograph itself" },
+        { "id": "b", "text": "The caption, because it was written by an expert in a printed book", "misconception": "authority-equals-reliable" },
+        { "id": "c", "text": "Neither, because the book was published in 2005", "misconception": "date-made-vs-events" },
+        { "id": "d", "text": "Both, because everything in a history book counts as primary", "misconception": "authority-equals-reliable" }
+      ],
+      "answer": "a",
+      "explanation": "The photograph was made in 1930, so it is primary, even though it is reprinted in a later book. The caption was written in 2005 by someone who was not there, so it is secondary: an interpretation of the photo.",
+      "hint": "Separate the parts: when was each part made?"
+    },
+    {
+      "id": "src-so-01",
+      "skills": ["sourcing"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Before reading a source closely, a historian \"sources\" it. What does sourcing mean?",
+      "choices": [
+        { "id": "a", "text": "Finding out who made it, when, and why" },
+        { "id": "b", "text": "Checking only whether it is primary, because primary sources need no more questions", "misconception": "primary-means-true" },
+        { "id": "c", "text": "Checking only whether it agrees with the textbook, because textbooks are correct", "misconception": "authority-equals-reliable" },
+        { "id": "d", "text": "Noting only the date of the events it describes", "misconception": "date-made-vs-events" }
+      ],
+      "answer": "a",
+      "explanation": "Sourcing means asking who made the source, when it was made, why it was made and for whom. Those answers tell you how to read what it says.",
+      "hint": "Think of three question words: who, when, why."
+    },
+    {
+      "id": "src-so-02",
+      "skills": ["sourcing"],
+      "difficulty": 1,
+      "kind": "short",
+      "prompt": "Read the passage. In what year was this diary entry written? Type the year.",
+      "figure": {
+        "type": "passage",
+        "text": "12 May 1801. The great storm of 1798 is still talked of below deck. Old Harris swears the waves were higher than the mast. Today the sea is calm and we ate fresh fish.",
+        "source": "Diary of a ship's cook (fictional)",
+        "alt": "A short diary entry from a ship's cook; its text follows."
+      },
+      "accept": ["1801"],
+      "numeric": true,
+      "errorPatterns": [
+        { "answers": ["1798"], "misconception": "date-made-vs-events" }
+      ],
+      "explanation": "The entry is dated 12 May 1801, so it was written in 1801. The storm it mentions happened in 1798, three years earlier. The date a source was made and the date of the events it describes can be different.",
+      "hint": "Look at the date at the top of the entry, not the date of the storm."
+    },
+    {
+      "id": "src-so-03",
+      "skills": ["sourcing"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Read the passage. What was the main purpose of this source?",
+      "figure": {
+        "type": "passage",
+        "text": "BRIGHTWELL'S TONIC cures all aches, coughs and tiredness! Thousands of happy customers! Only one shilling a bottle at every good chemist.",
+        "source": "Advertisement in a newspaper, 1885 (fictional)",
+        "alt": "A short newspaper advertisement for a tonic; its text follows."
+      },
+      "choices": [
+        { "id": "a", "text": "To sell the tonic" },
+        { "id": "b", "text": "To give readers a fair medical report", "misconception": "primary-means-true" },
+        { "id": "c", "text": "Its purpose does not matter: it is from 1885, so it shows the tonic really worked", "misconception": "primary-means-true" },
+        { "id": "d", "text": "To warn readers that the tonic was dangerous" }
+      ],
+      "answer": "a",
+      "explanation": "It is an advertisement, so its purpose was to sell. That is why it makes big claims like \"cures all aches\". It is good evidence of how products were advertised in 1885, but not of whether the tonic worked.",
+      "hint": "What kind of text is it, and what does it want readers to do?"
+    },
+    {
+      "id": "src-so-04",
+      "skills": ["sourcing"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "In 1910 the mayor of Ashford (a fictional town) gave a speech to voters a week before an election. He said the streets were \"cleaner than ever\". How might the audience shape the speech?",
+      "choices": [
+        { "id": "a", "text": "He was speaking to voters and wanted their votes, so he may have stressed successes and left out problems" },
+        { "id": "b", "text": "He was a mayor, an official, so what he said must be accurate", "misconception": "authority-equals-reliable" },
+        { "id": "c", "text": "He was really writing for future historians, so he would be careful to be neutral" },
+        { "id": "d", "text": "The speech is useless because a politician wanted something", "misconception": "bias-means-useless" }
+      ],
+      "answer": "a",
+      "explanation": "The audience was voters just before an election, so the mayor had a reason to make his record sound good. That does not make the speech useless: it shows what he wanted voters to believe. To know whether the streets really were cleaner, you would check other sources.",
+      "hint": "Who was listening, and what did the speaker want from them?"
+    },
+    {
+      "id": "src-so-05",
+      "skills": ["sourcing", "reliability-bias"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "A retired soldier's memoir, published in 1962, describes a battle he fought in 1917. (The memoir is fictional.) When sourcing it, what is the most important thing to notice?",
+      "choices": [
+        { "id": "a", "text": "It was written about 45 years after the events, so his memory may have faded or changed" },
+        { "id": "b", "text": "It was written in 1917, during the battle", "misconception": "date-made-vs-events" },
+        { "id": "c", "text": "It is a primary source, so the details are accurate", "misconception": "primary-means-true" },
+        { "id": "d", "text": "He was a soldier on one side, so the memoir is biased and useless", "misconception": "bias-means-useless" }
+      ],
+      "answer": "a",
+      "explanation": "The memoir is first-hand, but it was written about 45 years later, in 1962. Memories fade and get reshaped by what people read and hear afterwards, so details should be checked against sources made in 1917.",
+      "hint": "Compare the date it was published with the date of the battle."
+    },
+    {
+      "id": "src-so-06",
+      "skills": ["sourcing"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Two sources describe factories in Millbrook (a fictional town) in 1850. Source A is a report from a factory owner to the people who invested money in his factory. Source B is a pamphlet from a group campaigning for shorter working hours. Which statement is best?",
+      "choices": [
+        { "id": "a", "text": "A aims to reassure investors and B aims to persuade the public to change the law, so each may select facts that help its purpose" },
+        { "id": "b", "text": "A is reliable because the owner runs the factory and is an important person", "misconception": "authority-equals-reliable" },
+        { "id": "c", "text": "Both are useless, because both had a purpose", "misconception": "bias-means-useless" },
+        { "id": "d", "text": "B is reliable because pamphlets from the time are primary sources", "misconception": "primary-means-true" }
+      ],
+      "answer": "a",
+      "explanation": "Every source has a purpose. The owner wanted investors to feel confident; the campaigners wanted to change the law. Knowing this tells you what each might stress or leave out. Read together, and checked against other sources, both can be useful.",
+      "hint": "Who was each source written for, and what did its author want?"
+    },
+    {
+      "id": "src-so-07",
+      "skills": ["sourcing"],
+      "difficulty": 3,
+      "kind": "short",
+      "prompt": "A poster printed during a war tells people: \"Waste not! Every crumb you save helps our soldiers.\" In one word, was its main purpose to inform, to persuade, or to entertain?",
+      "accept": ["persuade", "to persuade", "persuasion", "persuading"],
+      "explanation": "The poster tries to change how people behave, so its main purpose is to persuade. Posters like this are strong evidence of what a government wanted people to do, but not proof of what people actually did.",
+      "hint": "Is it trying to change what people do?"
+    },
+    {
+      "id": "src-rb-01",
+      "skills": ["reliability-bias"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Two eyewitnesses who did not know each other wrote separate accounts of the same fire, and they agree on the main details. What does this do?",
+      "choices": [
+        { "id": "a", "text": "It corroborates the account, so the main details are more likely to be reliable" },
+        { "id": "b", "text": "Nothing: eyewitnesses always have a point of view, so their accounts are useless", "misconception": "bias-means-useless" },
+        { "id": "c", "text": "It proves every detail completely, so nothing else needs checking", "misconception": "one-source-proves" }
+      ],
+      "answer": "a",
+      "explanation": "When independent sources agree, they corroborate each other, and the shared details become more believable. It is strong support, not total proof: both could share a mistake, and details they do not agree on still need checking.",
+      "hint": "Does agreement from independent witnesses make a claim stronger, or certain?"
+    },
+    {
+      "id": "src-rb-02",
+      "skills": ["reliability-bias"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "There was a market fire in Hollin (a fictional town) in 1890. Which account is likely to be more reliable about what happened?",
+      "choices": [
+        { "id": "a", "text": "A shopkeeper who watched from across the street and wrote it down that night" },
+        { "id": "b", "text": "A writer in another country who wrote about it 50 years later, because a published book is more official", "misconception": "authority-equals-reliable" },
+        { "id": "c", "text": "Neither can be used, because both writers had a point of view", "misconception": "bias-means-useless" }
+      ],
+      "answer": "a",
+      "explanation": "The shopkeeper was close in place (he saw it) and close in time (he wrote that night). Closeness in time and place usually makes an account more reliable about what happened, though it still needs checking.",
+      "hint": "Who was nearer to the fire, in place and in time?"
+    },
+    {
+      "id": "src-rb-03",
+      "skills": ["reliability-bias"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Read the passage. How should a historian treat this source?",
+      "figure": {
+        "type": "passage",
+        "text": "Sir, I read your article with anger. The children in my mill are happy, well fed and never beaten. They are lucky to have such work.",
+        "source": "Letter from a mill owner to a newspaper, 1852 (fictional)",
+        "alt": "A short letter from a mill owner to a newspaper; its text follows."
+      },
+      "choices": [
+        { "id": "a", "text": "The owner had a motive to defend his mill, so check it against other sources, such as workers' accounts or inspectors' reports" },
+        { "id": "b", "text": "Accept it: it is a primary source from the time", "misconception": "primary-means-true" },
+        { "id": "c", "text": "Throw it away: the owner is biased, so it tells us nothing", "misconception": "bias-means-useless" },
+        { "id": "d", "text": "Accept it: a mill owner was an important, respected person", "misconception": "authority-equals-reliable" }
+      ],
+      "answer": "a",
+      "explanation": "The owner had a strong motive to make his mill look good, especially after a critical article. So his claims need corroboration. The letter is still useful: it shows how an owner defended himself in public.",
+      "hint": "What did the writer have to gain or lose?"
+    },
+    {
+      "id": "src-rb-04",
+      "skills": ["reliability-bias"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Why can a biased source still be useful to a historian?",
+      "choices": [
+        { "id": "a", "text": "It shows what its author believed or wanted others to believe" },
+        { "id": "b", "text": "It cannot: biased sources should be ignored", "misconception": "bias-means-useless" },
+        { "id": "c", "text": "Bias only matters in secondary sources; primary sources are fair", "misconception": "primary-means-true" }
+      ],
+      "answer": "a",
+      "explanation": "Almost every source has some bias. A biased source may be weak evidence for what really happened, but it is strong evidence of its author's views, fears and aims. Primary sources can be just as biased as secondary ones.",
+      "hint": "What can a one-sided source tell you about the person who made it?"
+    },
+    {
+      "id": "src-rb-05",
+      "skills": ["reliability-bias"],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "What word do historians use for checking one source against other, independent sources to see whether they agree? It begins with \"corrob\".",
+      "accept": ["corroboration", "corroborate", "corroborating", "corroborated"],
+      "explanation": "Corroboration means checking a source against other independent sources. When they agree, the shared details are more believable; when they disagree, you look harder at each one.",
+      "hint": "It begins with c-o-r-r-o-b."
+    },
+    {
+      "id": "src-rb-06",
+      "skills": ["reliability-bias"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "A school textbook from 1925 says the founding of a colony (fictional) was \"peaceful and welcomed by everyone\". A study from 2019 used letters from both the settlers and the local people and found serious conflict. Which statement is best?",
+      "choices": [
+        { "id": "a", "text": "The 2019 study is stronger here, because it compares sources from both sides; the 1925 textbook may reflect the views of its own time" },
+        { "id": "b", "text": "The 1925 textbook is more reliable, because it is older", "misconception": "authority-equals-reliable" },
+        { "id": "c", "text": "The textbook is reliable, because textbooks are checked by experts", "misconception": "authority-equals-reliable" },
+        { "id": "d", "text": "Both have a point of view, so we can know nothing about the founding", "misconception": "bias-means-useless" }
+      ],
+      "answer": "a",
+      "explanation": "Neither source was made at the time of the founding. The 2019 study is based on first-hand letters from both sides, which it compares. The 1925 textbook is not more reliable just for being older or being a textbook; it may reflect the attitudes of 1925.",
+      "hint": "Which one shows what evidence it is based on, and listens to more than one side?"
+    },
+    {
+      "id": "src-rb-07",
+      "skills": ["reliability-bias", "evidence-use"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Read the two accounts of a strike in Cobbton (a fictional town) in 1888. What is the best conclusion?",
+      "figure": {
+        "type": "passage",
+        "text": "Account A, a worker's diary: \"We stood quietly at the gates until the police charged us without warning.\" Account B, a police report: \"The crowd threw stones at officers, who then moved to clear the gates.\"",
+        "source": "Two accounts of the Cobbton strike, 1888 (fictional)",
+        "alt": "Two short accounts of the same strike, one from a worker's diary and one from a police report; their text follows."
+      },
+      "choices": [
+        { "id": "a", "text": "Both writers had motives; they agree that a clash happened at the gates, and an independent source is needed to decide who started it" },
+        { "id": "b", "text": "The police report is right, because official reports are reliable", "misconception": "authority-equals-reliable" },
+        { "id": "c", "text": "The diary is right, because it is a primary source", "misconception": "primary-means-true" },
+        { "id": "d", "text": "Neither is any use, because they disagree and both are biased", "misconception": "bias-means-useless" }
+      ],
+      "answer": "a",
+      "explanation": "Both accounts are primary, and both writers had reasons to blame the other side. Where they agree, that a clash happened at the gates, the claim is corroborated. Who started it needs an independent source, such as a journalist's report or court records.",
+      "hint": "What do the two accounts agree on, and what do they disagree on?"
+    },
+    {
+      "id": "src-ev-01",
+      "skills": ["evidence-use"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Claim: \"Most workers in Millbrook (a fictional town) were unhappy in 1850.\" The only evidence is one worker's letter complaining about her job. Is that enough to support the claim?",
+      "choices": [
+        { "id": "a", "text": "No: one letter shows how one worker felt; the claim needs evidence about many workers" },
+        { "id": "b", "text": "Yes: one primary source is enough to prove a claim", "misconception": "one-source-proves" },
+        { "id": "c", "text": "Yes: people are always honest in letters", "misconception": "primary-means-true" }
+      ],
+      "answer": "a",
+      "explanation": "The letter is good evidence of one worker's feelings. A claim about most workers needs many sources, such as other letters, reports or records, that point the same way.",
+      "hint": "The claim is about most workers. How many does the letter speak for?"
+    },
+    {
+      "id": "src-ev-02",
+      "skills": ["evidence-use"],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Read the source. What can it show?",
+      "figure": {
+        "type": "passage",
+        "text": "Hartley's Grocery. 3 June 1902. Sold to Mrs J. Ward: 2 loaves of bread, 4 pence. 1 pound of sugar, 3 pence. Paid.",
+        "source": "Shop receipt, 1902 (fictional)",
+        "alt": "A short shop receipt; its text follows."
+      },
+      "choices": [
+        { "id": "a", "text": "What Mrs Ward bought, and the prices at that shop, on that day" },
+        { "id": "b", "text": "That every family in the country ate bread every day in 1902", "misconception": "one-source-proves" },
+        { "id": "c", "text": "Nothing: only important sources, like government records, count as evidence", "misconception": "primary-means-true" }
+      ],
+      "answer": "a",
+      "explanation": "An ordinary receipt is good evidence, but only for what it records: one customer's purchases and one shop's prices on one day. To say anything about the whole country you would need many sources.",
+      "hint": "Stick to what the receipt actually records."
+    },
+    {
+      "id": "src-ev-03",
+      "skills": ["evidence-use"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Claim: \"Ashford (a fictional town) got its first electric street lights in 1905.\" Which evidence would best support this claim?",
+      "choices": [
+        { "id": "a", "text": "Town council notes from 1905 recording the vote, plus a 1905 newspaper report of the lights being switched on" },
+        { "id": "b", "text": "A painting of Ashford's lit streets made in 2010", "misconception": "date-made-vs-events" },
+        { "id": "c", "text": "One speech by the mayor taking credit for the lights, because a mayor is an official", "misconception": "authority-equals-reliable" },
+        { "id": "d", "text": "A single family story told today", "misconception": "one-source-proves" }
+      ],
+      "answer": "a",
+      "explanation": "The best support is two independent sources made at the time that agree: an official record and a newspaper report. A 2010 painting was made long after, one speech could exaggerate, and one family story told today is not enough on its own.",
+      "hint": "Look for more than one source, made at the time."
+    },
+    {
+      "id": "src-ev-04",
+      "skills": ["evidence-use"],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Read the passage. Which claim does this source support best?",
+      "figure": {
+        "type": "passage",
+        "text": "Father says the new railway will ruin the old coach road and all the inns along it. I think it is wonderful. I saw the engine today and it was faster than any horse!",
+        "source": "Diary of a farm girl, 1873 (fictional)",
+        "alt": "A short diary entry from a farm girl about a new railway; its text follows."
+      },
+      "choices": [
+        { "id": "a", "text": "People in her family had different views about the new railway" },
+        { "id": "b", "text": "Everyone in the country loved the railway", "misconception": "one-source-proves" },
+        { "id": "c", "text": "The railway ruined the coach road and its inns", "misconception": "primary-means-true" },
+        { "id": "d", "text": "None: it is one girl's opinion, so it is biased and useless", "misconception": "bias-means-useless" }
+      ],
+      "answer": "a",
+      "explanation": "The diary shows two views in one family: the father worried, the girl excited. It cannot show what everyone thought, and the father's fear is a prediction, not evidence that the road was actually ruined.",
+      "hint": "What does the diary directly show, rather than what someone predicts?"
+    },
+    {
+      "id": "src-ev-05",
+      "skills": ["evidence-use"],
+      "difficulty": 1,
+      "kind": "short",
+      "prompt": "A historian has one letter saying that a bridge collapsed in 1870. No other source mentions it. Is that one letter enough to be confident the bridge collapsed? Type yes or no.",
+      "accept": ["no"],
+      "errorPatterns": [
+        { "answers": ["yes"], "misconception": "one-source-proves" }
+      ],
+      "explanation": "No. One letter is a useful lead, but the writer could be mistaken, repeating a rumour, or describing a different bridge. The historian should look for corroboration, such as newspapers, repair records or other letters.",
+      "hint": "What if the letter writer heard a rumour?"
+    },
+    {
+      "id": "src-ev-06",
+      "skills": ["evidence-use", "reliability-bias"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Read the source. What can this poster reliably show?",
+      "figure": {
+        "type": "passage",
+        "text": "OUR FACTORIES LEAD THE WORLD! Strong workers build a strong nation. Join the workforce today!",
+        "source": "Government poster from an imaginary country, 1930s (fictional)",
+        "alt": "The text of a government poster; it follows."
+      },
+      "choices": [
+        { "id": "a", "text": "What message the government wanted people to believe" },
+        { "id": "b", "text": "That the country's factories really did lead the world", "misconception": "primary-means-true" },
+        { "id": "c", "text": "Nothing, because propaganda is biased", "misconception": "bias-means-useless" },
+        { "id": "d", "text": "That most citizens joined the workforce", "misconception": "one-source-proves" }
+      ],
+      "answer": "a",
+      "explanation": "A propaganda poster is weak evidence of the facts it claims, but strong evidence of what the government wanted people to think and do. Whether the factories really led the world, or people really joined, needs other sources.",
+      "hint": "Who made the poster, and what did they want?"
+    },
+    {
+      "id": "src-ev-07",
+      "skills": ["evidence-use", "sourcing"],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "A historian wants to know what happened at a village meeting in 1795. She has a summary written in 1840 by the grandson of a man who attended. What is the best way to describe its value?",
+      "choices": [
+        { "id": "a", "text": "Useful, but second-hand and written decades later, so she should treat details with caution and look for records made in 1795" },
+        { "id": "b", "text": "It tells us exactly what happened, because it is about 1795", "misconception": "date-made-vs-events" },
+        { "id": "c", "text": "Useless, because the grandson would be biased towards his family", "misconception": "bias-means-useless" },
+        { "id": "d", "text": "Enough by itself to prove what was said at the meeting", "misconception": "one-source-proves" }
+      ],
+      "answer": "a",
+      "explanation": "The grandson was not there; he wrote 45 years later from family memory. That makes the summary weaker for details, but not worthless: it may preserve real memories. She should compare it with records made at the time, such as meeting minutes.",
+      "hint": "Who wrote it, when, and were they there?"
+    }
+  ],
+  "transferQuestions": [
+    {
+      "id": "src-tq-01",
+      "skills": ["reliability-bias"],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "A modern social media post instead of a historical document.",
+      "prompt": "A post shared 50,000 times says: \"BREAKING: the old library on Elm Street is being knocked down tomorrow!\" It gives no name and no link, and the account was created yesterday. What is the best first step?",
+      "choices": [
+        { "id": "a", "text": "Check who posted it and look for confirmation from independent sources, such as local news or the council" },
+        { "id": "b", "text": "Believe it: so many shares means it must be true", "misconception": "one-source-proves" },
+        { "id": "c", "text": "Believe it: it was posted today, so it is a first-hand primary source", "misconception": "primary-means-true" },
+        { "id": "d", "text": "Ignore it: social media posts are always useless", "misconception": "bias-means-useless" }
+      ],
+      "answer": "a",
+      "explanation": "Shares are not corroboration: 50,000 people repeating one unknown source is still one source. Ask who made it and why, then look for independent confirmation, just as you would with a historical source.",
+      "hint": "How many independent sources are there really?"
+    },
+    {
+      "id": "src-tq-02",
+      "skills": ["primary-secondary", "sourcing"],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "A family photograph with a note added later.",
+      "prompt": "You find a photo of your great-grandparents' wedding. On the back, your aunt wrote \"1948\" in 2010. Which statement is best?",
+      "choices": [
+        { "id": "a", "text": "The photo is a primary source for the wedding; the date was added much later and should be checked" },
+        { "id": "b", "text": "The date must be right, because it is written on the original photo", "misconception": "primary-means-true" },
+        { "id": "c", "text": "The photo is a secondary source, because your aunt wrote on it in 2010", "misconception": "date-made-vs-events" },
+        { "id": "d", "text": "It is an old photo, so everything about it is reliable", "misconception": "authority-equals-reliable" }
+      ],
+      "answer": "a",
+      "explanation": "The photo was taken at the wedding, so it is primary. The note is a separate, later addition by someone who may not have been there; your aunt could be mistaken. You could check it against a marriage record or other family photos.",
+      "hint": "The photo and the note were made at different times, by different people."
+    },
+    {
+      "id": "src-tq-03",
+      "skills": ["sourcing"],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "A museum label rather than a document.",
+      "prompt": "A museum label next to a clay pot says: \"Used by farmers around 300 BCE.\" Which question best tests the label?",
+      "choices": [
+        { "id": "a", "text": "Who wrote the label, when, and what evidence is it based on, such as where the pot was found and how it was dated?" },
+        { "id": "b", "text": "No question is needed: museums are always right", "misconception": "authority-equals-reliable" },
+        { "id": "c", "text": "No question is needed: the label is about 300 BCE, so it was written then and is a primary source", "misconception": "date-made-vs-events" }
+      ],
+      "answer": "a",
+      "explanation": "The pot is the primary source; the label is a modern interpretation written by museum staff. Museums are usually careful, but a label is still a claim based on evidence, and you can ask who wrote it and on what evidence.",
+      "hint": "Is the label as old as the pot?"
+    },
+    {
+      "id": "src-tq-04",
+      "skills": ["evidence-use", "reliability-bias"],
+      "difficulty": 3,
+      "kind": "choice",
+      "context": "A newspaper and a diary describing the same event in different ways.",
+      "prompt": "Read the two sources about a flood in Riverton (a fictional town) in 1903. Which conclusion is best supported?",
+      "figure": {
+        "type": "passage",
+        "text": "Newspaper: \"The waters rose three metres, but the mayor's swift action saved the town.\" Diary of a resident: \"The water reached our upstairs window. No help came from the town hall for two days.\"",
+        "source": "A newspaper report and a resident's diary, Riverton, 1903 (fictional)",
+        "alt": "Two short accounts of the same flood, from a newspaper and a resident's diary; their text follows."
+      },
+      "choices": [
+        { "id": "a", "text": "The flood was severe: both sources agree the water was very high, even though they disagree about the mayor" },
+        { "id": "b", "text": "Nothing can be concluded, because the sources disagree", "misconception": "bias-means-useless" },
+        { "id": "c", "text": "The mayor saved the town, because a newspaper is an official public record", "misconception": "authority-equals-reliable" },
+        { "id": "d", "text": "The mayor did nothing, because the diary says so", "misconception": "one-source-proves" }
+      ],
+      "answer": "a",
+      "explanation": "Where independent sources agree, the water was very high, the claim is corroborated. Where they disagree, about the mayor, one source alone cannot settle it. Look for more evidence, such as council records or other residents' accounts.",
+      "hint": "Find the point where both sources agree."
+    },
+    {
+      "id": "src-tq-05",
+      "skills": ["primary-secondary", "evidence-use"],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "An oral history interview recorded long after the events.",
+      "prompt": "In 2022 a student records an interview with her 90-year-old neighbour about working in a shipyard in 1950. Which statement is best?",
+      "choices": [
+        { "id": "a", "text": "It is a primary source about 1950 shipyard work from someone who was there, but recorded over 70 years later, so details should be checked" },
+        { "id": "b", "text": "It is a secondary source, because it was recorded in 2022", "misconception": "date-made-vs-events" },
+        { "id": "c", "text": "It is a primary source, so every detail is accurate", "misconception": "primary-means-true" },
+        { "id": "d", "text": "It is enough on its own to describe the lives of all shipyard workers", "misconception": "one-source-proves" }
+      ],
+      "answer": "a",
+      "explanation": "The neighbour lived through it, so the interview is first-hand: a primary source. But it was recorded decades later, so memory may have changed details, and one person's experience cannot speak for every worker.",
+      "hint": "Was the speaker there? And how long ago?"
+    },
+    {
+      "id": "src-tq-06",
+      "skills": ["sourcing"],
+      "difficulty": 1,
+      "kind": "short",
+      "context": "A modern company's own advertising instead of a historical source.",
+      "prompt": "A phone company's own website says its new phone is \"the most reliable phone ever made\". In one word, what is the company's main purpose?",
+      "accept": ["sell", "selling", "to sell", "persuade", "to persuade", "persuasion", "advertise", "advertising", "marketing", "profit", "sales"],
+      "explanation": "The company wants to sell its phone, so it describes it in the best possible way. Sourcing works the same on modern sources: ask who made it and why before trusting a claim.",
+      "hint": "Who made the website, and what do they want you to do?"
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "primary-means-true",
+      "label": "Thinks primary means true or most important",
+      "description": "Treats \"primary\" as a mark of quality: believes a primary source is the most important or must be accurate, or that a source that might be wrong cannot be primary.",
+      "skills": ["primary-secondary", "reliability-bias", "evidence-use"],
+      "intervention": "i-primary-means-true"
+    },
+    {
+      "id": "bias-means-useless",
+      "label": "Thinks a biased source is useless",
+      "description": "Throws a source away as soon as its author has a point of view or a motive, instead of asking what it can still show, such as the author's beliefs and aims.",
+      "skills": ["reliability-bias", "evidence-use", "sourcing"],
+      "intervention": "i-bias-means-useless",
+      "prerequisiteGap": "sourcing"
+    },
+    {
+      "id": "authority-equals-reliable",
+      "label": "Trusts a source for being old, official or a textbook",
+      "description": "Assumes a source is reliable because it is old, printed in a book, written by an official or important person, or displayed by an institution, without asking what evidence it rests on.",
+      "skills": ["reliability-bias", "primary-secondary", "sourcing"],
+      "intervention": "i-authority-equals-reliable",
+      "prerequisiteGap": "sourcing"
+    },
+    {
+      "id": "one-source-proves",
+      "label": "Thinks one source is enough to prove a claim",
+      "description": "Treats a single source (or many copies of one source) as proof, or stretches what one source shows into a claim about everyone, instead of looking for corroboration.",
+      "skills": ["evidence-use", "reliability-bias"],
+      "intervention": "i-one-source-proves",
+      "prerequisiteGap": "reliability-bias"
+    },
+    {
+      "id": "date-made-vs-events",
+      "label": "Confuses when a source was made with when the events happened",
+      "description": "Dates a source by the events it describes rather than by when it was made, so a modern book about the past is called primary, or an account written decades later is treated as written at the time.",
+      "skills": ["primary-secondary", "sourcing", "evidence-use"],
+      "intervention": "i-date-made-vs-events",
+      "prerequisiteGap": "primary-secondary"
+    }
+  ],
+  "interventions": [
+    {
+      "id": "i-primary-means-true",
+      "title": "Primary means \"from the time\", not \"true\"",
+      "steps": [
+        "Primary only answers one question: was this made at the time, or by someone who was there?",
+        "It does not answer: is it accurate? Is it important?",
+        "Think of a friend telling you about a football match they watched. They were there, so it is first-hand. Could they still exaggerate or remember wrongly? Yes.",
+        "So sort sources in two separate steps. Step one: primary or secondary? Step two: how far can I trust it?"
+      ],
+      "workedExample": "A worker's 1850 diary says: \"Our boss is the cruellest man alive.\" Step one: made at the time by someone there, so primary. Step two: the worker may be angry and exaggerating, so check other sources. Primary, but not automatically true.",
+      "tryIt": {
+        "prompt": "A soldier's letter from the time says his side won every battle. Is it primary? Type yes or no.",
+        "accept": ["yes", "yes, primary", "primary"]
+      },
+      "reteach": "Draw two columns on the board: \"Primary or secondary?\" and \"How far can I trust it?\". Read out five short made-up sources (for example a boastful letter from the time, a careful modern history book, an advertisement from the time). For each, the class votes on column one first, then column two. Highlight cases where a source is primary but not trustworthy, and secondary but careful. Finish by having students write one sentence explaining why the two columns are separate."
+    },
+    {
+      "id": "i-bias-means-useless",
+      "title": "Biased does not mean useless",
+      "steps": [
+        "Almost every source has a point of view. If we threw away every biased source, we would have almost nothing left.",
+        "Ask two questions instead. First: what can this source tell me about what happened? Maybe not much.",
+        "Second: what does it tell me about the person who made it, what they believed, feared or wanted? Often a lot.",
+        "Then check its claims about events against other sources."
+      ],
+      "workedExample": "A mill owner writes: \"My workers are perfectly happy.\" Weak evidence that workers were happy. Strong evidence that owners wanted the public to think so, and that someone was criticising them.",
+      "tryIt": {
+        "prompt": "An advertisement says a soap \"makes you beautiful\". Can it show how companies tried to sell soap? Type yes or no.",
+        "accept": ["yes"]
+      },
+      "reteach": "Write a one-sided made-up source on the board, such as a campaign leaflet: \"Vote Green, the only honest candidate!\". Ask students to list what it CANNOT tell us (whether the candidate is honest) and then what it CAN tell us (what the campaign wanted voters to think, which issues mattered, that there was an election). Build both lists together. Repeat with a second source in pairs on paper, then share one 'can tell us' idea from each pair."
+    },
+    {
+      "id": "i-authority-equals-reliable",
+      "title": "Ask what the evidence is, not who said it",
+      "steps": [
+        "Old, printed, official or famous does not make a source reliable on its own.",
+        "Ask: was the author in a position to know? Were they there, or did they use good evidence?",
+        "Ask: did the author have a reason to present things a certain way? Officials and textbooks have points of view too.",
+        "Ask: what is the claim based on, and do other sources agree?"
+      ],
+      "workedExample": "A 1925 textbook says a colony's founding was peaceful. It was written long after, does not show its evidence, and may reflect attitudes of 1925. A 2019 study that compares letters from both sides gives a stronger basis, even though it is newer.",
+      "tryIt": {
+        "prompt": "Is a source reliable just because it is very old? Type yes or no.",
+        "accept": ["no"]
+      },
+      "reteach": "Write three made-up claims on the board, each with a source: a 1900 encyclopedia, a police report, a modern historian's book with footnotes. Ask the class to rank which to trust most, then reveal one fact about each (the encyclopedia copied an older rumour; the police officer was accused in the event; the historian used court records). Discuss how the ranking changes. Conclude with the rule on the board: \"Who knew? Who gained? What's the evidence?\""
+    },
+    {
+      "id": "i-one-source-proves",
+      "title": "One source is a lead, not proof",
+      "steps": [
+        "One source tells you what one person or group recorded. It is a lead to follow.",
+        "Ask: how big is my claim? A claim about one person needs less evidence than a claim about everyone.",
+        "Look for independent sources: made by different people who did not copy each other.",
+        "Where independent sources agree, the claim is stronger. Repeating the same source many times does not count."
+      ],
+      "workedExample": "Claim: \"Most families in the town were poor in 1900.\" One letter from a poor family is not enough. A tax record, a charity report and several letters all pointing the same way would support it much better.",
+      "tryIt": {
+        "prompt": "A rumour is shared by 1,000 people who all heard it from the same person. How many independent sources is that? Type a number.",
+        "accept": ["1", "one"]
+      },
+      "reteach": "Make a 'claim ladder' on the board with three rungs: \"one source says\", \"several independent sources agree\", \"many kinds of sources agree\". Give students a made-up claim, such as \"the town's bakery closed in 1910\", and list possible sources on paper slips (a diary, a newspaper, a tax record, a second diary that copies the first). Students decide which rung each combination reaches, and spot the copy that does not count as independent."
+    },
+    {
+      "id": "i-date-made-vs-events",
+      "title": "Two dates: when it happened, when it was made",
+      "steps": [
+        "Every source has two dates that matter.",
+        "Date one: when did the events it describes happen?",
+        "Date two: when was the source itself made?",
+        "Write both down. If date two is much later than date one, the source is either a later memory or a secondary account, not a record made at the time."
+      ],
+      "workedExample": "A 1998 history book about 1840s mills. Events: 1840s. Made: 1998. The gap is about 150 years and the author was not there, so it is secondary, even though it is about the 1840s.",
+      "tryIt": {
+        "prompt": "A film made in 2005 shows a battle from 1415. In what year was the source made? Type the year.",
+        "accept": ["2005"]
+      },
+      "reteach": "Draw a long timeline on the board. Read out made-up sources one at a time (a 2010 book about 1600, a 1600 diary, a 1960 memoir about 1916, a 2020 interview about 1950). For each, a student marks the event date with a circle and the date made with a cross, joined by an arrow. Ask: when the circle and cross are close and the maker was there, what kind of source is it? When they are far apart? Students then label each source on paper."
+    }
+  ],
+  "accessibilityNotes": [
+    "All source excerpts are short passages with text alternatives; no question depends on images.",
+    "All sources are clearly labelled as fictional or generic so learners are not misled about real events.",
+    "Explanations restate the key facts of each source so they make sense read aloud without the passage.",
+    "Short-answer questions accept common variants (for example \"persuade\" or \"persuasion\") and ignore case and spacing."
+  ]
+}

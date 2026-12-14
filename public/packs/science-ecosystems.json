@@ -1,0 +1,1806 @@
+{
+  "schemaVersion": 1,
+  "id": "science-ecosystems",
+  "version": "1.0.0",
+  "subject": "Science",
+  "topic": "Ecosystems: energy flow in food webs",
+  "level": "Grades 5–8",
+  "locale": "en",
+  "description": "Read food-chain arrows, tell producers from consumers and decomposers, explain why energy shrinks at each level, and predict how changes ripple through a food web.",
+  "skills": [
+    {
+      "id": "read-arrows",
+      "name": "Read food-chain and food-web arrows",
+      "description": "Interpret an arrow as the direction energy flows: it starts at the food and points to the organism that eats it."
+    },
+    {
+      "id": "roles",
+      "name": "Producers, consumers and decomposers",
+      "description": "Identify how each organism gets its energy: producers capture sunlight, consumers eat other organisms, and decomposers break down dead material."
+    },
+    {
+      "id": "energy-loss",
+      "name": "Energy loss between trophic levels",
+      "description": "Explain why only about 10 percent of energy passes to each higher level, and why top predators are few."
+    },
+    {
+      "id": "predict-changes",
+      "name": "Predict effects of changes in a food web",
+      "description": "Trace how removing or adding a species ripples through a food web, including organisms that are not directly linked to it."
+    }
+  ],
+  "prerequisites": [
+    {
+      "skill": "energy-loss",
+      "requires": [
+        "read-arrows",
+        "roles"
+      ],
+      "why": "You need to know which way energy moves and where it enters (producers) before you can track how much is lost at each step."
+    },
+    {
+      "skill": "predict-changes",
+      "requires": [
+        "read-arrows"
+      ],
+      "why": "Predicting what happens when a species changes depends on reading correctly who eats whom."
+    }
+  ],
+  "questions": [
+    {
+      "id": "eco-arrows-01",
+      "skills": [
+        "read-arrows"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "In a food chain diagram, what does each arrow show?",
+      "figure": {
+        "type": "chain",
+        "items": [
+          "Grass",
+          "Grasshopper",
+          "Frog"
+        ],
+        "alt": "A food chain: grass is eaten by grasshoppers, and grasshoppers are eaten by frogs. Arrows point from grass to grasshopper and from grasshopper to frog."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "The direction energy flows: from the food to the organism that eats it"
+        },
+        {
+          "id": "b",
+          "text": "Who hunts whom: the arrow points from the hunter to the food it catches",
+          "misconception": "arrow-reversed"
+        },
+        {
+          "id": "c",
+          "text": "Which organism is larger: the arrow points to the bigger one",
+          "misconception": "bigger-more-energy"
+        }
+      ],
+      "answer": "a",
+      "hint": "Think about what moves from the grass into the grasshopper when it eats.",
+      "explanation": "An arrow in a food chain means \"is eaten by\" or \"gives energy to.\" It starts at the food and points to the eater, so it shows the direction energy flows. Grass gives energy to the grasshopper, and the grasshopper gives energy to the frog."
+    },
+    {
+      "id": "eco-arrows-02",
+      "skills": [
+        "read-arrows"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "In this food chain, what does the frog eat?",
+      "figure": {
+        "type": "chain",
+        "items": [
+          "Grass",
+          "Grasshopper",
+          "Frog"
+        ],
+        "alt": "A food chain: grass is eaten by grasshoppers, and grasshoppers are eaten by frogs. Arrows point from grass to grasshopper and from grasshopper to frog."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Grasshoppers"
+        },
+        {
+          "id": "b",
+          "text": "Nothing in this chain; the frog is eaten by the grasshopper",
+          "misconception": "arrow-reversed"
+        },
+        {
+          "id": "c",
+          "text": "Grass, because the frog is at the end of the chain",
+          "misconception": "arrow-reversed"
+        }
+      ],
+      "answer": "a",
+      "hint": "Find the arrow that points to the frog. Where does it start?",
+      "explanation": "The arrow that points to the frog starts at the grasshopper. That means the grasshopper is eaten by the frog, so the frog eats grasshoppers. The frog gets the energy of the grass only indirectly, through the grasshopper."
+    },
+    {
+      "id": "eco-arrows-03",
+      "skills": [
+        "read-arrows"
+      ],
+      "difficulty": 1,
+      "kind": "short",
+      "prompt": "A hawk eats a snake. You draw one arrow between them in a food chain. Which organism does the arrow point to? Type its name.",
+      "accept": [
+        "hawk",
+        "the hawk",
+        "a hawk",
+        "halcón",
+        "el halcón",
+        "halcon"
+      ],
+      "errorPatterns": [
+        {
+          "answers": [
+            "snake",
+            "the snake",
+            "a snake",
+            "serpiente",
+            "la serpiente"
+          ],
+          "misconception": "arrow-reversed"
+        }
+      ],
+      "hint": "Energy moves from the food into the eater.",
+      "explanation": "The arrow points to the hawk. Energy stored in the snake's body passes to the hawk when the hawk eats it, so the arrow starts at the snake and points to the hawk."
+    },
+    {
+      "id": "eco-arrows-04",
+      "skills": [
+        "read-arrows"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "This pond food web is written as a list of arrows. Which organisms eat tadpoles?",
+      "figure": {
+        "type": "list",
+        "items": [
+          "Algae → Snail",
+          "Algae → Tadpole",
+          "Snail → Duck",
+          "Tadpole → Fish",
+          "Tadpole → Heron",
+          "Fish → Heron"
+        ],
+        "alt": "A pond food web shown as six arrows: algae to snail, algae to tadpole, snail to duck, tadpole to fish, tadpole to heron, and fish to heron."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Fish and herons"
+        },
+        {
+          "id": "b",
+          "text": "Algae",
+          "misconception": "arrow-reversed"
+        },
+        {
+          "id": "c",
+          "text": "Snails and ducks"
+        }
+      ],
+      "answer": "a",
+      "hint": "Look for arrows that start at the tadpole. Where do they point?",
+      "explanation": "Two arrows start at the tadpole: one points to the fish and one points to the heron. Arrows point to the eater, so fish and herons eat tadpoles. The arrow from algae to tadpole means tadpoles eat algae, not the other way around."
+    },
+    {
+      "id": "eco-arrows-05",
+      "skills": [
+        "read-arrows"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Mia drew a food chain with arrows going from owl to mouse, and from mouse to seeds. What should she change?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Reverse the arrows so they go from seeds to mouse to owl, the way energy flows"
+        },
+        {
+          "id": "b",
+          "text": "Nothing; arrows should point to the food each animal eats",
+          "misconception": "arrow-reversed"
+        },
+        {
+          "id": "c",
+          "text": "Put the owl in the middle, because it is the biggest",
+          "misconception": "bigger-more-energy"
+        }
+      ],
+      "answer": "a",
+      "hint": "Where does the energy start? Plants and seeds store energy from sunlight.",
+      "explanation": "Energy starts in the seeds, which stored it from sunlight. The mouse eats the seeds, and the owl eats the mouse. Arrows show energy flow, so they should go from seeds to mouse, and from mouse to owl."
+    },
+    {
+      "id": "eco-arrows-06",
+      "skills": [
+        "read-arrows"
+      ],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "In this food chain, the robin gets its energy directly from which organism? Type its name.",
+      "figure": {
+        "type": "chain",
+        "items": [
+          "Oak leaves",
+          "Caterpillar",
+          "Robin",
+          "Hawk"
+        ],
+        "alt": "A food chain: oak leaves are eaten by caterpillars, caterpillars are eaten by robins, and robins are eaten by hawks."
+      },
+      "accept": [
+        "caterpillar",
+        "caterpillars",
+        "the caterpillar",
+        "oruga",
+        "la oruga",
+        "orugas"
+      ],
+      "errorPatterns": [
+        {
+          "answers": [
+            "hawk",
+            "the hawk",
+            "hawks",
+            "halcón",
+            "el halcón",
+            "halcon"
+          ],
+          "misconception": "arrow-reversed"
+        }
+      ],
+      "hint": "Find the arrow that points to the robin.",
+      "explanation": "The arrow that points to the robin starts at the caterpillar, so the robin eats caterpillars and gets its energy directly from them. The hawk is above the robin: it eats robins, so energy flows from the robin to the hawk."
+    },
+    {
+      "id": "eco-arrows-07",
+      "skills": [
+        "read-arrows"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "In this meadow food web, which animal eats the greatest number of different kinds of food?",
+      "figure": {
+        "type": "list",
+        "items": [
+          "Grass → Rabbit",
+          "Grass → Deer",
+          "Seeds → Mouse",
+          "Rabbit → Fox",
+          "Rabbit → Hawk",
+          "Mouse → Hawk",
+          "Mouse → Fox",
+          "Snake → Hawk",
+          "Mouse → Snake"
+        ],
+        "alt": "A meadow food web shown as nine arrows: grass to rabbit, grass to deer, seeds to mouse, rabbit to fox, rabbit to hawk, mouse to hawk, mouse to fox, snake to hawk, and mouse to snake."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Hawk"
+        },
+        {
+          "id": "b",
+          "text": "Mouse",
+          "misconception": "arrow-reversed"
+        },
+        {
+          "id": "c",
+          "text": "Grass",
+          "misconception": "arrow-reversed"
+        },
+        {
+          "id": "d",
+          "text": "Fox"
+        }
+      ],
+      "answer": "a",
+      "hint": "For each animal, count the arrows that point to it.",
+      "explanation": "Count the arrows that point to each animal, because arrows point to the eater. Three arrows point to the hawk, from the rabbit, the mouse and the snake, so the hawk eats three kinds of food. Two arrows point to the fox. The mouse has three arrows leaving it, which means three different animals eat the mouse, not that the mouse eats them."
+    },
+    {
+      "id": "eco-roles-01",
+      "skills": [
+        "roles"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Where does a green plant get the energy it uses to make its food?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "From sunlight, captured by its leaves"
+        },
+        {
+          "id": "b",
+          "text": "From nutrients it absorbs from the soil",
+          "misconception": "plants-eat-soil"
+        },
+        {
+          "id": "c",
+          "text": "From the water it takes in through its roots",
+          "misconception": "plants-eat-soil"
+        }
+      ],
+      "answer": "a",
+      "hint": "Plants are called producers because they make their own food. What do they need light for?",
+      "explanation": "Plants are producers. In photosynthesis their leaves capture energy from sunlight and use it to turn carbon dioxide and water into sugar. Water and minerals from the soil are needed, but they are not the plant's energy source."
+    },
+    {
+      "id": "eco-roles-02",
+      "skills": [
+        "roles"
+      ],
+      "difficulty": 1,
+      "kind": "short",
+      "prompt": "Name the producer in this food chain.",
+      "figure": {
+        "type": "chain",
+        "items": [
+          "Clover",
+          "Rabbit",
+          "Fox"
+        ],
+        "alt": "A food chain: clover is eaten by rabbits, and rabbits are eaten by foxes."
+      },
+      "accept": [
+        "clover",
+        "the clover",
+        "trébol",
+        "el trébol",
+        "trebol"
+      ],
+      "errorPatterns": [
+        {
+          "answers": [
+            "fox",
+            "the fox",
+            "zorro",
+            "el zorro"
+          ],
+          "misconception": "arrow-reversed"
+        }
+      ],
+      "hint": "The producer makes its own food from sunlight. It is where the energy enters the chain.",
+      "explanation": "Clover is the producer. It is a plant that makes its own food from sunlight, and it is at the start of the chain, where the arrows begin. The rabbit and the fox are consumers because they get energy by eating other organisms."
+    },
+    {
+      "id": "eco-roles-03",
+      "skills": [
+        "roles"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "What do decomposers, such as bacteria, fungi and earthworms, do in an ecosystem?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Break down dead plants, dead animals and wastes, returning nutrients to the soil"
+        },
+        {
+          "id": "b",
+          "text": "Turn dead material back into energy that plants can use again",
+          "misconception": "energy-recycled"
+        },
+        {
+          "id": "c",
+          "text": "Make food for plants, which plants then take up from the soil",
+          "misconception": "plants-eat-soil"
+        }
+      ],
+      "answer": "a",
+      "hint": "Decomposers recycle matter. Do plants need energy from the soil, or from the Sun?",
+      "explanation": "Decomposers feed on dead plants, dead animals and wastes, breaking them into simple nutrients that go back to the soil and air. Plants reuse those nutrients as raw materials. The energy decomposers get is used up and released as heat, so it does not go back to plants. Plants still need sunlight for energy."
+    },
+    {
+      "id": "eco-roles-04",
+      "skills": [
+        "roles"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "A bean seed grows in a pot of soil for two months. The plant becomes much heavier, but the soil weighs almost the same as before. Where did most of the plant's new mass come from?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Carbon dioxide from the air and water, made into sugar using energy from sunlight"
+        },
+        {
+          "id": "b",
+          "text": "The soil, which the plant eats through its roots",
+          "misconception": "plants-eat-soil"
+        },
+        {
+          "id": "c",
+          "text": "Plant food (fertilizer) in the soil, which the plant digests",
+          "misconception": "plants-eat-soil"
+        }
+      ],
+      "answer": "a",
+      "hint": "If the soil barely changed, the mass must have come from something else the plant takes in.",
+      "explanation": "The soil hardly changed, so it cannot be the main source. Plants take carbon dioxide from the air and water through their roots, and use the energy of sunlight to build sugar from them. That sugar becomes the plant's body. Soil supplies only small amounts of minerals."
+    },
+    {
+      "id": "eco-roles-05",
+      "skills": [
+        "roles"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "A fox eats a rabbit that ate grass. Where did the energy in the fox's muscles originally come from?",
+      "figure": {
+        "type": "chain",
+        "items": [
+          "Grass",
+          "Rabbit",
+          "Fox"
+        ],
+        "alt": "A food chain: grass is eaten by rabbits, and rabbits are eaten by foxes."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "The Sun"
+        },
+        {
+          "id": "b",
+          "text": "Nutrients in the soil, taken up by the grass",
+          "misconception": "plants-eat-soil"
+        },
+        {
+          "id": "c",
+          "text": "Dead animals, whose energy decomposers recycled back to the grass",
+          "misconception": "energy-recycled"
+        }
+      ],
+      "answer": "a",
+      "hint": "Follow the energy backward along the chain. Where did the grass get its energy?",
+      "explanation": "Follow the chain backward: the fox got energy from the rabbit, the rabbit got it from the grass, and the grass captured it from sunlight during photosynthesis. So the energy came from the Sun. Soil nutrients are building materials, not an energy source, and decomposers do not send energy back to plants."
+    },
+    {
+      "id": "eco-roles-06",
+      "skills": [
+        "roles"
+      ],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "Fungi growing on a fallen log are slowly breaking the dead wood down. In one word, what role do the fungi play in the ecosystem?",
+      "accept": [
+        "decomposer",
+        "decomposers",
+        "a decomposer",
+        "descomponedor",
+        "descomponedores",
+        "un descomponedor",
+        "descomponedora"
+      ],
+      "errorPatterns": [
+        {
+          "answers": [
+            "producer",
+            "producers",
+            "a producer",
+            "productor",
+            "productores",
+            "un productor"
+          ],
+          "misconception": "plants-eat-soil"
+        }
+      ],
+      "hint": "They are not making food from sunlight. They feed on dead material.",
+      "explanation": "The fungi are decomposers. They cannot make food from sunlight; instead they feed on dead material and break it into simple nutrients that return to the soil. Growing out of the ground or out of wood does not make something a producer."
+    },
+    {
+      "id": "eco-roles-07",
+      "skills": [
+        "roles",
+        "predict-changes"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Imagine all the decomposers in a forest suddenly disappeared. What would most likely happen over many years?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Dead leaves and bodies would pile up, nutrients would stay locked inside them, and plants would grow more poorly"
+        },
+        {
+          "id": "b",
+          "text": "Nothing much, because plants get their food from the soil, which would still be there",
+          "misconception": "plants-eat-soil"
+        },
+        {
+          "id": "c",
+          "text": "The forest would run out of energy, because decomposers recycle energy back to plants",
+          "misconception": "energy-recycled"
+        }
+      ],
+      "answer": "a",
+      "hint": "Decomposers recycle matter, not energy. What would happen to the nutrients in dead things?",
+      "explanation": "Decomposers return nutrients, such as nitrogen, from dead material to the soil. Without them, dead matter would build up and those nutrients would stay locked away, so plants would slowly run short of minerals and grow poorly. Energy would still arrive from the Sun, because energy is never recycled by decomposers."
+    },
+    {
+      "id": "eco-energy-01",
+      "skills": [
+        "energy-loss"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "When a rabbit eats grass, what happens to most of the energy that was stored in the grass the rabbit eats?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The rabbit uses it to move, breathe and keep warm, and it leaves as heat; only a small part is stored in the rabbit's body"
+        },
+        {
+          "id": "b",
+          "text": "All of it is stored in the rabbit's body, ready for the next animal",
+          "misconception": "energy-recycled"
+        },
+        {
+          "id": "c",
+          "text": "It goes back to the grass to be used again",
+          "misconception": "energy-recycled"
+        }
+      ],
+      "answer": "a",
+      "hint": "A rabbit is busy all day: hopping, breathing, staying warm. What does that cost?",
+      "explanation": "Most of the energy is used for living: moving, breathing, digesting and keeping warm. That energy ends up as heat, which spreads into the surroundings. Some energy also stays in parts the rabbit does not digest. Only about a tenth gets built into the rabbit's body, where the next animal could get it."
+    },
+    {
+      "id": "eco-energy-02",
+      "skills": [
+        "energy-loss"
+      ],
+      "difficulty": 1,
+      "kind": "short",
+      "prompt": "As a rule of thumb, about what percent of the energy at one level of a food chain is passed on to the next level? Type a number.",
+      "accept": [
+        "10",
+        "10%",
+        "10 percent",
+        "ten",
+        "about 10",
+        "diez",
+        "10 por ciento"
+      ],
+      "errorPatterns": [
+        {
+          "answers": [
+            "100",
+            "100%",
+            "100 percent",
+            "all",
+            "cien",
+            "todo"
+          ],
+          "misconception": "energy-recycled"
+        }
+      ],
+      "hint": "It is called the \"ten percent rule.\"",
+      "explanation": "About 10 percent. This is called the ten percent rule. Real values vary, often between about 5 and 20 percent, but in every case most of the energy, roughly 90 percent, is used for living and lost as heat instead of being passed on."
+    },
+    {
+      "id": "eco-energy-03",
+      "skills": [
+        "energy-loss",
+        "read-arrows"
+      ],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "The grass in this food chain stores 10,000 units of energy. Using the ten percent rule, about how many units of energy reach the frog? Type a number.",
+      "figure": {
+        "type": "chain",
+        "items": [
+          "Grass",
+          "Grasshopper",
+          "Frog",
+          "Snake"
+        ],
+        "alt": "A food chain: grass is eaten by grasshoppers, grasshoppers are eaten by frogs, and frogs are eaten by snakes."
+      },
+      "accept": [
+        "100"
+      ],
+      "numeric": true,
+      "errorPatterns": [
+        {
+          "answers": [
+            "10000",
+            "10,000"
+          ],
+          "misconception": "energy-recycled"
+        }
+      ],
+      "hint": "Take one tenth for each arrow you cross: grass to grasshopper, then grasshopper to frog.",
+      "explanation": "The frog is two steps from the grass. Grasshoppers get about one tenth of 10,000, which is 1,000 units. Frogs get about one tenth of 1,000, which is 100 units. The snake, one step higher, would get only about 10."
+    },
+    {
+      "id": "eco-energy-04",
+      "skills": [
+        "energy-loss"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Why are there usually far fewer hawks than mice in a field?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Most energy is lost as heat at each step up, so only enough energy reaches the top to support a few hawks"
+        },
+        {
+          "id": "b",
+          "text": "Hawks are bigger, so each one holds more energy and fewer are needed",
+          "misconception": "bigger-more-energy"
+        },
+        {
+          "id": "c",
+          "text": "Hawks need little food, because the energy they eat keeps being recycled in their bodies",
+          "misconception": "energy-recycled"
+        }
+      ],
+      "answer": "a",
+      "hint": "Compare how much energy is available to the mice and to the hawks.",
+      "explanation": "Mice eat plants and get about a tenth of the plants' energy. Hawks eat mice and get only about a tenth of that. With so little energy reaching the top level, the field can feed only a few hawks, even though each hawk is large and needs a lot of food."
+    },
+    {
+      "id": "eco-energy-05",
+      "skills": [
+        "energy-loss"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "The table shows the energy at each level of a grassland. Which level has the most energy available?",
+      "figure": {
+        "type": "table",
+        "columns": [
+          "Level",
+          "Example",
+          "Energy (units per square meter per year)"
+        ],
+        "rows": [
+          [
+            "Producers",
+            "Grass",
+            "20000"
+          ],
+          [
+            "Primary consumers",
+            "Grasshoppers",
+            "2000"
+          ],
+          [
+            "Secondary consumers",
+            "Mice",
+            "200"
+          ],
+          [
+            "Tertiary consumers",
+            "Hawks",
+            "20"
+          ]
+        ],
+        "alt": "A table of energy by level: producers (grass) 20,000 units; primary consumers (grasshoppers) 2,000; secondary consumers (mice) 200; tertiary consumers (hawks) 20."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Producers"
+        },
+        {
+          "id": "b",
+          "text": "Tertiary consumers, because hawks are the largest animals",
+          "misconception": "bigger-more-energy"
+        },
+        {
+          "id": "c",
+          "text": "All levels have the same energy, because it is passed along",
+          "misconception": "energy-recycled"
+        }
+      ],
+      "answer": "a",
+      "hint": "Read the energy column from top to bottom.",
+      "explanation": "The producers have the most energy, 20,000 units. Each level above has about one tenth of the level below: 2,000, then 200, then 20. Hawks are big animals, but the hawk level as a whole has the least energy."
+    },
+    {
+      "id": "eco-energy-06",
+      "skills": [
+        "energy-loss"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "A student says: \"An energy pyramid should be widest at the top, because hawks are the biggest animals.\" Which reply is correct?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "No. Each level has only about one tenth of the energy of the level below, so the pyramid gets narrower toward the top"
+        },
+        {
+          "id": "b",
+          "text": "Yes. Bigger animals store more energy, so the top level is the widest",
+          "misconception": "bigger-more-energy"
+        },
+        {
+          "id": "c",
+          "text": "No. It should be the same width at every level, because energy is passed on without loss",
+          "misconception": "energy-recycled"
+        }
+      ],
+      "answer": "a",
+      "hint": "The width of each layer shows the energy of the whole level, not the size of one animal.",
+      "explanation": "The width of each layer stands for the total energy in that whole level. Producers hold the most, and each level up has roughly one tenth as much, because most energy is lost as heat. So an energy pyramid is always widest at the bottom, no matter how large the top predators are."
+    },
+    {
+      "id": "eco-energy-07",
+      "skills": [
+        "energy-loss",
+        "roles"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "Matter, such as carbon and nitrogen, cycles through an ecosystem again and again. Why can't energy be reused in the same way?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "At each level, energy leaves mostly as heat, which no organism can use as food, so new energy from sunlight must keep coming in"
+        },
+        {
+          "id": "b",
+          "text": "It can: decomposers return energy to the soil, and plants take it up again",
+          "misconception": "energy-recycled"
+        },
+        {
+          "id": "c",
+          "text": "Plants take in energy through their roots, so it never needs to be reused",
+          "misconception": "plants-eat-soil"
+        }
+      ],
+      "answer": "a",
+      "hint": "Where does the energy go when an animal moves or keeps warm?",
+      "explanation": "Energy is not destroyed, but at each level most of it turns into heat that spreads into the surroundings. Living things cannot turn that heat back into food. Matter, on the other hand, is returned to the soil and air by decomposers and reused. So matter cycles, while energy flows one way and must be resupplied by the Sun."
+    },
+    {
+      "id": "eco-change-01",
+      "skills": [
+        "predict-changes",
+        "read-arrows"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "If all the foxes were removed from this food chain, what would most likely happen to the rabbits at first?",
+      "figure": {
+        "type": "chain",
+        "items": [
+          "Grass",
+          "Rabbit",
+          "Fox"
+        ],
+        "alt": "A food chain: grass is eaten by rabbits, and rabbits are eaten by foxes."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "The number of rabbits would increase"
+        },
+        {
+          "id": "b",
+          "text": "The number of rabbits would decrease, because rabbits eat foxes",
+          "misconception": "arrow-reversed"
+        },
+        {
+          "id": "c",
+          "text": "Nothing would change for the rabbits",
+          "misconception": "predator-only-prey"
+        }
+      ],
+      "answer": "a",
+      "hint": "Foxes eat rabbits. What happens when nothing is hunting the rabbits?",
+      "explanation": "Foxes eat rabbits. With no foxes, fewer rabbits are eaten, so the rabbit population grows, at least until the rabbits start to run short of grass."
+    },
+    {
+      "id": "eco-change-02",
+      "skills": [
+        "predict-changes"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "In the same chain, after the foxes disappear, what most likely happens to the grass over the next few years?",
+      "figure": {
+        "type": "chain",
+        "items": [
+          "Grass",
+          "Rabbit",
+          "Fox"
+        ],
+        "alt": "A food chain: grass is eaten by rabbits, and rabbits are eaten by foxes."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "The grass decreases, because the growing rabbit population eats more of it"
+        },
+        {
+          "id": "b",
+          "text": "Nothing happens to the grass, because foxes do not eat grass",
+          "misconception": "predator-only-prey"
+        },
+        {
+          "id": "c",
+          "text": "The grass increases, because there are fewer animals in the chain",
+          "misconception": "predator-only-prey"
+        }
+      ],
+      "answer": "a",
+      "hint": "First decide what happens to the rabbits. Then think about what the rabbits eat.",
+      "explanation": "Removing foxes lets the rabbit population grow. More rabbits eat more grass, so the grass decreases. Foxes never eat grass, but the change still reaches it through the rabbits. Effects in a food web ripple along more than one link."
+    },
+    {
+      "id": "eco-change-03",
+      "skills": [
+        "predict-changes"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Along parts of the Pacific coast, sea otters eat sea urchins, and sea urchins eat kelp, a large seaweed. When hunters removed most of the otters, what happened to the kelp forests?",
+      "figure": {
+        "type": "chain",
+        "items": [
+          "Kelp",
+          "Sea urchin",
+          "Sea otter"
+        ],
+        "alt": "A food chain: kelp is eaten by sea urchins, and sea urchins are eaten by sea otters."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "The kelp forests shrank, because urchin numbers rose and the urchins ate the kelp"
+        },
+        {
+          "id": "b",
+          "text": "The kelp was not affected, because otters do not eat kelp",
+          "misconception": "predator-only-prey"
+        },
+        {
+          "id": "c",
+          "text": "The kelp grew more, because the otters had been eating it",
+          "misconception": "arrow-reversed"
+        }
+      ],
+      "answer": "a",
+      "hint": "Start with the otters, then move one link down at a time.",
+      "explanation": "With fewer otters eating them, sea urchins multiplied. The extra urchins grazed heavily on kelp, and in many places the kelp forests were stripped bare. When otters returned, urchins dropped and kelp recovered. Removing one predator changed a whole underwater forest it never ate."
+    },
+    {
+      "id": "eco-change-04",
+      "skills": [
+        "predict-changes",
+        "read-arrows"
+      ],
+      "difficulty": 2,
+      "kind": "short",
+      "prompt": "A disease kills most of the crayfish in this stream. Will the snail population most likely go up or go down? Type up or down.",
+      "figure": {
+        "type": "chain",
+        "items": [
+          "Algae",
+          "Snail",
+          "Crayfish",
+          "Raccoon"
+        ],
+        "alt": "A stream food chain: algae are eaten by snails, snails are eaten by crayfish, and crayfish are eaten by raccoons."
+      },
+      "accept": [
+        "up",
+        "go up",
+        "goes up",
+        "increase",
+        "increases",
+        "it goes up",
+        "sube",
+        "subir",
+        "aumenta",
+        "aumentar",
+        "sube la población"
+      ],
+      "errorPatterns": [
+        {
+          "answers": [
+            "down",
+            "go down",
+            "goes down",
+            "decrease",
+            "decreases",
+            "baja",
+            "bajar",
+            "disminuye",
+            "disminuir"
+          ],
+          "misconception": "arrow-reversed"
+        }
+      ],
+      "hint": "Crayfish eat snails. Fewer crayfish means what for the snails?",
+      "explanation": "The arrow from snail to crayfish means crayfish eat snails. With fewer crayfish, fewer snails are eaten, so the snail population most likely goes up. Over time the extra snails would also eat more algae."
+    },
+    {
+      "id": "eco-change-05",
+      "skills": [
+        "predict-changes",
+        "read-arrows"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "In this food web, owls eat only mice. A disease wipes out most of the rabbits. What is most likely to happen to the owls?",
+      "figure": {
+        "type": "list",
+        "items": [
+          "Grass → Rabbit",
+          "Grass → Mouse",
+          "Rabbit → Fox",
+          "Mouse → Fox",
+          "Mouse → Owl"
+        ],
+        "alt": "A food web shown as five arrows: grass to rabbit, grass to mouse, rabbit to fox, mouse to fox, and mouse to owl."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Owls are likely to decrease, because hungry foxes will eat more mice, leaving less food for owls"
+        },
+        {
+          "id": "b",
+          "text": "Owls are not affected, because owls do not eat rabbits",
+          "misconception": "predator-only-prey"
+        },
+        {
+          "id": "c",
+          "text": "Owls increase, because rabbits no longer eat owls",
+          "misconception": "arrow-reversed"
+        }
+      ],
+      "answer": "a",
+      "hint": "Who else ate the rabbits? What will that animal eat instead?",
+      "explanation": "Foxes eat both rabbits and mice. With few rabbits left, foxes will eat more mice. Fewer mice means less food for the owls, which eat only mice, so the owls will likely decrease. The owls are affected even though they never ate rabbits, because they share a food source with the foxes."
+    },
+    {
+      "id": "eco-change-06",
+      "skills": [
+        "predict-changes"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "prompt": "Which statement about food webs is true?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A change in one population can affect organisms that it never eats and that never eat it"
+        },
+        {
+          "id": "b",
+          "text": "Removing a predator affects only the animals it eats",
+          "misconception": "predator-only-prey"
+        },
+        {
+          "id": "c",
+          "text": "Each organism is affected only by the organisms directly linked to it by an arrow",
+          "misconception": "predator-only-prey"
+        }
+      ],
+      "answer": "a",
+      "hint": "Think of the foxes, rabbits and grass. Did removing foxes affect the grass?",
+      "explanation": "Organisms in a food web are connected through chains of links. A change to one population passes to its food, then to that food's food, and also to its competitors. For example, removing foxes affects grass through the rabbits, even though foxes and grass are not directly linked."
+    },
+    {
+      "id": "eco-change-07",
+      "skills": [
+        "predict-changes"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "prompt": "A pesticide kills nearly all the grasshoppers in a field. Grasshoppers eat grass, frogs eat grasshoppers, and snakes eat frogs. What is most likely to happen to the snakes?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Snakes decrease, because frogs lose their food and become fewer"
+        },
+        {
+          "id": "b",
+          "text": "Snakes are not affected, because snakes do not eat grasshoppers",
+          "misconception": "predator-only-prey"
+        },
+        {
+          "id": "c",
+          "text": "Snakes increase, because grasshoppers no longer eat them",
+          "misconception": "arrow-reversed"
+        }
+      ],
+      "answer": "a",
+      "hint": "Move up the chain one link at a time: grasshoppers, then frogs, then snakes.",
+      "explanation": "Without grasshoppers, frogs lose their food and their numbers fall. With fewer frogs, snakes have less to eat, so the snake population is likely to fall too. Meanwhile, the grass would probably grow more, because fewer grasshoppers are eating it."
+    },
+    {
+      "id": "eco-change-08",
+      "skills": [
+        "predict-changes"
+      ],
+      "difficulty": 1,
+      "kind": "choice",
+      "prompt": "Wolves were brought back to Yellowstone National Park in 1995 after being absent for about 70 years. Wolves hunt elk. What would you predict for the number of elk?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "The number of elk would decrease"
+        },
+        {
+          "id": "b",
+          "text": "The number of elk would increase, because elk feed on wolves",
+          "misconception": "arrow-reversed"
+        },
+        {
+          "id": "c",
+          "text": "Elk would not change, but the plants elk eat would suddenly disappear",
+          "misconception": "predator-only-prey"
+        }
+      ],
+      "answer": "a",
+      "hint": "Adding a predator works the opposite way from removing one.",
+      "explanation": "Adding a predator means more of its prey gets eaten. After wolves returned, elk numbers in the park fell. With fewer elk browsing, young willow and aspen trees began to recover in some areas, showing how the change spread down the food web."
+    }
+  ],
+  "transferQuestions": [
+    {
+      "id": "eco-transfer-ocean",
+      "skills": [
+        "energy-loss",
+        "read-arrows"
+      ],
+      "difficulty": 2,
+      "kind": "short",
+      "context": "Open-ocean food chain with microscopic producers and a new starting number; the learner must count the steps to a mid-chain animal.",
+      "prompt": "In this ocean food chain, the phytoplankton (tiny drifting algae) capture 50,000 units of energy from sunlight. Using the ten percent rule, about how many units reach the seals? Type a number.",
+      "figure": {
+        "type": "chain",
+        "items": [
+          "Phytoplankton",
+          "Krill",
+          "Small fish",
+          "Seal",
+          "Orca"
+        ],
+        "alt": "An ocean food chain: phytoplankton are eaten by krill, krill are eaten by small fish, small fish are eaten by seals, and seals are eaten by orcas."
+      },
+      "accept": [
+        "50"
+      ],
+      "numeric": true,
+      "errorPatterns": [
+        {
+          "answers": [
+            "50000",
+            "50,000"
+          ],
+          "misconception": "energy-recycled"
+        }
+      ],
+      "hint": "Count the arrows from phytoplankton to seal, and take one tenth for each.",
+      "explanation": "The seal is three steps from the phytoplankton. Krill get about 5,000 units, small fish about 500, and seals about 50. The orcas at the top would get only about 5 units, which is why the ocean supports far fewer orcas than krill."
+    },
+    {
+      "id": "eco-transfer-planet",
+      "skills": [
+        "read-arrows"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "Invented organisms on a fictional planet, so the answer must come from reading the arrows rather than from knowing real animals.",
+      "prompt": "On the imaginary planet Zorath, scientists mapped this food web. Which creature eats skitters?",
+      "figure": {
+        "type": "list",
+        "items": [
+          "Glowmoss → Skitter",
+          "Glowmoss → Burrowbeast",
+          "Skitter → Fangwing",
+          "Burrowbeast → Fangwing",
+          "Fangwing → Rotmold"
+        ],
+        "alt": "A food web on an imaginary planet, shown as five arrows: glowmoss to skitter, glowmoss to burrowbeast, skitter to fangwing, burrowbeast to fangwing, and fangwing to rotmold."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Fangwing"
+        },
+        {
+          "id": "b",
+          "text": "Glowmoss",
+          "misconception": "arrow-reversed"
+        },
+        {
+          "id": "c",
+          "text": "Burrowbeast"
+        }
+      ],
+      "answer": "a",
+      "hint": "You cannot know these creatures from real life. Use the rule: the arrow points to the eater.",
+      "explanation": "The arrow that starts at the skitter points to the fangwing, so fangwings eat skitters. The arrow from glowmoss to skitter means skitters eat glowmoss. The same arrow rule works for any food web, even one full of made-up creatures."
+    },
+    {
+      "id": "eco-transfer-rotmold",
+      "skills": [
+        "roles"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "context": "Classifying invented organisms on the fictional planet Zorath from a description of how they get energy, not from familiar examples.",
+      "prompt": "On planet Zorath, glowmoss lives in caves lit by glowing crystals. It soaks up the crystal light and has no mouth. Rotmold grows out of the cave floor on dead fangwings and slowly breaks them down. A student says rotmold is a producer because it grows out of the ground like a plant. What is rotmold really?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "A decomposer, because it gets its energy by breaking down dead organisms"
+        },
+        {
+          "id": "b",
+          "text": "A producer, because it takes its food from the ground it grows in",
+          "misconception": "plants-eat-soil"
+        },
+        {
+          "id": "c",
+          "text": "The top predator, because nothing eats it and it is last in the web"
+        }
+      ],
+      "answer": "a",
+      "hint": "Ask where each organism gets its energy: from light, or from other living or dead things?",
+      "explanation": "A producer captures energy from light, as glowmoss does. Rotmold gets its energy by breaking down dead fangwings, so it is a decomposer. Growing out of the ground does not make an organism a producer; what matters is where its energy comes from."
+    },
+    {
+      "id": "eco-transfer-farm",
+      "skills": [
+        "energy-loss"
+      ],
+      "difficulty": 3,
+      "kind": "short",
+      "context": "Applies the ten percent rule to human food choices on a farm, comparing two paths for the same crop.",
+      "prompt": "A farmer grows a field of corn. The corn can feed people directly, or it can be fed to cattle and people can eat the beef. Using the ten percent rule, about how many times more food energy from the corn reaches people if they eat the corn directly? Type a number.",
+      "accept": [
+        "10"
+      ],
+      "numeric": true,
+      "errorPatterns": [
+        {
+          "answers": [
+            "1",
+            "same",
+            "the same",
+            "igual",
+            "lo mismo"
+          ],
+          "misconception": "energy-recycled"
+        }
+      ],
+      "hint": "Eating beef adds one extra step to the food chain. What fraction of energy passes through that step?",
+      "explanation": "Eating beef adds one step: corn to cattle to people. Cattle use most of the corn's energy to live, and only about one tenth ends up in their bodies. Eating the corn directly skips that step, so people get about 10 times as much energy from the same field."
+    },
+    {
+      "id": "eco-transfer-island-data",
+      "skills": [
+        "predict-changes"
+      ],
+      "difficulty": 3,
+      "kind": "choice",
+      "context": "Reasoning from a data table over several years instead of a food-web diagram, with an indirect effect two links away.",
+      "prompt": "On an island, wolves eat moose and moose eat young fir trees. The table shows made-up counts for five years. A disease struck the wolves in year 3. What most likely happened to young fir trees in years 4 and 5?",
+      "figure": {
+        "type": "table",
+        "columns": [
+          "Year",
+          "Wolves",
+          "Moose"
+        ],
+        "rows": [
+          [
+            "1",
+            "24",
+            "900"
+          ],
+          [
+            "2",
+            "22",
+            "950"
+          ],
+          [
+            "3",
+            "8",
+            "1000"
+          ],
+          [
+            "4",
+            "6",
+            "1400"
+          ],
+          [
+            "5",
+            "5",
+            "1800"
+          ]
+        ],
+        "alt": "A table of made-up island counts. Year 1: 24 wolves, 900 moose. Year 2: 22 wolves, 950 moose. Year 3: 8 wolves, 1,000 moose. Year 4: 6 wolves, 1,400 moose. Year 5: 5 wolves, 1,800 moose. Wolves fall sharply after year 2 while moose rise."
+      },
+      "choices": [
+        {
+          "id": "a",
+          "text": "Fewer young firs survived, because the growing moose herd ate more of them"
+        },
+        {
+          "id": "b",
+          "text": "The firs were not affected, because wolves do not eat trees",
+          "misconception": "predator-only-prey"
+        },
+        {
+          "id": "c",
+          "text": "More young firs survived, because there were fewer animals on the island",
+          "misconception": "predator-only-prey"
+        }
+      ],
+      "answer": "a",
+      "hint": "Look at the moose column after year 3. What do moose eat?",
+      "explanation": "After the wolves crashed, moose rose from 1,000 to 1,800 in two years. Nearly twice as many moose eat far more young firs, so fewer young trees would survive. The wolves never ate trees, but their decline reached the trees through the moose."
+    },
+    {
+      "id": "eco-transfer-jar",
+      "skills": [
+        "energy-loss",
+        "roles"
+      ],
+      "difficulty": 2,
+      "kind": "choice",
+      "context": "A sealed jar ecosystem: separates what can cycle inside (matter) from what must enter from outside (energy).",
+      "prompt": "A sealed glass jar holds pond water, water plants, snails and bacteria. Nothing can get in or out through the lid, yet set near a window it can stay alive for years. What must keep entering the jar from outside?",
+      "choices": [
+        {
+          "id": "a",
+          "text": "Light, which the plants use as their energy source"
+        },
+        {
+          "id": "b",
+          "text": "Nothing, because the energy inside keeps being recycled by the bacteria",
+          "misconception": "energy-recycled"
+        },
+        {
+          "id": "c",
+          "text": "Fresh soil or plant food for the plants to eat",
+          "misconception": "plants-eat-soil"
+        }
+      ],
+      "answer": "a",
+      "hint": "Matter can be reused inside the jar. Can energy?",
+      "explanation": "Inside the jar, matter cycles: snails eat plants, bacteria break down wastes and dead material, and plants reuse the nutrients and carbon dioxide. But energy is lost as heat at every step and cannot be reused, so the jar needs a steady supply of light. Moved into a dark closet, the plants could no longer make food, and the jar ecosystem would die."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "arrow-reversed",
+      "label": "Reads food-chain arrows backward",
+      "description": "Thinks an arrow points from the eater to its food (\"the fox arrow points at the rabbit it eats\"), so who-eats-whom is reversed and predictions about changes go the wrong way.",
+      "skills": [
+        "read-arrows",
+        "predict-changes"
+      ],
+      "intervention": "i-arrow-reversed"
+    },
+    {
+      "id": "energy-recycled",
+      "label": "Thinks energy is recycled or passed on without loss",
+      "description": "Treats energy like matter: believes all of it passes up the chain, or that decomposers return energy to plants, instead of seeing that most energy leaves each level as heat.",
+      "skills": [
+        "energy-loss",
+        "roles"
+      ],
+      "intervention": "i-energy-recycled"
+    },
+    {
+      "id": "bigger-more-energy",
+      "label": "Thinks bigger or top animals have the most energy",
+      "description": "Links energy to the size of one animal or its place at the top, so expects the top level of an energy pyramid to be the widest.",
+      "skills": [
+        "energy-loss"
+      ],
+      "intervention": "i-bigger-more-energy",
+      "prerequisiteGap": "read-arrows"
+    },
+    {
+      "id": "predator-only-prey",
+      "label": "Thinks a change affects only directly linked species",
+      "description": "Believes removing or adding a species affects only what it eats (or what eats it), missing effects that ripple two or more links away or through shared food.",
+      "skills": [
+        "predict-changes"
+      ],
+      "intervention": "i-predator-only-prey",
+      "prerequisiteGap": "read-arrows"
+    },
+    {
+      "id": "plants-eat-soil",
+      "label": "Thinks plants get their food from the soil",
+      "description": "Believes plants take in food or energy from soil, water or fertilizer, instead of making sugar from carbon dioxide and water using sunlight; may also call anything that grows from the ground a producer.",
+      "skills": [
+        "roles"
+      ],
+      "intervention": "i-plants-eat-soil"
+    }
+  ],
+  "interventions": [
+    {
+      "id": "i-arrow-reversed",
+      "title": "Follow the energy",
+      "steps": [
+        "Read every arrow as the words \"gives energy to\" or \"is eaten by.\"",
+        "Say a chain aloud: grass is eaten by the rabbit, the rabbit is eaten by the fox.",
+        "The arrow starts at the food and points to the mouth that eats it.",
+        "Check your arrow: does it start at the thing being eaten? If so, it is drawn the right way."
+      ],
+      "workedExample": "A hawk eats a snake. The energy moves from the snake into the hawk, so draw the arrow from snake to hawk and read it as \"the snake gives energy to the hawk.\"",
+      "tryIt": {
+        "prompt": "A frog eats a fly. Which organism does the arrow point to?",
+        "accept": [
+          "frog",
+          "the frog",
+          "rana",
+          "la rana"
+        ]
+      },
+      "reteach": "Write \"gives energy to\" above a large arrow on the board. Crumple a sheet of paper to stand for energy. Three volunteers play grass, rabbit and fox; the paper is passed from grass to rabbit to fox, and after each pass the class draws an arrow in the direction the paper moved. Then put up a chain with reversed arrows (fox to rabbit to grass) and have pairs explain on scrap paper why it is wrong and redraw it."
+    },
+    {
+      "id": "i-energy-recycled",
+      "title": "Matter cycles, energy flows",
+      "steps": [
+        "Matter, such as carbon and nitrogen, is used again and again. Decomposers return it to the soil and air.",
+        "Energy is different. At every level, living things use most of their energy to move, grow and keep warm.",
+        "That energy leaves as heat, spreads into the surroundings, and cannot be used as food again.",
+        "Only about one tenth moves up each level, so every ecosystem needs new energy from the Sun all the time."
+      ],
+      "workedExample": "Grass stores 1,000 units. Rabbits get about 100, and foxes about 10. The other 990 units left as heat along the way, and none of it comes back to the grass.",
+      "tryIt": {
+        "prompt": "Grass stores 1,000 units of energy. About how many units reach the rabbits that eat it?",
+        "accept": [
+          "100",
+          "about 100",
+          "unas 100",
+          "cien"
+        ]
+      },
+      "reteach": "Draw two diagrams side by side on the board. Left: a circle of arrows labeled MATTER going plant, animal, decomposer, soil, and back to plant. Right: a one-way line labeled ENERGY going Sun, plant, animal, with wavy \"heat\" arrows leaving at each step and nothing returning. Students write short statements on paper slips (for example, \"decomposers return nitrogen to the soil\", \"a rabbit stays warm\") and tape or place each one under CYCLES or FLOWS, then justify one choice to the class."
+    },
+    {
+      "id": "i-bigger-more-energy",
+      "title": "Count the energy, not the size",
+      "steps": [
+        "An energy pyramid shows the energy in a whole level, not the size of one animal.",
+        "Start at the bottom: producers hold the most energy.",
+        "Each level up gets only about one tenth of the level below it.",
+        "So the top level has the least energy and can support only a few animals, even if each one is big."
+      ],
+      "workedExample": "In a field, grass has 100,000 units, mice 10,000, snakes 1,000 and hawks 100. Hawks are the biggest animals, but their level has the least energy, so there are only a few hawks.",
+      "tryIt": {
+        "prompt": "Producers in a pond hold 5,000 units of energy. About how much energy is in the next level up?",
+        "accept": [
+          "500",
+          "about 500",
+          "unas 500",
+          "quinientas"
+        ]
+      },
+      "reteach": "Give each small group 100 paper squares (torn scrap paper) to stand for the producers' energy. The group hands 10 squares to the herbivore level and keeps 90 aside as \"heat\"; the herbivores hand 1 square to the carnivore level. Groups stack or line up their squares to build an energy pyramid, and the teacher draws the result on the board. Ask: \"One hawk is big, so why are there so few hawks?\" and have students answer using the square counts."
+    },
+    {
+      "id": "i-predator-only-prey",
+      "title": "Follow the ripple",
+      "steps": [
+        "Find the species that changed and circle it.",
+        "Ask what it eats and what eats it. Decide whether each of those goes up or down.",
+        "Now take one more step: what do those organisms eat, and what eats them? Mark each one up or down.",
+        "Keep going until you reach the ends of the web. Also check for animals that share the same food."
+      ],
+      "workedExample": "Foxes are removed. Rabbits go up, because nothing eats them. More rabbits eat more grass, so grass goes down, even though foxes never ate grass.",
+      "tryIt": {
+        "prompt": "In the chain grass, grasshopper, frog, snake, the frogs disappear. Will the grasshoppers most likely go up or down?",
+        "accept": [
+          "up",
+          "go up",
+          "increase",
+          "sube",
+          "suben",
+          "aumentan"
+        ]
+      },
+      "reteach": "Draw a food web of six to eight organisms on the board with arrows. Erase one species. Students take turns coming up to write an up arrow or down arrow next to one organism, but only next to an organism linked to one already marked, explaining the link aloud (\"fewer foxes, so more rabbits\"). Continue until every organism is marked, then discuss which effects reached organisms two or more links away."
+    },
+    {
+      "id": "i-plants-eat-soil",
+      "title": "Plants make their own food",
+      "steps": [
+        "A plant takes in carbon dioxide from the air through its leaves, and water from the soil through its roots.",
+        "Using energy from sunlight, the leaves turn these into sugar. This is called photosynthesis.",
+        "That sugar is the plant's food. It stores energy and builds the plant's body.",
+        "Soil gives only small amounts of minerals, a bit like vitamins for people. It is not the plant's food or its energy source."
+      ],
+      "workedExample": "About 400 years ago, Jan van Helmont grew a willow tree in a pot for five years. The tree gained about 74 kilograms, but the soil lost only about 57 grams. Almost all of the new mass came from the air and water, not the soil.",
+      "tryIt": {
+        "prompt": "Plants make their own food using energy from what? Answer in one word.",
+        "accept": [
+          "sunlight",
+          "sun",
+          "light",
+          "the sun",
+          "sol",
+          "luz",
+          "el sol",
+          "luz solar"
+        ]
+      },
+      "reteach": "Draw a large plant on the board. Ask students to come up and draw an arrow for everything they think goes into the plant to make it grow. Then label the real inputs: carbon dioxide from the air into the leaves, water into the roots, light from the Sun, and a small arrow for minerals. Tell the van Helmont willow story with its numbers (74 kilograms gained, 57 grams of soil lost) and have students vote on paper, before and after, on where the mass came from."
+    }
+  ],
+  "accessibilityNotes": [
+    "Every food chain and food web figure has a text description that states in words who eats whom, in the direction energy flows.",
+    "In arrow lists, the arrow symbol can be read aloud as \"to\" or \"is eaten by\"; the left item is always the food and the right item is the eater.",
+    "Explanations are written to make sense when read aloud without seeing any figure.",
+    "Tables are also summarized in their text description, including the trend the question relies on.",
+    "No information is shown by color alone, and short answers accept common English and Spanish wordings."
+  ],
+  "translations": {
+    "es": {
+      "subject": "Ciencias",
+      "topic": "Ecosistemas: el flujo de energía en las redes alimentarias",
+      "level": "De 5.º a 8.º grado",
+      "description": "Lee las flechas de las cadenas alimentarias, distingue productores, consumidores y descomponedores, explica por qué la energía disminuye en cada nivel y predice cómo se propagan los cambios por una red alimentaria.",
+      "prerequisites.0.why": "Necesitas saber en qué sentido se mueve la energía y dónde entra (los productores) antes de poder seguir cuánta se pierde en cada paso.",
+      "prerequisites.1.why": "Predecir qué pasa cuando cambia una especie depende de leer bien quién se come a quién.",
+      "skills.read-arrows.name": "Leer las flechas de cadenas y redes alimentarias",
+      "skills.read-arrows.description": "Interpretar una flecha como la dirección en que fluye la energía: sale del alimento y apunta al organismo que se lo come.",
+      "skills.roles.name": "Productores, consumidores y descomponedores",
+      "skills.roles.description": "Identificar cómo obtiene su energía cada organismo: los productores captan la luz del sol, los consumidores comen otros organismos y los descomponedores descomponen materia muerta.",
+      "skills.energy-loss.name": "Pérdida de energía entre niveles tróficos",
+      "skills.energy-loss.description": "Explicar por qué solo alrededor del 10 por ciento de la energía pasa a cada nivel superior y por qué hay pocos depredadores en la cima.",
+      "skills.predict-changes.name": "Predecir los efectos de los cambios en una red alimentaria",
+      "skills.predict-changes.description": "Seguir cómo eliminar o agregar una especie se propaga por una red alimentaria, incluso a organismos que no están unidos directamente a ella.",
+      "questions.eco-arrows-01.prompt": "En el diagrama de una cadena alimentaria, ¿qué muestra cada flecha?",
+      "questions.eco-arrows-01.figure.items.0": "Hierba",
+      "questions.eco-arrows-01.figure.items.1": "Saltamontes",
+      "questions.eco-arrows-01.figure.items.2": "Rana",
+      "questions.eco-arrows-01.figure.alt": "Una cadena alimentaria: los saltamontes comen hierba y las ranas comen saltamontes. Las flechas van de la hierba al saltamontes y del saltamontes a la rana.",
+      "questions.eco-arrows-01.choices.a": "La dirección en que fluye la energía: del alimento al organismo que se lo come",
+      "questions.eco-arrows-01.choices.b": "Quién caza a quién: la flecha va del cazador al alimento que atrapa",
+      "questions.eco-arrows-01.choices.c": "Qué organismo es más grande: la flecha apunta al más grande",
+      "questions.eco-arrows-01.hint": "Piensa en qué pasa de la hierba al saltamontes cuando se la come.",
+      "questions.eco-arrows-01.explanation": "Una flecha en una cadena alimentaria significa \"es comido por\" o \"da energía a\". Sale del alimento y apunta al que come, así que muestra la dirección en que fluye la energía. La hierba da energía al saltamontes y el saltamontes da energía a la rana.",
+      "questions.eco-arrows-02.prompt": "En esta cadena alimentaria, ¿qué come la rana?",
+      "questions.eco-arrows-02.figure.items.0": "Hierba",
+      "questions.eco-arrows-02.figure.items.1": "Saltamontes",
+      "questions.eco-arrows-02.figure.items.2": "Rana",
+      "questions.eco-arrows-02.figure.alt": "Una cadena alimentaria: los saltamontes comen hierba y las ranas comen saltamontes. Las flechas van de la hierba al saltamontes y del saltamontes a la rana.",
+      "questions.eco-arrows-02.choices.a": "Saltamontes",
+      "questions.eco-arrows-02.choices.b": "Nada de esta cadena; el saltamontes se come a la rana",
+      "questions.eco-arrows-02.choices.c": "Hierba, porque la rana está al final de la cadena",
+      "questions.eco-arrows-02.hint": "Busca la flecha que apunta a la rana. ¿De dónde sale?",
+      "questions.eco-arrows-02.explanation": "La flecha que apunta a la rana sale del saltamontes. Eso significa que la rana se come al saltamontes, así que la rana come saltamontes. La rana recibe la energía de la hierba solo de forma indirecta, a través del saltamontes.",
+      "questions.eco-arrows-03.prompt": "Un halcón se come una serpiente. Dibujas una flecha entre los dos en una cadena alimentaria. ¿A qué organismo apunta la flecha? Escribe su nombre.",
+      "questions.eco-arrows-03.hint": "La energía pasa del alimento al que lo come.",
+      "questions.eco-arrows-03.explanation": "La flecha apunta al halcón. La energía guardada en el cuerpo de la serpiente pasa al halcón cuando este se la come, así que la flecha sale de la serpiente y apunta al halcón.",
+      "questions.eco-arrows-04.prompt": "Esta red alimentaria de un estanque está escrita como una lista de flechas. ¿Qué organismos comen renacuajos?",
+      "questions.eco-arrows-04.figure.items.0": "Algas → Caracol",
+      "questions.eco-arrows-04.figure.items.1": "Algas → Renacuajo",
+      "questions.eco-arrows-04.figure.items.2": "Caracol → Pato",
+      "questions.eco-arrows-04.figure.items.3": "Renacuajo → Pez",
+      "questions.eco-arrows-04.figure.items.4": "Renacuajo → Garza",
+      "questions.eco-arrows-04.figure.items.5": "Pez → Garza",
+      "questions.eco-arrows-04.figure.alt": "Una red alimentaria de un estanque mostrada como seis flechas: de algas a caracol, de algas a renacuajo, de caracol a pato, de renacuajo a pez, de renacuajo a garza y de pez a garza.",
+      "questions.eco-arrows-04.choices.a": "Los peces y las garzas",
+      "questions.eco-arrows-04.choices.b": "Las algas",
+      "questions.eco-arrows-04.choices.c": "Los caracoles y los patos",
+      "questions.eco-arrows-04.hint": "Busca las flechas que salen del renacuajo. ¿A dónde apuntan?",
+      "questions.eco-arrows-04.explanation": "Del renacuajo salen dos flechas: una apunta al pez y otra a la garza. Las flechas apuntan al que come, así que los peces y las garzas comen renacuajos. La flecha de las algas al renacuajo significa que los renacuajos comen algas, no al revés.",
+      "questions.eco-arrows-05.prompt": "Mía dibujó una cadena alimentaria con flechas que van del búho al ratón y del ratón a las semillas. ¿Qué debería cambiar?",
+      "questions.eco-arrows-05.choices.a": "Invertir las flechas para que vayan de las semillas al ratón y al búho, como fluye la energía",
+      "questions.eco-arrows-05.choices.b": "Nada; las flechas deben apuntar al alimento que come cada animal",
+      "questions.eco-arrows-05.choices.c": "Poner el búho en el medio, porque es el más grande",
+      "questions.eco-arrows-05.hint": "¿Dónde empieza la energía? Las plantas y las semillas guardan energía de la luz del sol.",
+      "questions.eco-arrows-05.explanation": "La energía empieza en las semillas, que la guardaron de la luz del sol. El ratón come las semillas y el búho come al ratón. Las flechas muestran el flujo de energía, así que deben ir de las semillas al ratón y del ratón al búho.",
+      "questions.eco-arrows-06.prompt": "En esta cadena alimentaria, ¿de qué organismo obtiene directamente su energía el petirrojo? Escribe su nombre.",
+      "questions.eco-arrows-06.figure.items.0": "Hojas de roble",
+      "questions.eco-arrows-06.figure.items.1": "Oruga",
+      "questions.eco-arrows-06.figure.items.2": "Petirrojo",
+      "questions.eco-arrows-06.figure.items.3": "Halcón",
+      "questions.eco-arrows-06.figure.alt": "Una cadena alimentaria: las orugas comen hojas de roble, los petirrojos comen orugas y los halcones comen petirrojos.",
+      "questions.eco-arrows-06.hint": "Busca la flecha que apunta al petirrojo.",
+      "questions.eco-arrows-06.explanation": "La flecha que apunta al petirrojo sale de la oruga, así que el petirrojo come orugas y obtiene su energía directamente de ellas. El halcón está por encima del petirrojo: come petirrojos, así que la energía fluye del petirrojo al halcón.",
+      "questions.eco-arrows-07.prompt": "En esta red alimentaria de una pradera, ¿qué animal come la mayor variedad de alimentos?",
+      "questions.eco-arrows-07.figure.items.0": "Hierba → Conejo",
+      "questions.eco-arrows-07.figure.items.1": "Hierba → Ciervo",
+      "questions.eco-arrows-07.figure.items.2": "Semillas → Ratón",
+      "questions.eco-arrows-07.figure.items.3": "Conejo → Zorro",
+      "questions.eco-arrows-07.figure.items.4": "Conejo → Halcón",
+      "questions.eco-arrows-07.figure.items.5": "Ratón → Halcón",
+      "questions.eco-arrows-07.figure.items.6": "Ratón → Zorro",
+      "questions.eco-arrows-07.figure.items.7": "Serpiente → Halcón",
+      "questions.eco-arrows-07.figure.items.8": "Ratón → Serpiente",
+      "questions.eco-arrows-07.figure.alt": "Una red alimentaria de una pradera mostrada como nueve flechas: de hierba a conejo, de hierba a ciervo, de semillas a ratón, de conejo a zorro, de conejo a halcón, de ratón a halcón, de ratón a zorro, de serpiente a halcón y de ratón a serpiente.",
+      "questions.eco-arrows-07.choices.a": "Halcón",
+      "questions.eco-arrows-07.choices.b": "Ratón",
+      "questions.eco-arrows-07.choices.c": "Hierba",
+      "questions.eco-arrows-07.choices.d": "Zorro",
+      "questions.eco-arrows-07.hint": "Para cada animal, cuenta las flechas que apuntan hacia él.",
+      "questions.eco-arrows-07.explanation": "Cuenta las flechas que apuntan a cada animal, porque las flechas apuntan al que come. Tres flechas apuntan al halcón, desde el conejo, el ratón y la serpiente, así que el halcón come tres tipos de alimento. Dos flechas apuntan al zorro. Del ratón salen tres flechas, lo que significa que tres animales distintos se comen al ratón, no que el ratón se los coma a ellos.",
+      "questions.eco-roles-01.prompt": "¿De dónde obtiene una planta verde la energía que usa para fabricar su alimento?",
+      "questions.eco-roles-01.choices.a": "De la luz del sol, que captan sus hojas",
+      "questions.eco-roles-01.choices.b": "De los nutrientes que absorbe del suelo",
+      "questions.eco-roles-01.choices.c": "Del agua que toma por sus raíces",
+      "questions.eco-roles-01.hint": "Las plantas se llaman productores porque fabrican su propio alimento. ¿Para qué necesitan la luz?",
+      "questions.eco-roles-01.explanation": "Las plantas son productores. En la fotosíntesis, sus hojas captan energía de la luz del sol y la usan para convertir dióxido de carbono y agua en azúcar. El agua y los minerales del suelo son necesarios, pero no son la fuente de energía de la planta.",
+      "questions.eco-roles-02.prompt": "Nombra el productor de esta cadena alimentaria.",
+      "questions.eco-roles-02.figure.items.0": "Trébol",
+      "questions.eco-roles-02.figure.items.1": "Conejo",
+      "questions.eco-roles-02.figure.items.2": "Zorro",
+      "questions.eco-roles-02.figure.alt": "Una cadena alimentaria: los conejos comen trébol y los zorros comen conejos.",
+      "questions.eco-roles-02.hint": "El productor fabrica su propio alimento con la luz del sol. Es donde la energía entra en la cadena.",
+      "questions.eco-roles-02.explanation": "El trébol es el productor. Es una planta que fabrica su propio alimento con la luz del sol y está al principio de la cadena, donde empiezan las flechas. El conejo y el zorro son consumidores porque obtienen energía comiendo otros organismos.",
+      "questions.eco-roles-03.prompt": "¿Qué hacen los descomponedores, como las bacterias, los hongos y las lombrices, en un ecosistema?",
+      "questions.eco-roles-03.choices.a": "Descomponen plantas muertas, animales muertos y desechos, y devuelven nutrientes al suelo",
+      "questions.eco-roles-03.choices.b": "Convierten la materia muerta otra vez en energía que las plantas pueden volver a usar",
+      "questions.eco-roles-03.choices.c": "Fabrican alimento para las plantas, que estas toman luego del suelo",
+      "questions.eco-roles-03.hint": "Los descomponedores reciclan materia. ¿Las plantas necesitan energía del suelo o del Sol?",
+      "questions.eco-roles-03.explanation": "Los descomponedores se alimentan de plantas muertas, animales muertos y desechos, y los descomponen en nutrientes simples que vuelven al suelo y al aire. Las plantas reutilizan esos nutrientes como materia prima. La energía que obtienen los descomponedores se gasta y se libera como calor, así que no vuelve a las plantas. Las plantas siguen necesitando la luz del sol para obtener energía.",
+      "questions.eco-roles-04.prompt": "Una semilla de frijol crece en una maceta con tierra durante dos meses. La planta se vuelve mucho más pesada, pero la tierra pesa casi lo mismo que antes. ¿De dónde salió la mayor parte de la nueva masa de la planta?",
+      "questions.eco-roles-04.choices.a": "Del dióxido de carbono del aire y del agua, convertidos en azúcar con la energía de la luz del sol",
+      "questions.eco-roles-04.choices.b": "De la tierra, que la planta come por sus raíces",
+      "questions.eco-roles-04.choices.c": "Del abono de la tierra, que la planta digiere",
+      "questions.eco-roles-04.hint": "Si la tierra casi no cambió, la masa tuvo que venir de otra cosa que la planta toma.",
+      "questions.eco-roles-04.explanation": "La tierra casi no cambió, así que no puede ser la fuente principal. Las plantas toman dióxido de carbono del aire y agua por sus raíces, y usan la energía de la luz del sol para fabricar azúcar con ellos. Ese azúcar forma el cuerpo de la planta. La tierra solo aporta pequeñas cantidades de minerales.",
+      "questions.eco-roles-05.prompt": "Un zorro se come un conejo que había comido hierba. ¿De dónde venía originalmente la energía de los músculos del zorro?",
+      "questions.eco-roles-05.figure.items.0": "Hierba",
+      "questions.eco-roles-05.figure.items.1": "Conejo",
+      "questions.eco-roles-05.figure.items.2": "Zorro",
+      "questions.eco-roles-05.figure.alt": "Una cadena alimentaria: los conejos comen hierba y los zorros comen conejos.",
+      "questions.eco-roles-05.choices.a": "Del Sol",
+      "questions.eco-roles-05.choices.b": "De los nutrientes del suelo, que absorbió la hierba",
+      "questions.eco-roles-05.choices.c": "De animales muertos, cuya energía reciclaron los descomponedores de vuelta a la hierba",
+      "questions.eco-roles-05.hint": "Sigue la energía hacia atrás en la cadena. ¿De dónde sacó la hierba su energía?",
+      "questions.eco-roles-05.explanation": "Sigue la cadena hacia atrás: el zorro obtuvo energía del conejo, el conejo de la hierba, y la hierba la captó de la luz del sol durante la fotosíntesis. Por lo tanto, la energía vino del Sol. Los nutrientes del suelo son materiales de construcción, no una fuente de energía, y los descomponedores no devuelven energía a las plantas.",
+      "questions.eco-roles-06.prompt": "Unos hongos que crecen sobre un tronco caído están descomponiendo poco a poco la madera muerta. En una palabra, ¿qué papel cumplen los hongos en el ecosistema?",
+      "questions.eco-roles-06.hint": "No fabrican alimento con la luz del sol. Se alimentan de materia muerta.",
+      "questions.eco-roles-06.explanation": "Los hongos son descomponedores. No pueden fabricar alimento con la luz del sol; en cambio, se alimentan de materia muerta y la descomponen en nutrientes simples que vuelven al suelo. Crecer en la tierra o en la madera no convierte a un organismo en productor.",
+      "questions.eco-roles-07.prompt": "Imagina que todos los descomponedores de un bosque desaparecieran de repente. ¿Qué pasaría con mayor probabilidad a lo largo de muchos años?",
+      "questions.eco-roles-07.choices.a": "Las hojas y los cuerpos muertos se acumularían, los nutrientes quedarían atrapados en ellos y las plantas crecerían peor",
+      "questions.eco-roles-07.choices.b": "Casi nada, porque las plantas obtienen su alimento del suelo, que seguiría ahí",
+      "questions.eco-roles-07.choices.c": "El bosque se quedaría sin energía, porque los descomponedores reciclan la energía de vuelta a las plantas",
+      "questions.eco-roles-07.hint": "Los descomponedores reciclan materia, no energía. ¿Qué pasaría con los nutrientes de los seres muertos?",
+      "questions.eco-roles-07.explanation": "Los descomponedores devuelven al suelo los nutrientes, como el nitrógeno, de la materia muerta. Sin ellos, la materia muerta se acumularía y esos nutrientes quedarían atrapados, así que a las plantas les faltarían minerales poco a poco y crecerían peor. La energía seguiría llegando del Sol, porque los descomponedores nunca reciclan la energía.",
+      "questions.eco-energy-01.prompt": "Cuando un conejo come hierba, ¿qué pasa con la mayor parte de la energía que estaba guardada en la hierba que come?",
+      "questions.eco-energy-01.choices.a": "El conejo la usa para moverse, respirar y mantenerse caliente, y sale como calor; solo una pequeña parte se guarda en su cuerpo",
+      "questions.eco-energy-01.choices.b": "Toda se guarda en el cuerpo del conejo, lista para el siguiente animal",
+      "questions.eco-energy-01.choices.c": "Vuelve a la hierba para usarse de nuevo",
+      "questions.eco-energy-01.hint": "Un conejo está activo todo el día: salta, respira, se mantiene caliente. ¿Qué le cuesta eso?",
+      "questions.eco-energy-01.explanation": "La mayor parte de la energía se usa para vivir: moverse, respirar, digerir y mantenerse caliente. Esa energía termina como calor, que se dispersa en el entorno. Otra parte queda en lo que el conejo no digiere. Solo alrededor de una décima parte se incorpora al cuerpo del conejo, donde el siguiente animal podría obtenerla.",
+      "questions.eco-energy-02.prompt": "Como regla aproximada, ¿qué porcentaje de la energía de un nivel de una cadena alimentaria pasa al nivel siguiente? Escribe un número.",
+      "questions.eco-energy-02.hint": "Se llama la \"regla del diez por ciento\".",
+      "questions.eco-energy-02.explanation": "Alrededor del 10 por ciento. Esto se llama la regla del diez por ciento. Los valores reales varían, a menudo entre un 5 y un 20 por ciento, pero en todos los casos la mayor parte de la energía, cerca del 90 por ciento, se usa para vivir y se pierde como calor en lugar de pasar al siguiente nivel.",
+      "questions.eco-energy-03.prompt": "La hierba de esta cadena alimentaria guarda 10 000 unidades de energía. Usando la regla del diez por ciento, ¿cuántas unidades de energía llegan aproximadamente a la rana? Escribe un número.",
+      "questions.eco-energy-03.figure.items.0": "Hierba",
+      "questions.eco-energy-03.figure.items.1": "Saltamontes",
+      "questions.eco-energy-03.figure.items.2": "Rana",
+      "questions.eco-energy-03.figure.items.3": "Serpiente",
+      "questions.eco-energy-03.figure.alt": "Una cadena alimentaria: los saltamontes comen hierba, las ranas comen saltamontes y las serpientes comen ranas.",
+      "questions.eco-energy-03.hint": "Toma una décima parte por cada flecha que cruzas: de la hierba al saltamontes y luego del saltamontes a la rana.",
+      "questions.eco-energy-03.explanation": "La rana está a dos pasos de la hierba. Los saltamontes reciben alrededor de una décima parte de 10 000, es decir, 1000 unidades. Las ranas reciben alrededor de una décima parte de 1000, es decir, 100 unidades. La serpiente, un paso más arriba, recibiría solo unas 10.",
+      "questions.eco-energy-04.prompt": "¿Por qué suele haber muchos menos halcones que ratones en un campo?",
+      "questions.eco-energy-04.choices.a": "En cada paso hacia arriba se pierde como calor la mayor parte de la energía, así que a la cima solo llega energía suficiente para mantener a pocos halcones",
+      "questions.eco-energy-04.choices.b": "Los halcones son más grandes, así que cada uno guarda más energía y se necesitan menos",
+      "questions.eco-energy-04.choices.c": "Los halcones necesitan poco alimento, porque la energía que comen se recicla una y otra vez en su cuerpo",
+      "questions.eco-energy-04.hint": "Compara cuánta energía tienen disponible los ratones y los halcones.",
+      "questions.eco-energy-04.explanation": "Los ratones comen plantas y obtienen alrededor de una décima parte de su energía. Los halcones comen ratones y obtienen solo una décima parte de eso. Como llega tan poca energía al nivel superior, el campo solo puede alimentar a unos pocos halcones, aunque cada halcón sea grande y necesite mucho alimento.",
+      "questions.eco-energy-05.prompt": "La tabla muestra la energía de cada nivel de un pastizal. ¿Qué nivel tiene más energía disponible?",
+      "questions.eco-energy-05.figure.columns.0": "Nivel",
+      "questions.eco-energy-05.figure.columns.1": "Ejemplo",
+      "questions.eco-energy-05.figure.columns.2": "Energía (unidades por metro cuadrado al año)",
+      "questions.eco-energy-05.figure.rows.0.0": "Productores",
+      "questions.eco-energy-05.figure.rows.0.1": "Hierba",
+      "questions.eco-energy-05.figure.rows.1.0": "Consumidores primarios",
+      "questions.eco-energy-05.figure.rows.1.1": "Saltamontes",
+      "questions.eco-energy-05.figure.rows.2.0": "Consumidores secundarios",
+      "questions.eco-energy-05.figure.rows.2.1": "Ratones",
+      "questions.eco-energy-05.figure.rows.3.0": "Consumidores terciarios",
+      "questions.eco-energy-05.figure.rows.3.1": "Halcones",
+      "questions.eco-energy-05.figure.alt": "Una tabla de energía por nivel: productores (hierba), 20 000 unidades; consumidores primarios (saltamontes), 2000; consumidores secundarios (ratones), 200; consumidores terciarios (halcones), 20.",
+      "questions.eco-energy-05.choices.a": "Productores",
+      "questions.eco-energy-05.choices.b": "Consumidores terciarios, porque los halcones son los animales más grandes",
+      "questions.eco-energy-05.choices.c": "Todos los niveles tienen la misma energía, porque se va pasando",
+      "questions.eco-energy-05.hint": "Lee la columna de energía de arriba abajo.",
+      "questions.eco-energy-05.explanation": "Los productores tienen la mayor cantidad de energía: 20 000 unidades. Cada nivel superior tiene alrededor de una décima parte del nivel inferior: 2000, luego 200 y luego 20. Los halcones son animales grandes, pero el nivel de los halcones en conjunto es el que tiene menos energía.",
+      "questions.eco-energy-06.prompt": "Un estudiante dice: \"Una pirámide de energía debería ser más ancha arriba, porque los halcones son los animales más grandes\". ¿Qué respuesta es correcta?",
+      "questions.eco-energy-06.choices.a": "No. Cada nivel tiene solo alrededor de una décima parte de la energía del nivel inferior, así que la pirámide se estrecha hacia arriba",
+      "questions.eco-energy-06.choices.b": "Sí. Los animales más grandes guardan más energía, así que el nivel superior es el más ancho",
+      "questions.eco-energy-06.choices.c": "No. Debería tener el mismo ancho en todos los niveles, porque la energía pasa sin pérdidas",
+      "questions.eco-energy-06.hint": "El ancho de cada capa muestra la energía de todo el nivel, no el tamaño de un animal.",
+      "questions.eco-energy-06.explanation": "El ancho de cada capa representa la energía total de todo ese nivel. Los productores tienen la mayor cantidad, y cada nivel superior tiene aproximadamente una décima parte, porque la mayor parte de la energía se pierde como calor. Por eso una pirámide de energía siempre es más ancha en la base, sin importar lo grandes que sean los depredadores de la cima.",
+      "questions.eco-energy-07.prompt": "La materia, como el carbono y el nitrógeno, circula por un ecosistema una y otra vez. ¿Por qué la energía no puede reutilizarse de la misma manera?",
+      "questions.eco-energy-07.choices.a": "En cada nivel, la energía sale sobre todo como calor, que ningún organismo puede usar como alimento, así que debe seguir entrando energía nueva de la luz del sol",
+      "questions.eco-energy-07.choices.b": "Sí puede: los descomponedores devuelven la energía al suelo y las plantas la vuelven a tomar",
+      "questions.eco-energy-07.choices.c": "Las plantas toman energía por sus raíces, así que nunca hace falta reutilizarla",
+      "questions.eco-energy-07.hint": "¿A dónde va la energía cuando un animal se mueve o se mantiene caliente?",
+      "questions.eco-energy-07.explanation": "La energía no se destruye, pero en cada nivel la mayor parte se convierte en calor que se dispersa en el entorno. Los seres vivos no pueden convertir ese calor otra vez en alimento. La materia, en cambio, vuelve al suelo y al aire gracias a los descomponedores y se reutiliza. Así, la materia circula, mientras que la energía fluye en un solo sentido y el Sol debe reponerla.",
+      "questions.eco-change-01.prompt": "Si se eliminaran todos los zorros de esta cadena alimentaria, ¿qué les pasaría con mayor probabilidad a los conejos al principio?",
+      "questions.eco-change-01.figure.items.0": "Hierba",
+      "questions.eco-change-01.figure.items.1": "Conejo",
+      "questions.eco-change-01.figure.items.2": "Zorro",
+      "questions.eco-change-01.figure.alt": "Una cadena alimentaria: los conejos comen hierba y los zorros comen conejos.",
+      "questions.eco-change-01.choices.a": "El número de conejos aumentaría",
+      "questions.eco-change-01.choices.b": "El número de conejos disminuiría, porque los conejos comen zorros",
+      "questions.eco-change-01.choices.c": "Nada cambiaría para los conejos",
+      "questions.eco-change-01.hint": "Los zorros comen conejos. ¿Qué pasa cuando nadie caza a los conejos?",
+      "questions.eco-change-01.explanation": "Los zorros comen conejos. Sin zorros, se comen menos conejos, así que la población de conejos crece, al menos hasta que empieza a faltarles hierba.",
+      "questions.eco-change-02.prompt": "En la misma cadena, después de que desaparecen los zorros, ¿qué pasa con mayor probabilidad con la hierba en los años siguientes?",
+      "questions.eco-change-02.figure.items.0": "Hierba",
+      "questions.eco-change-02.figure.items.1": "Conejo",
+      "questions.eco-change-02.figure.items.2": "Zorro",
+      "questions.eco-change-02.figure.alt": "Una cadena alimentaria: los conejos comen hierba y los zorros comen conejos.",
+      "questions.eco-change-02.choices.a": "La hierba disminuye, porque la población creciente de conejos se come más",
+      "questions.eco-change-02.choices.b": "A la hierba no le pasa nada, porque los zorros no comen hierba",
+      "questions.eco-change-02.choices.c": "La hierba aumenta, porque hay menos animales en la cadena",
+      "questions.eco-change-02.hint": "Primero decide qué les pasa a los conejos. Luego piensa en lo que comen los conejos.",
+      "questions.eco-change-02.explanation": "Eliminar a los zorros permite que crezca la población de conejos. Más conejos comen más hierba, así que la hierba disminuye. Los zorros nunca comen hierba, pero el cambio le llega igual a través de los conejos. Los efectos en una red alimentaria se propagan a lo largo de más de un eslabón.",
+      "questions.eco-change-03.prompt": "En partes de la costa del Pacífico, las nutrias marinas comen erizos de mar, y los erizos comen kelp, un alga grande. Cuando los cazadores eliminaron a la mayoría de las nutrias, ¿qué pasó con los bosques de kelp?",
+      "questions.eco-change-03.figure.items.0": "Kelp",
+      "questions.eco-change-03.figure.items.1": "Erizo de mar",
+      "questions.eco-change-03.figure.items.2": "Nutria marina",
+      "questions.eco-change-03.figure.alt": "Una cadena alimentaria: los erizos de mar comen kelp y las nutrias marinas comen erizos de mar.",
+      "questions.eco-change-03.choices.a": "Los bosques de kelp se redujeron, porque aumentaron los erizos y se comieron el kelp",
+      "questions.eco-change-03.choices.b": "El kelp no se vio afectado, porque las nutrias no comen kelp",
+      "questions.eco-change-03.choices.c": "El kelp creció más, porque las nutrias se lo estaban comiendo",
+      "questions.eco-change-03.hint": "Empieza por las nutrias y baja un eslabón cada vez.",
+      "questions.eco-change-03.explanation": "Con menos nutrias que se los comieran, los erizos de mar se multiplicaron. Los erizos adicionales comieron mucho kelp y en muchos lugares los bosques de kelp quedaron arrasados. Cuando las nutrias regresaron, los erizos disminuyeron y el kelp se recuperó. Eliminar a un solo depredador cambió todo un bosque submarino que ese depredador nunca comía.",
+      "questions.eco-change-04.prompt": "Una enfermedad mata a la mayoría de los cangrejos de río de este arroyo. ¿Lo más probable es que la población de caracoles suba o baje? Escribe sube o baja.",
+      "questions.eco-change-04.figure.items.0": "Algas",
+      "questions.eco-change-04.figure.items.1": "Caracol",
+      "questions.eco-change-04.figure.items.2": "Cangrejo de río",
+      "questions.eco-change-04.figure.items.3": "Mapache",
+      "questions.eco-change-04.figure.alt": "Una cadena alimentaria de un arroyo: los caracoles comen algas, los cangrejos de río comen caracoles y los mapaches comen cangrejos de río.",
+      "questions.eco-change-04.hint": "Los cangrejos de río comen caracoles. ¿Qué significa para los caracoles que haya menos cangrejos?",
+      "questions.eco-change-04.explanation": "La flecha del caracol al cangrejo de río significa que los cangrejos comen caracoles. Con menos cangrejos, se comen menos caracoles, así que lo más probable es que la población de caracoles suba. Con el tiempo, los caracoles adicionales también comerían más algas.",
+      "questions.eco-change-05.prompt": "En esta red alimentaria, los búhos solo comen ratones. Una enfermedad acaba con la mayoría de los conejos. ¿Qué es más probable que les pase a los búhos?",
+      "questions.eco-change-05.figure.items.0": "Hierba → Conejo",
+      "questions.eco-change-05.figure.items.1": "Hierba → Ratón",
+      "questions.eco-change-05.figure.items.2": "Conejo → Zorro",
+      "questions.eco-change-05.figure.items.3": "Ratón → Zorro",
+      "questions.eco-change-05.figure.items.4": "Ratón → Búho",
+      "questions.eco-change-05.figure.alt": "Una red alimentaria mostrada como cinco flechas: de hierba a conejo, de hierba a ratón, de conejo a zorro, de ratón a zorro y de ratón a búho.",
+      "questions.eco-change-05.choices.a": "Es probable que los búhos disminuyan, porque los zorros hambrientos comerán más ratones y quedará menos alimento para los búhos",
+      "questions.eco-change-05.choices.b": "A los búhos no les afecta, porque los búhos no comen conejos",
+      "questions.eco-change-05.choices.c": "Los búhos aumentan, porque los conejos ya no se comen a los búhos",
+      "questions.eco-change-05.hint": "¿Quién más comía conejos? ¿Qué comerá ese animal en su lugar?",
+      "questions.eco-change-05.explanation": "Los zorros comen conejos y ratones. Con pocos conejos, los zorros comerán más ratones. Menos ratones significa menos alimento para los búhos, que solo comen ratones, así que probablemente los búhos disminuirán. Los búhos se ven afectados aunque nunca comieron conejos, porque comparten una fuente de alimento con los zorros.",
+      "questions.eco-change-06.prompt": "¿Qué afirmación sobre las redes alimentarias es verdadera?",
+      "questions.eco-change-06.choices.a": "Un cambio en una población puede afectar a organismos que nunca se come y que nunca se la comen",
+      "questions.eco-change-06.choices.b": "Eliminar a un depredador solo afecta a los animales que se come",
+      "questions.eco-change-06.choices.c": "Cada organismo solo se ve afectado por los organismos unidos a él directamente por una flecha",
+      "questions.eco-change-06.hint": "Piensa en los zorros, los conejos y la hierba. ¿Eliminar a los zorros afectó a la hierba?",
+      "questions.eco-change-06.explanation": "Los organismos de una red alimentaria están conectados por cadenas de eslabones. Un cambio en una población pasa a su alimento, luego al alimento de ese alimento, y también a sus competidores. Por ejemplo, eliminar a los zorros afecta a la hierba a través de los conejos, aunque los zorros y la hierba no estén unidos directamente.",
+      "questions.eco-change-07.prompt": "Un pesticida mata a casi todos los saltamontes de un campo. Los saltamontes comen hierba, las ranas comen saltamontes y las serpientes comen ranas. ¿Qué es más probable que les pase a las serpientes?",
+      "questions.eco-change-07.choices.a": "Las serpientes disminuyen, porque las ranas pierden su alimento y hay menos",
+      "questions.eco-change-07.choices.b": "A las serpientes no les afecta, porque no comen saltamontes",
+      "questions.eco-change-07.choices.c": "Las serpientes aumentan, porque los saltamontes ya no se las comen",
+      "questions.eco-change-07.hint": "Sube por la cadena un eslabón cada vez: saltamontes, luego ranas, luego serpientes.",
+      "questions.eco-change-07.explanation": "Sin saltamontes, las ranas pierden su alimento y su número baja. Con menos ranas, las serpientes tienen menos que comer, así que es probable que su población también baje. Mientras tanto, la hierba probablemente crecería más, porque hay menos saltamontes que se la coman.",
+      "questions.eco-change-08.prompt": "En 1995 se reintrodujeron lobos en el Parque Nacional de Yellowstone, después de unos 70 años de ausencia. Los lobos cazan alces. ¿Qué predecirías sobre el número de alces?",
+      "questions.eco-change-08.choices.a": "El número de alces disminuiría",
+      "questions.eco-change-08.choices.b": "El número de alces aumentaría, porque los alces se alimentan de lobos",
+      "questions.eco-change-08.choices.c": "Los alces no cambiarían, pero las plantas que comen los alces desaparecerían de repente",
+      "questions.eco-change-08.hint": "Agregar un depredador funciona al revés que eliminarlo.",
+      "questions.eco-change-08.explanation": "Agregar un depredador significa que se comen más presas. Después del regreso de los lobos, el número de alces en el parque bajó. Con menos alces comiendo, los sauces y álamos jóvenes empezaron a recuperarse en algunas zonas, lo que muestra cómo el cambio se extendió por la red alimentaria.",
+      "questions.eco-transfer-ocean.prompt": "En esta cadena alimentaria del océano, el fitoplancton (algas diminutas que flotan) capta 50 000 unidades de energía de la luz del sol. Usando la regla del diez por ciento, ¿cuántas unidades llegan aproximadamente a las focas? Escribe un número.",
+      "questions.eco-transfer-ocean.figure.items.0": "Fitoplancton",
+      "questions.eco-transfer-ocean.figure.items.1": "Kril",
+      "questions.eco-transfer-ocean.figure.items.2": "Peces pequeños",
+      "questions.eco-transfer-ocean.figure.items.3": "Foca",
+      "questions.eco-transfer-ocean.figure.items.4": "Orca",
+      "questions.eco-transfer-ocean.figure.alt": "Una cadena alimentaria del océano: el kril come fitoplancton, los peces pequeños comen kril, las focas comen peces pequeños y las orcas comen focas.",
+      "questions.eco-transfer-ocean.hint": "Cuenta las flechas del fitoplancton a la foca y toma una décima parte por cada una.",
+      "questions.eco-transfer-ocean.explanation": "La foca está a tres pasos del fitoplancton. El kril recibe unas 5000 unidades, los peces pequeños unas 500 y las focas unas 50. Las orcas de la cima recibirían solo unas 5 unidades, y por eso el océano mantiene muchas menos orcas que kril.",
+      "questions.eco-transfer-planet.prompt": "En el planeta imaginario Zorath, los científicos trazaron esta red alimentaria. ¿Qué criatura come skitters?",
+      "questions.eco-transfer-planet.figure.items.0": "Musgo luminoso → Skitter",
+      "questions.eco-transfer-planet.figure.items.1": "Musgo luminoso → Excavador",
+      "questions.eco-transfer-planet.figure.items.2": "Skitter → Alacolmillo",
+      "questions.eco-transfer-planet.figure.items.3": "Excavador → Alacolmillo",
+      "questions.eco-transfer-planet.figure.items.4": "Alacolmillo → Moho podredor",
+      "questions.eco-transfer-planet.figure.alt": "Una red alimentaria de un planeta imaginario, mostrada como cinco flechas: de musgo luminoso a skitter, de musgo luminoso a excavador, de skitter a alacolmillo, de excavador a alacolmillo y de alacolmillo a moho podredor.",
+      "questions.eco-transfer-planet.choices.a": "Alacolmillo",
+      "questions.eco-transfer-planet.choices.b": "Musgo luminoso",
+      "questions.eco-transfer-planet.choices.c": "Excavador",
+      "questions.eco-transfer-planet.hint": "No puedes conocer a estas criaturas de la vida real. Usa la regla: la flecha apunta al que come.",
+      "questions.eco-transfer-planet.explanation": "La flecha que sale del skitter apunta al alacolmillo, así que los alacolmillos comen skitters. La flecha del musgo luminoso al skitter significa que los skitters comen musgo luminoso. La misma regla de las flechas sirve para cualquier red alimentaria, incluso una llena de criaturas inventadas.",
+      "questions.eco-transfer-rotmold.prompt": "En el planeta Zorath, el musgo luminoso vive en cuevas iluminadas por cristales brillantes. Absorbe la luz de los cristales y no tiene boca. El moho podredor crece en el suelo de la cueva sobre alacolmillos muertos y los descompone poco a poco. Un estudiante dice que el moho podredor es un productor porque crece en el suelo como una planta. ¿Qué es realmente el moho podredor?",
+      "questions.eco-transfer-rotmold.choices.a": "Un descomponedor, porque obtiene su energía descomponiendo organismos muertos",
+      "questions.eco-transfer-rotmold.choices.b": "Un productor, porque toma su alimento del suelo en el que crece",
+      "questions.eco-transfer-rotmold.choices.c": "El depredador principal, porque nada se lo come y es el último de la red",
+      "questions.eco-transfer-rotmold.hint": "Pregúntate de dónde obtiene su energía cada organismo: ¿de la luz o de otros seres vivos o muertos?",
+      "questions.eco-transfer-rotmold.explanation": "Un productor capta energía de la luz, como hace el musgo luminoso. El moho podredor obtiene su energía descomponiendo alacolmillos muertos, así que es un descomponedor. Crecer en el suelo no convierte a un organismo en productor; lo que importa es de dónde obtiene su energía.",
+      "questions.eco-transfer-farm.prompt": "Un agricultor cultiva un campo de maíz. El maíz puede alimentar directamente a las personas, o se puede dar al ganado para que las personas coman la carne. Usando la regla del diez por ciento, ¿aproximadamente cuántas veces más energía alimentaria del maíz llega a las personas si comen el maíz directamente? Escribe un número.",
+      "questions.eco-transfer-farm.hint": "Comer carne añade un paso más a la cadena alimentaria. ¿Qué fracción de la energía pasa por ese paso?",
+      "questions.eco-transfer-farm.explanation": "Comer carne añade un paso: del maíz al ganado y del ganado a las personas. El ganado usa la mayor parte de la energía del maíz para vivir, y solo alrededor de una décima parte queda en su cuerpo. Comer el maíz directamente se salta ese paso, así que las personas obtienen unas 10 veces más energía del mismo campo.",
+      "questions.eco-transfer-island-data.prompt": "En una isla, los lobos comen alces y los alces comen abetos jóvenes. La tabla muestra conteos inventados durante cinco años. Una enfermedad afectó a los lobos en el año 3. ¿Qué pasó con mayor probabilidad con los abetos jóvenes en los años 4 y 5?",
+      "questions.eco-transfer-island-data.figure.columns.0": "Año",
+      "questions.eco-transfer-island-data.figure.columns.1": "Lobos",
+      "questions.eco-transfer-island-data.figure.columns.2": "Alces",
+      "questions.eco-transfer-island-data.figure.alt": "Una tabla de conteos inventados en una isla. Año 1: 24 lobos, 900 alces. Año 2: 22 lobos, 950 alces. Año 3: 8 lobos, 1000 alces. Año 4: 6 lobos, 1400 alces. Año 5: 5 lobos, 1800 alces. Los lobos bajan mucho después del año 2 mientras los alces aumentan.",
+      "questions.eco-transfer-island-data.choices.a": "Sobrevivieron menos abetos jóvenes, porque la manada creciente de alces se comió más",
+      "questions.eco-transfer-island-data.choices.b": "Los abetos no se vieron afectados, porque los lobos no comen árboles",
+      "questions.eco-transfer-island-data.choices.c": "Sobrevivieron más abetos jóvenes, porque había menos animales en la isla",
+      "questions.eco-transfer-island-data.hint": "Mira la columna de los alces después del año 3. ¿Qué comen los alces?",
+      "questions.eco-transfer-island-data.explanation": "Después de la caída de los lobos, los alces pasaron de 1000 a 1800 en dos años. Casi el doble de alces se comen muchos más abetos jóvenes, así que sobrevivirían menos árboles jóvenes. Los lobos nunca comieron árboles, pero su disminución llegó a los árboles a través de los alces.",
+      "questions.eco-transfer-jar.prompt": "Un frasco de vidrio sellado contiene agua de estanque, plantas acuáticas, caracoles y bacterias. Nada puede entrar ni salir por la tapa y, aun así, junto a una ventana puede seguir vivo durante años. ¿Qué debe seguir entrando al frasco desde fuera?",
+      "questions.eco-transfer-jar.choices.a": "Luz, que las plantas usan como fuente de energía",
+      "questions.eco-transfer-jar.choices.b": "Nada, porque las bacterias reciclan una y otra vez la energía de dentro",
+      "questions.eco-transfer-jar.choices.c": "Tierra nueva o abono para que coman las plantas",
+      "questions.eco-transfer-jar.hint": "La materia puede reutilizarse dentro del frasco. ¿Y la energía?",
+      "questions.eco-transfer-jar.explanation": "Dentro del frasco, la materia circula: los caracoles comen plantas, las bacterias descomponen desechos y materia muerta, y las plantas reutilizan los nutrientes y el dióxido de carbono. Pero la energía se pierde como calor en cada paso y no puede reutilizarse, así que el frasco necesita un suministro constante de luz. Si se guardara en un armario oscuro, las plantas ya no podrían fabricar alimento y el ecosistema del frasco moriría.",
+      "misconceptions.arrow-reversed.label": "Lee las flechas de la cadena alimentaria al revés",
+      "misconceptions.arrow-reversed.description": "Cree que la flecha va del que come a su alimento (\"la flecha del zorro apunta al conejo que se come\"), así que invierte quién come a quién y sus predicciones sobre los cambios van en sentido equivocado.",
+      "misconceptions.energy-recycled.label": "Cree que la energía se recicla o pasa sin pérdidas",
+      "misconceptions.energy-recycled.description": "Trata la energía como si fuera materia: cree que pasa toda hacia arriba en la cadena o que los descomponedores devuelven energía a las plantas, en lugar de ver que la mayor parte de la energía sale de cada nivel como calor.",
+      "misconceptions.bigger-more-energy.label": "Cree que los animales más grandes o de la cima tienen más energía",
+      "misconceptions.bigger-more-energy.description": "Relaciona la energía con el tamaño de un animal o con su posición en la cima, así que espera que el nivel superior de una pirámide de energía sea el más ancho.",
+      "misconceptions.predator-only-prey.label": "Cree que un cambio solo afecta a las especies unidas directamente",
+      "misconceptions.predator-only-prey.description": "Cree que eliminar o agregar una especie solo afecta a lo que come (o a lo que se la come), y no ve los efectos que se propagan a dos o más eslabones o a través de un alimento compartido.",
+      "misconceptions.plants-eat-soil.label": "Cree que las plantas obtienen su alimento del suelo",
+      "misconceptions.plants-eat-soil.description": "Cree que las plantas toman alimento o energía del suelo, del agua o del abono, en lugar de fabricar azúcar a partir de dióxido de carbono y agua usando la luz del sol; también puede llamar productor a cualquier cosa que crezca del suelo.",
+      "interventions.i-arrow-reversed.title": "Sigue la energía",
+      "interventions.i-arrow-reversed.steps.0": "Lee cada flecha como las palabras \"da energía a\" o \"es comido por\".",
+      "interventions.i-arrow-reversed.steps.1": "Di una cadena en voz alta: la hierba es comida por el conejo, el conejo es comido por el zorro.",
+      "interventions.i-arrow-reversed.steps.2": "La flecha sale del alimento y apunta a la boca que se lo come.",
+      "interventions.i-arrow-reversed.steps.3": "Revisa tu flecha: ¿sale de lo que se come? Si es así, está bien dibujada.",
+      "interventions.i-arrow-reversed.workedExample": "Un halcón se come una serpiente. La energía pasa de la serpiente al halcón, así que dibuja la flecha de la serpiente al halcón y léela como \"la serpiente da energía al halcón\".",
+      "interventions.i-arrow-reversed.tryIt.prompt": "Una rana se come una mosca. ¿A qué organismo apunta la flecha?",
+      "interventions.i-energy-recycled.title": "La materia circula, la energía fluye",
+      "interventions.i-energy-recycled.steps.0": "La materia, como el carbono y el nitrógeno, se usa una y otra vez. Los descomponedores la devuelven al suelo y al aire.",
+      "interventions.i-energy-recycled.steps.1": "La energía es diferente. En cada nivel, los seres vivos usan la mayor parte de su energía para moverse, crecer y mantenerse calientes.",
+      "interventions.i-energy-recycled.steps.2": "Esa energía sale como calor, se dispersa en el entorno y no puede volver a usarse como alimento.",
+      "interventions.i-energy-recycled.steps.3": "Solo alrededor de una décima parte sube a cada nivel, así que todo ecosistema necesita siempre energía nueva del Sol.",
+      "interventions.i-energy-recycled.workedExample": "La hierba guarda 1000 unidades. Los conejos reciben unas 100 y los zorros unas 10. Las otras 990 unidades salieron como calor por el camino y ninguna vuelve a la hierba.",
+      "interventions.i-energy-recycled.tryIt.prompt": "La hierba guarda 1000 unidades de energía. ¿Cuántas unidades llegan aproximadamente a los conejos que se la comen?",
+      "interventions.i-bigger-more-energy.title": "Cuenta la energía, no el tamaño",
+      "interventions.i-bigger-more-energy.steps.0": "Una pirámide de energía muestra la energía de todo un nivel, no el tamaño de un animal.",
+      "interventions.i-bigger-more-energy.steps.1": "Empieza por la base: los productores tienen la mayor cantidad de energía.",
+      "interventions.i-bigger-more-energy.steps.2": "Cada nivel superior recibe solo alrededor de una décima parte del nivel de abajo.",
+      "interventions.i-bigger-more-energy.steps.3": "Por eso el nivel superior tiene la menor energía y solo puede mantener a pocos animales, aunque cada uno sea grande.",
+      "interventions.i-bigger-more-energy.workedExample": "En un campo, la hierba tiene 100 000 unidades, los ratones 10 000, las serpientes 1000 y los halcones 100. Los halcones son los animales más grandes, pero su nivel tiene la menor energía, así que solo hay unos pocos halcones.",
+      "interventions.i-bigger-more-energy.tryIt.prompt": "Los productores de un estanque tienen 5000 unidades de energía. ¿Cuánta energía hay aproximadamente en el nivel siguiente?",
+      "interventions.i-predator-only-prey.title": "Sigue la onda expansiva",
+      "interventions.i-predator-only-prey.steps.0": "Encuentra la especie que cambió y enciérrala en un círculo.",
+      "interventions.i-predator-only-prey.steps.1": "Pregúntate qué come y qué se la come. Decide si cada uno de ellos sube o baja.",
+      "interventions.i-predator-only-prey.steps.2": "Ahora da un paso más: ¿qué comen esos organismos y qué se los come? Marca cada uno con sube o baja.",
+      "interventions.i-predator-only-prey.steps.3": "Sigue hasta llegar a los extremos de la red. Revisa también los animales que comparten el mismo alimento.",
+      "interventions.i-predator-only-prey.workedExample": "Se eliminan los zorros. Los conejos suben, porque nada se los come. Más conejos comen más hierba, así que la hierba baja, aunque los zorros nunca comieron hierba.",
+      "interventions.i-predator-only-prey.tryIt.prompt": "En la cadena hierba, saltamontes, rana, serpiente, desaparecen las ranas. ¿Lo más probable es que los saltamontes suban o bajen?",
+      "interventions.i-plants-eat-soil.title": "Las plantas fabrican su propio alimento",
+      "interventions.i-plants-eat-soil.steps.0": "Una planta toma dióxido de carbono del aire por sus hojas y agua del suelo por sus raíces.",
+      "interventions.i-plants-eat-soil.steps.1": "Con la energía de la luz del sol, las hojas los convierten en azúcar. Esto se llama fotosíntesis.",
+      "interventions.i-plants-eat-soil.steps.2": "Ese azúcar es el alimento de la planta. Guarda energía y forma el cuerpo de la planta.",
+      "interventions.i-plants-eat-soil.steps.3": "El suelo solo aporta pequeñas cantidades de minerales, algo así como las vitaminas para las personas. No es el alimento de la planta ni su fuente de energía.",
+      "interventions.i-plants-eat-soil.workedExample": "Hace unos 400 años, Jan van Helmont cultivó un sauce en una maceta durante cinco años. El árbol ganó unos 74 kilogramos, pero la tierra perdió solo unos 57 gramos. Casi toda la nueva masa vino del aire y del agua, no de la tierra.",
+      "interventions.i-plants-eat-soil.tryIt.prompt": "¿Con la energía de qué fabrican las plantas su propio alimento? Responde con una palabra.",
+      "accessibilityNotes.0": "Cada figura de cadena o red alimentaria tiene una descripción en texto que dice con palabras quién come a quién, en el sentido en que fluye la energía.",
+      "accessibilityNotes.1": "En las listas de flechas, el símbolo de la flecha puede leerse en voz alta como \"a\" o \"es comido por\"; el elemento de la izquierda siempre es el alimento y el de la derecha, el que come.",
+      "accessibilityNotes.2": "Las explicaciones están escritas para entenderse al leerse en voz alta sin ver ninguna figura.",
+      "accessibilityNotes.3": "Las tablas también se resumen en su descripción en texto, incluida la tendencia en la que se basa la pregunta.",
+      "accessibilityNotes.4": "Ninguna información se muestra solo con color, y las respuestas cortas aceptan expresiones comunes en inglés y en español."
+    }
+  }
+}

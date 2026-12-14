@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Memora's look: a chalkboard. Dark theme is the board itself (deep green,
+   chalk-white ink, yellow chalk for the one thing to do next, pastel chalk
+   for the mastery ladder). Light theme is the same idea on paper: white
+   ground, board-green ink, and the board kept as the sidebar. */
+
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url("../node_modules/@fontsource-variable/literata/files/literata-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("../node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --radius: 0.375rem;
+  --board: #1b2b24;
+  --chalk: #ece8dc;
+  --background: #ffffff;
+  --foreground: #14221c;
+  --card: #ffffff;
+  --card-foreground: #14221c;
+  --popover: #ffffff;
+  --popover-foreground: #14221c;
+  --primary: #1f5a45;
+  --primary-foreground: #ffffff;
+  --highlight: #e8c34f;
+  --secondary: #eef1ee;
+  --secondary-foreground: #14221c;
+  --muted: #eef1ee;
+  --muted-foreground: #55655d;
+  --accent: #e9efe9;
+  --accent-foreground: #14221c;
+  --destructive: #b8382c;
+  --border: #d9dfda;
+  --input: #c9d1cb;
+  --ring: #1f5a45;
+  --success: #2f7d4f;
+  --warning: #a2600d;
+  --status-not-started: #c8cfca;
+  --status-learning: #d9823b;
+  --status-practiced: #2f79a8;
+  --status-recalled: #7b5cb8;
+  --status-durable: #c79a12;
+  --chart-1: #1f5a45;
+  --chart-2: #2f79a8;
+  --chart-3: #d9823b;
+  --chart-4: #b8382c;
+  --chart-5: #7b5cb8;
+  /* The sidebar stays a chalkboard in both themes. */
+  --sidebar: var(--board);
+  --sidebar-foreground: #c9d3cc;
+  --sidebar-primary: #f2d57e;
+  --sidebar-primary-foreground: #1b2b24;
+  --sidebar-accent: #24382f;
+  --sidebar-accent-foreground: var(--chalk);
+  --sidebar-border: #24382f;
+  --sidebar-ring: #f2d57e;
+}
+
+.dark {
+  --background: #16231e;
+  --foreground: #ece8dc;
+  --card: #1c2c25;
+  --card-foreground: #ece8dc;
+  --popover: #21332b;
+  --popover-foreground: #ece8dc;
+  --primary: #f2d57e;
+  --primary-foreground: #16231e;
+  --highlight: #f2d57e;
+  --secondary: #24382f;
+  --secondary-foreground: #ece8dc;
+  --muted: #223429;
+  --muted-foreground: #a7b5ac;
+  --accent: #26392f;
+  --accent-foreground: #ece8dc;
+  --destructive: #f08f80;
+  --border: #2c4136;
+  --input: #34493e;
+  --ring: #f2d57e;
+  --success: #9fd9b0;
+  --warning: #f2b77e;
+  --status-not-started: #3a5045;
+  --status-learning: #f0b27a;
+  --status-practiced: #93c5e6;
+  --status-recalled: #c6aceb;
+  --status-durable: #f2d57e;
+  --chart-1: #f2d57e;
+  --chart-2: #93c5e6;
+  --chart-3: #f0b27a;
+  --chart-4: #f08f80;
+  --chart-5: #c6aceb;
+  --sidebar: #121d18;
+  --sidebar-accent: #1f3028;
+  --sidebar-border: #22342b;
+}
+
+/* High contrast overrides both themes. */
+.high-contrast {
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(0.93 0.19 105);
+  --primary-foreground: oklch(0 0 0);
+  --highlight: oklch(0.93 0.19 105);
+  --secondary: oklch(0.15 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.15 0 0);
+  --muted-foreground: oklch(1 0 0);
+  --accent: oklch(0.25 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0);
+  --input: oklch(1 0 0);
+  --ring: oklch(0.85 0.15 200);
+  --success: oklch(0.88 0.2 150);
+  --warning: oklch(0.93 0.19 105);
+  --sidebar: oklch(0 0 0);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-primary: oklch(0.93 0.19 105);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0.25 0 0);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(1 0 0);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-status-not-started: var(--status-not-started);
+  --color-status-learning: var(--status-learning);
+  --color-status-practiced: var(--status-practiced);
+  --color-status-recalled: var(--status-recalled);
+  --color-status-durable: var(--status-durable);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Literata", Georgia, "Times New Roman", serif;
+  --color-highlight: var(--highlight);
+  --color-board: var(--board);
+  --color-chalk: var(--chalk);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    font-size: calc(100% * var(--text-scale, 1));
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .tabular-nums, [class*="tabular-nums"] {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  math.frac {
+    font-size: 1.15em;
+  }
+}
+
+/* Reduced motion: user setting or system preference. */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Rich content from packs (passages, lists) */
+.prose-pack p { margin: 0.5rem 0; }
+.prose-pack ol { list-style: decimal; padding-left: 1.4rem; }
+.prose-pack ul { list-style: disc; padding-left: 1.4rem; }
+
+/* Chalk dust on the board: two faint smudges, no images. */
+.board {
+  background-image:
+    radial-gradient(ellipse 60% 80% at 85% 20%, rgb(236 232 220 / 0.06), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 10% 100%, rgb(236 232 220 / 0.05), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgb(236 232 220 / 0.06);
+}
+.dark .board { background-color: #203328; }
+
+/* Printing (revision notes): ink on paper, no app chrome. */
+@media print {
+  .no-print, [data-sonner-toaster] { display: none !important; }
+  :root, .dark { --background: #fff; --foreground: #111; --muted-foreground: #444; --border: #ccc; --warning: #8a4b00; --success: #1d6b3a; }
+  body { font-size: 11pt; }
+  main { max-width: none !important; padding: 0 !important; }
+  .note { break-inside: avoid-page; }
+}
