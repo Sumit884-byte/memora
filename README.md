@@ -119,6 +119,8 @@ Or import it at runtime from the Teacher view (`.json` or compressed
 
 ## Demo video
 
+Watch it on YouTube: https://youtu.be/YngwZtfc31Y
+
 `video/memora-demo.mp4` is a 2:50 narrated, captioned demo built from real
 screenshots of the app. To rebuild it (Python with `kokoro-onnx soundfile numpy
 matplotlib pillow playwright`, ffmpeg, and the Kokoro voice model in
