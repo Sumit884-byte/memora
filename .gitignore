@@ -5,3 +5,6 @@ dist/
 __pycache__/
 *.pyc
 video/preview/
+.vercel/
+.vercel
+.env*

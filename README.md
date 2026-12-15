@@ -11,6 +11,8 @@ An offline-first adaptive learning engine for any subject. One reusable loop:
 
 Each subject is a JSON **content pack**; the engine has no subject-specific code.
 
+Live: https://memora-two-cyan.vercel.app
+
 ## Run it
 
 ```sh
