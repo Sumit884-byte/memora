@@ -6,9 +6,50 @@
 //   5. review    – any question whose scheduled review is due
 //   6. practice  – new questions on the least-secure unlocked skill
 // Every choice comes with a plain-language reason.
+//
+// Within a step, questions are scored so that: questions testing a
+// misconception this learner still shows come first (a check after a
+// corrective activity strongly prefers the misconception it was about);
+// questions already answered correctly several times come last; difficulty
+// follows the mastery estimate. Weak skills (low estimate, open
+// misconceptions, recent overconfident errors, lapses) are practised and
+// reviewed first.
 
 import { THRESHOLDS, skillStatus, isDelayedRecall, isUnlocked } from './masteryRules.js';
 import { dueItems, nextDueTime } from './reviewScheduler.js';
+
+/** Misconceptions a question can reveal. */
+function revealed(q) {
+  const ids = [];
+  for (const c of q.choices ?? []) if (c.misconception) ids.push(c.misconception);
+  for (const e of q.errorPatterns ?? []) if (e.misconception) ids.push(e.misconception);
+  return ids;
+}
+
+/** Misconceptions seen more often than they were shown to be fixed. */
+export function openMisconceptions(state) {
+  const open = new Set();
+  for (const [id, n] of Object.entries(state.misconceptionCounts ?? {})) {
+    if (n > (state.resolvedMisconceptions?.[id] ?? 0)) open.add(id);
+  }
+  return open;
+}
+
+/**
+ * How much a skill needs work, 0 (none) and up. Mastery estimate first, then
+ * evidence from history: open misconceptions on it, sure-but-wrong answers in
+ * the last 20 attempts, and lapses after it had been secure.
+ */
+export function skillWeakness(pack, state, skillId) {
+  const st = state.skills[skillId];
+  if (!st) return 0;
+  const open = openMisconceptions(state);
+  const mis = pack.misconceptions.filter((m) => open.has(m.id) && m.skills.includes(skillId)).length;
+  const qSkills = new Map([...pack.questions, ...pack.transferQuestions].map((q) => [q.id, q.skills]));
+  const recent = (state.history ?? []).filter((e) => qSkills.get(e.questionId)?.includes(skillId)).slice(-20);
+  const sureWrong = recent.filter((e) => !e.correct && e.confidence === 'high').length;
+  return (1 - st.p) + 0.15 * Math.min(mis, 3) + 0.1 * Math.min(sureWrong, 3) + 0.1 * Math.min(st.lapses ?? 0, 2);
+}
 
 export function targetDifficulty(p) {
   if (p < 0.45) return 1;
@@ -27,16 +68,25 @@ export function selectNext(pack, state, now, rng = Math.random, opts = {}) {
     return !it || it.due <= now;
   };
   if (opts.only) return selectFromSet(pack, state, now, rng, opts.only, eligible);
-  const pick = (pool, skillId, { difficulty, exclude = [], preferFresh = true } = {}) => {
+  const open = openMisconceptions(state);
+  const pick = (pool, skillId, { difficulty, exclude = [], preferFresh = true, target = null } = {}) => {
     const cands = pool.filter((q) =>
       q.skills.includes(skillId) && eligible(q) && q.id !== state.lastQuestionId && !exclude.includes(q.id));
     if (!cands.length) return null;
-    const scored = cands.map((q) => ({
-      q,
-      score: (difficulty ? Math.abs(q.difficulty - difficulty) * 2 : 0)
-        + (preferFresh && state.items[q.id] ? 1.5 : 0)
-        + rng() * 0.9,
-    }));
+    const scored = cands.map((q) => {
+      const it = state.items[q.id];
+      const tests = revealed(q);
+      return {
+        q,
+        score: (difficulty ? Math.abs(q.difficulty - difficulty) * 2 : 0)
+          + (preferFresh && it ? 1.5 : 0)
+          // Already answered correctly twice or more: little left to learn from it.
+          + (it && it.lastCorrect && (it.correctCount ?? 0) >= 2 ? 2 : 0)
+          - (target && tests.includes(target) ? 3 : 0)
+          - (tests.some((m) => open.has(m)) ? 0.8 : 0)
+          + rng() * 0.9,
+      };
+    });
     scored.sort((a, b) => a.score - b.score);
     return scored[0].q;
   };
@@ -44,8 +94,8 @@ export function selectNext(pack, state, now, rng = Math.random, opts = {}) {
 
   // 1. Check question after a corrective activity
   if (state.pending) {
-    const { skill, excludeIds } = state.pending;
-    const q = pick(pack.questions, skill, { difficulty: Math.max(1, targetDifficulty(p(skill)) - 1), exclude: excludeIds });
+    const { skill, excludeIds, misconception } = state.pending;
+    const q = pick(pack.questions, skill, { difficulty: Math.max(1, targetDifficulty(p(skill)) - 1), exclude: excludeIds, target: misconception });
     if (q) return { question: q, mode: 'check', skill, reason: `A fresh question on "${skillName(skill)}" to check the corrective activity worked.` };
     state.pending = null;
   }
@@ -77,12 +127,20 @@ export function selectNext(pack, state, now, rng = Math.random, opts = {}) {
     }
   }
 
-  // 5. Due reviews
+  // 5. Due reviews: weakest skills first; well-learned items on durable skills last.
   const byId = new Map(pack.questions.map((q) => [q.id, q]));
-  for (const id of dueItems(state.items, now)) {
-    const q = byId.get(id);
-    if (!q || id === state.lastQuestionId) continue;
-    if (!q.skills.every((sk) => isUnlocked(pack, state, sk))) continue;
+  const weakness = new Map(pack.skills.map((s) => [s.id, skillWeakness(pack, state, s.id)]));  // once per selection
+  const due = dueItems(state.items, now)
+    .map((id, overdueRank) => ({ id, q: byId.get(id), overdueRank }))
+    .filter(({ id, q }) => q && id !== state.lastQuestionId && q.skills.every((sk) => isUnlocked(pack, state, sk)))
+    .map((d) => {
+      const it = state.items[d.id];
+      const settled = it.lastCorrect && it.box >= 3 && skillStatus(state.skills[d.q.skills[0]]).status === 'durable';
+      return { ...d, settled, w: Math.max(...d.q.skills.map((sk) => weakness.get(sk) ?? 0)) };
+    })
+    .sort((a, b) => a.settled - b.settled || b.w - a.w || a.overdueRank - b.overdueRank);
+  if (due.length) {
+    const { q } = due[0];
     return { question: q, mode: 'review', skill: q.skills[0], reason: 'This question is due for review.' };
   }
 
@@ -93,16 +151,16 @@ export function selectNext(pack, state, now, rng = Math.random, opts = {}) {
     .sort((a, b) => {
       const sa = state.skills[a.id];
       const sb = state.skills[b.id];
-      // Skills already in progress first (finish what you started), then lowest estimate.
+      // Skills already in progress first (finish what you started), then the weakest.
       if ((sa.attempts > 0) !== (sb.attempts > 0)) return sa.attempts > 0 ? -1 : 1;
-      return sa.p - sb.p;
+      return weakness.get(b.id) - weakness.get(a.id);
     });
   for (const s of learning) {
     const q = pick(pack.questions, s.id, { difficulty: targetDifficulty(p(s.id)) });
     if (q) {
       const why = state.skills[s.id].attempts === 0
         ? `Starting "${s.name}".`
-        : `"${s.name}" is the least secure skill you are working on (difficulty matched to your estimate).`;
+        : `"${s.name}" needs the most work of the skills you are on (difficulty matched to your estimate).`;
       return { question: q, mode: 'practice', skill: s.id, reason: why };
     }
   }

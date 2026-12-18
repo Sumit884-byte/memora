@@ -33,8 +33,10 @@ mode (offline mode needs `localhost` or https).
 
 | Path | What it is |
 |---|---|
-| `src/engine/` | The learning engine: `knowledgeTracing`, `misconceptionClassifier`, `adaptiveSelector`, `reviewScheduler`, `masteryRules`, `confidenceCalibration`, plus `insights` (teacher aggregation) and `simulate` (synthetic learners). Pure ES modules, also run in Node. |
+| `src/engine/` | The learning engine: `knowledgeTracing`, `misconceptionClassifier`, `adaptiveSelector`, `reviewScheduler`, `masteryRules`, `confidenceCalibration`, the learning-intelligence views `learningDNA`, `dependencyMap`, `recommendations` and `activities`, plus `insights` (teacher aggregation) and `simulate` (synthetic learners). Pure ES modules, also run in Node. |
 | `public/packs/` | Five complete units: science (food-web energy), maths (adding unlike fractions), reading (context clues, claim/evidence), history (source reliability), Spanish (articles, agreement, ser/estar). Each has 28–29 questions, 5 misconceptions with corrective activities, and 6–7 transfer questions. The science pack has a full Spanish translation. |
+| `docs/engine-contract.md` | The engine's interface for the app: data shapes for the learner profile, knowledge map, calibration, recommendations and activity results. |
+| `src/features/`, `docs/student-features.md` | Student and teacher features: explain my mistake, interactive activities (Explore), the daily study planner, dashboard data, and Teacher Insights 2.0 (class trends, topics that need class time). |
 | `docs/content-packs.md` | How to write a pack. `schema/content-pack.schema.json` is the JSON Schema; `src/packs/validate.js` is the source of truth. |
 | `src/app/` | The React app: `store.jsx` (state, storage, navigation), `views/` (Today, Learn, Practice, Tests, Progress, Teacher, Settings), `lib/` (translations, accessibility, MathML text). |
 | `src/components/ui/` | shadcn/ui components (`components.json` configures the CLI). |
@@ -64,14 +66,28 @@ All of it lives in `src/engine/boosters.js` and works for any pack.
   questions right and estimate ≥ 80%) → *recalled* (right again at least a
   day later) → *durable* (right on a transfer question in a new context).
   Answering a question again before its review is due adds no evidence, so
-  repeating answers cannot earn mastery.
+  repeating answers cannot earn mastery. Forgetting counts too: a wrong answer
+  a day or more later on a recalled or durable skill is a *lapse*, and recall
+  has to be shown again.
 - **Confidence** changes the follow-up: right-but-unsure halves the next
   review interval and brings the skill's recall check forward; wrong-but-certain
   triggers the corrective activity and an immediate fresh check question.
 - **Next question priority**: check after a corrective activity → remedial
   prerequisite → due recall check → transfer → due review → new practice on
-  the least secure unlocked skill, at a difficulty matched to the estimate.
+  the weakest unlocked skill, at a difficulty matched to the estimate.
+  Within a step, questions that test a misconception this learner still shows
+  come first, and questions already answered correctly twice come last.
   Every pick shows a plain-language "Why this question?".
+- **Learning DNA** (`learningProfile`): understanding, recall after a gap and
+  application in new contexts are measured separately, alongside recurring
+  mistakes, calibration over time and weekly growth. Patterns appear only
+  with enough evidence, come from the last 30 days, and show how much evidence
+  backs them, so nobody is labelled from a few answers.
+- **Knowledge map** (`buildDependencyMap`, `revisionBeforeAdvancing`):
+  skills as nodes and prerequisites as edges; weak foundations under a
+  struggling skill are found at any depth and suggested before moving on.
+- **Recommendations** (`recommendations`): a ranked, time-boxed list of what
+  to do next, with a reason for each. See `docs/engine-contract.md`.
 
 ## Around the core loop
 

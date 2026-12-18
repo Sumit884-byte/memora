@@ -111,6 +111,14 @@ export async function importPack(file) {
   return { ok: true, pack, warnings };
 }
 
+/** Save a pack object (e.g. one drafted by the AI pack builder) after validating it. */
+export async function savePack(pack) {
+  const { errors, warnings } = validatePack(pack);
+  if (errors.length) return { ok: false, errors, warnings };
+  await db.put('packs', pack.id, pack);
+  return { ok: true, pack, warnings };
+}
+
 export async function removeImportedPack(id) {
   await db.delete('packs', id);
 }

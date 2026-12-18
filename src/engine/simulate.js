@@ -20,15 +20,17 @@ export function mulberry32(seed) {
  * @param {object} pack
  * @param {{ seed?: number, days?: number, perSession?: number, start?: number }} [opts]
  */
-export function simulateLearner(pack, { seed = 1, days = 6, perSession = 14, start = Date.UTC(2026, 0, 5, 9) } = {}) {
+export function simulateLearner(pack, { seed = 1, days = 6, perSession = 14, start = Date.UTC(2026, 0, 5, 9), snapshotEvery = 0, skipRate = 0.25 } = {}) {
   const rng = mulberry32(seed);
   const ability = Object.fromEntries(pack.skills.map((s) => [s.id, 0.15 + rng() * 0.5]));
   const favourite = pack.misconceptions.length ? pack.misconceptions[Math.floor(rng() * pack.misconceptions.length)].id : null;
   const overconfidence = rng() * 0.5;
   const state = createState(pack, start);
   let now = start;
+  const snapshots = [];
   for (let d = 0; d < days; d++) {
-    if (d > 0 && rng() < 0.25) continue; // skipped a day
+    if (snapshotEvery && d > 0 && d % snapshotEvery === 0) snapshots.push(summarizeForTeacher(pack, state, start + d * DAY));
+    if (d > 0 && rng() < skipRate) continue; // skipped a day
     now = start + d * DAY;
     for (let i = 0; i < perSession; i++) {
       const step = next(pack, state, now, rng);
@@ -48,7 +50,9 @@ export function simulateLearner(pack, { seed = 1, days = 6, perSession = 14, sta
   }
   // Snapshot the class the morning after the last session, when recall checks come due.
   const snapshot = start + days * DAY;
-  return { state, summary: summarizeForTeacher(pack, state, snapshot), now };
+  const summary = summarizeForTeacher(pack, state, snapshot);
+  if (snapshotEvery) snapshots.push(summary);
+  return { state, summary, snapshots, now };
 }
 
 function correctResponse(q) {
@@ -74,6 +78,20 @@ export function syntheticCohort(pack, { size = 24, seed = 2026 } = {}) {
   const out = [];
   for (let i = 0; i < size; i++) {
     out.push(simulateLearner(pack, { seed: seed + i * 7919, days: 3 + (i % 6) }).summary);
+  }
+  return out;
+}
+
+/**
+ * The same synthetic class handing in a summary at the end of each week, for
+ * the teacher trend demo. Learners practise on some days only, so the class
+ * improves unevenly. Returns summaries only.
+ */
+export function syntheticClassHistory(pack, { size = 24, seed = 2026, weeks = 4 } = {}) {
+  const out = [];
+  for (let i = 0; i < size; i++) {
+    const { snapshots } = simulateLearner(pack, { seed: seed + i * 7919, days: weeks * 7, perSession: 6, snapshotEvery: 7, skipRate: 0.55 });
+    out.push(...snapshots);
   }
   return out;
 }

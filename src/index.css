@@ -262,3 +262,6 @@
   main { max-width: none !important; padding: 0 !important; }
   .note { break-inside: avoid-page; }
 }
+
+/* Anchored sections land below the sticky header and the "On this page" bar. */
+main h2[id], main h3[id], main section[id] { scroll-margin-top: 8.5rem; }

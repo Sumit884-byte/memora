@@ -10,11 +10,18 @@ import { BKT, guessRate, updateMastery } from './knowledgeTracing.js';
 import { calibrate } from './confidenceCalibration.js';
 import { scheduleItem } from './reviewScheduler.js';
 import { classifyError } from './misconceptionClassifier.js';
-import { skillStatus, isDelayedRecall, THRESHOLDS } from './masteryRules.js';
+import { skillStatus, isDelayedRecall, statusRank, THRESHOLDS } from './masteryRules.js';
+import { MINUTE, RECALL_DELAY_MIN } from './reviewScheduler.js';
 import { selectNext } from './adaptiveSelector.js';
 
 export { selectNext } from './adaptiveSelector.js';
 export { skillStatus, THRESHOLDS, STATUSES, recallAvailableAt } from './masteryRules.js';
+// Learning intelligence (read-only views over the state; see docs/engine-contract.md)
+export { learningProfile, learningAnalytics, mistakePatterns, needsRepeatedPractice, growth, retentionEstimate } from './learningDNA.js';
+export { buildDependencyMap, missingPrerequisites, revisionBeforeAdvancing } from './dependencyMap.js';
+export { calibrationProfile } from './confidenceCalibration.js';
+export { recommendations } from './recommendations.js';
+export { recordActivityResult } from './activities.js';
 
 const HISTORY_LIMIT = 2000;
 const TRACE_LIMIT = 120;
@@ -52,6 +59,8 @@ export function ensureState(pack, state) {
       transfer: null,
       confidentErrors: 0,
       calibration: {},
+      lastAt: null,
+      lapses: 0,
     };
   }
   state.bookmarks ??= [];
@@ -98,6 +107,17 @@ export function submit(pack, state, { questionId, response, confidence, mode = '
     if (correct) s.correct += 1;
     else if (confidence === 'high') s.confidentErrors += 1;
     s.calibration[calibration.category] = (s.calibration[calibration.category] ?? 0) + 1;
+
+    // Forgetting after mastery: a wrong answer a day or more after the skill was
+    // last seen, on a skill already recalled, means recall must be shown again.
+    const gap = s.lastAt != null ? now - s.lastAt : 0;
+    if (!repeat && !correct && !isTransfer && statusRank(before) >= statusRank('recalled') && gap >= RECALL_DELAY_MIN * MINUTE) {
+      s.lapses = (s.lapses ?? 0) + 1;
+      s.recall = { passed: false, failedAt: now, lapsed: true };
+      s.practicedAt = null;
+      events.push({ type: 'lapse', skill: sid });
+    }
+    s.lastAt = now;
 
     if (repeat) {
       trace.push({ at: now, skill: sid, before: s.p, after: s.p, reason: 'Repeated before it was due, so it adds no new evidence.' });
@@ -238,5 +258,7 @@ export function summarizeForTeacher(pack, state, now = Date.now()) {
     day: new Date(now).toISOString().slice(0, 10),
     skills,
     misconceptions: { ...state.misconceptionCounts },
+    // How many times each was later answered correctly on a fresh question ("fixed"). Optional; added in Memora V2.
+    resolved: { ...(state.resolvedMisconceptions ?? {}) },
   };
 }

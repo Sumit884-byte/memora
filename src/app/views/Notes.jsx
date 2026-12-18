@@ -1,17 +1,27 @@
-import { useMemo } from 'react';
-import { ArrowLeftIcon, PrinterIcon, PlayIcon } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowLeftIcon, PrinterIcon, PlayIcon, RepeatIcon, TargetIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { buildNotes } from '@/engine/boosters.js';
 import { questionSets } from '@/engine/practiceSets.js';
 import { useApp } from '../store.jsx';
 import { t } from '../lib/i18n.js';
 import { Rich, StatusBadge } from '../components/common.jsx';
-import { skillStatus } from '@/engine/index.js';
+import { skillStatus, needsRepeatedPractice } from '@/engine/index.js';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 
 /** Revision notes compiled from the pack: one sheet per skill, printable. */
 export function Notes() {
-  const { pack, state, setFocus, go } = useApp();
-  const notes = useMemo(() => buildNotes(pack), [pack]);
+  const { pack, state, setFocus, go, now, version } = useApp();
+  const all = useMemo(() => buildNotes(pack), [pack]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const need = useMemo(() => needsRepeatedPractice(pack, state, now()), [pack, state, version]);
+  const [order, setOrder] = useState(need.length ? 'need' : 'pack');
+  const rank = (id) => {
+    const i = need.findIndex((x) => x.skill === id);
+    return i < 0 ? need.length + (state.skills[id]?.p ?? 0) : i;
+  };
+  const notes = order === 'need' ? [...all].sort((a, b) => rank(a.id) - rank(b.id)) : all;
+  const counts = state.misconceptionCounts ?? {};
   const sets = questionSets(pack, state);
   const skillName = (id) => pack.skills.find((s) => s.id === id)?.name ?? id;
 
@@ -28,7 +38,29 @@ export function Notes() {
         <p className="max-w-prose text-muted-foreground">{t('notes.intro')}</p>
       </header>
 
-      <nav aria-label={t('notes.contents')} className="no-print mb-10 flex gap-2 overflow-x-auto pb-2">
+      {need.length ? (
+        <section aria-labelledby="focus-h" className="no-print mb-8 rounded-lg border border-warning/50 bg-warning/5 p-5">
+          <h3 id="focus-h" className="flex items-center gap-2 text-xl"><TargetIcon className="size-5 text-warning" aria-hidden="true" />{t('notes.focus')}</h3>
+          <ul className="mt-3 space-y-2">
+            {need.slice(0, 3).map((n) => (
+              <li key={n.skill} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span><a href={`#note-${n.skill}`} className="font-semibold underline-offset-4 hover:underline" onClick={(e) => { e.preventDefault(); const el = document.getElementById(`note-${n.skill}`); el?.scrollIntoView({ block: 'start' }); el?.focus({ preventScroll: true }); }}>{n.name}</a>: <span className="text-muted-foreground">{n.reasons[0]}</span></span>
+                <Button type="button" size="sm" variant="outline" onClick={() => { setFocus({ label: n.name, ids: new Set(sets.bySkill[n.skill]) }); go('learn'); }} aria-label={`${t('notes.practise')}: ${n.name}`}><PlayIcon />{t('notes.practise')}</Button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <div className="no-print mb-4 flex flex-wrap items-center gap-3">
+        <span id="order-l" className="text-sm font-medium">{t('notes.order')}</span>
+        <ToggleGroup type="single" variant="outline" size="sm" value={order} onValueChange={(v) => v && setOrder(v)} aria-labelledby="order-l">
+          <ToggleGroupItem value="need" className="px-3">{t('notes.orderNeed')}</ToggleGroupItem>
+          <ToggleGroupItem value="pack" className="px-3">{t('notes.orderPack')}</ToggleGroupItem>
+        </ToggleGroup>
+      </div>
+
+      <nav aria-label={t('notes.contents')} className="no-print sticky top-16 z-20 -mx-4 mb-10 flex gap-2 overflow-x-auto border-b bg-background/90 px-4 py-2 backdrop-blur">
         {notes.map((n) => (
           <a key={n.id} href={`#note-${n.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`note-${n.id}`)?.scrollIntoView({ block: 'start' }); document.getElementById(`note-${n.id}`)?.focus({ preventScroll: true }); }}
             className="shrink-0 rounded-md border px-3 py-2 text-sm hover:border-primary">{n.name}</a>
@@ -55,6 +87,9 @@ export function Notes() {
                 {n.mistakes.map((m) => (
                   <li key={m.id} className="space-y-2">
                     <p className="font-semibold text-warning">{m.label}</p>
+                    {counts[m.id] ? (
+                      <p className="flex items-center gap-1.5 text-sm font-medium"><RepeatIcon className="size-4" aria-hidden="true" />{t('notes.yourMistake', { n: counts[m.id] })}{state.resolvedMisconceptions?.[m.id] ? ` · ${t('notes.fixedTimes', { n: state.resolvedMisconceptions[m.id] })}` : ''}</p>
+                    ) : null}
                     <p>{m.description}</p>
                     {m.fix ? (
                       <div className="space-y-1">

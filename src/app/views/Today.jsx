@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { cn } from 'cn';
-import { ArrowRightIcon } from 'lucide-react';
+import { ArrowRightIcon, CalendarClockIcon, PlayIcon } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { Button } from '@/components/ui/button';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
@@ -10,6 +10,8 @@ import { db } from '@/storage/db.js';
 import { ensureState, skillStatus } from '@/engine/index.js';
 import { dueSummary, activityByDay, weeklyTotals, dayKey } from '@/engine/practiceSets.js';
 import { localizePack } from '@/packs/registry.js';
+import { studyPlan, TIME_CHOICES, DEFAULT_MINUTES } from '@/features/studyPlan.js';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { useApp } from '../store.jsx';
 import { t, getLocale, formatDuration } from '../lib/i18n.js';
 import { pct } from '../lib/text.js';
@@ -102,6 +104,8 @@ export function Today() {
         </div>
       </Board>
 
+      <StudyPlan states={states} />
+
       {/* Last 7 days */}
       <StatRow>
         <StatTile label={`${t('today.questions')} · ${t('today.thisWeek')}`} value={w0.n} />
@@ -166,6 +170,77 @@ export function Today() {
         </section>
       </div>
     </div>
+  );
+}
+
+const PLAN_ICON_TONE = {
+  'revise-prerequisite': 'border-warning text-warning',
+  'fix-misconception': 'border-warning text-warning',
+  'recall-check': 'border-status-recalled text-status-recalled',
+  review: 'border-primary text-primary',
+  strengthen: 'border-primary text-primary',
+  transfer: 'border-status-durable text-status-durable',
+  continue: 'border-muted-foreground text-muted-foreground',
+};
+
+// Today's plan across subjects, sized to the time the learner has. It is
+// recomputed from the saved progress on every visit, so it changes as they work.
+function StudyPlan({ states }) {
+  const { packs, packId, now, settings, updateSettings, selectPack, setFocus, go } = useApp();
+  const minutes = settings.studyMinutes ?? DEFAULT_MINUTES;
+  const entries = [...packs.values()].map(({ pack }) => ({ pack, state: states.get(pack.id) ? ensureState(pack, states.get(pack.id)) : null }));
+  const plan = studyPlan(entries, now(), { minutes, currentPackId: packId });
+  // With many subjects and a long session the plan can run to dozens of steps; show the first few.
+  const [planShown, planMore] = useLimit(plan.items, 6, 'plan-more');
+  const start = async (item) => {
+    await selectPack(item.packId);
+    if (item.focus) setFocus({ label: `${t(`plan.kind.${item.kind}`)}: ${item.skillName}`, ids: new Set(item.focus) });
+    go('learn');
+  };
+  return (
+    <section aria-labelledby="plan-h" className="plan mb-10">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h3 id="plan-h" className="flex items-center gap-2 text-2xl"><CalendarClockIcon className="size-6 text-primary" aria-hidden="true" />{t('plan.title')}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">{t('plan.help')}</p>
+        </div>
+        <div className="space-y-1.5">
+          <p id="plan-time-l" className="text-sm font-medium">{t('plan.time')}</p>
+          <ToggleGroup type="single" variant="outline" value={String(minutes)} aria-labelledby="plan-time-l"
+            onValueChange={(v) => v && updateSettings({ studyMinutes: Number(v) })}>
+            {TIME_CHOICES.map((m) => <ToggleGroupItem key={m} value={String(m)} className="min-w-12 px-3" aria-label={t('plan.minutes', { n: m })}>{m}</ToggleGroupItem>)}
+          </ToggleGroup>
+        </div>
+      </div>
+      {plan.items.length ? (
+        <>
+          <ol className="divide-y border-y">
+            {planShown.map((it, i) => {
+              const raw = packs.get(it.packId)?.pack;
+              const lp = raw ? localizePack(raw, getLocale()) : it;
+              const skillName = lp.skills?.find((s) => s.id === it.skill)?.name ?? it.skillName;
+              return (
+                <li key={`${it.packId}:${it.kind}:${it.skill}`} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 py-4 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-center">
+                  <span className={cn('flex size-8 items-center justify-center rounded-full border-2 font-serif text-sm font-semibold', PLAN_ICON_TONE[it.kind])} aria-hidden="true">{i + 1}</span>
+                  <div className="min-w-0">
+                    <p className="font-semibold">{t(`plan.kind.${it.kind}`)}: {skillName}</p>
+                    <p className="text-sm text-muted-foreground">{lp.subject} · {t('plan.about', { n: it.minutes })} · {it.reason}</p>
+                  </div>
+                  <Button variant={i === 0 ? 'default' : 'outline'} size="sm" className="col-start-2 justify-self-start md:col-start-auto md:justify-self-end"
+                    aria-label={`${t('plan.start')}: ${t(`plan.kind.${it.kind}`)}, ${skillName}`} onClick={() => start(it)}>
+                    <PlayIcon />{t('plan.start')}
+                  </Button>
+                </li>
+              );
+            })}
+          </ol>
+          {planMore}
+          <p className="mt-3 text-sm text-muted-foreground">
+            {t('plan.total', { n: plan.planned, of: plan.minutes })}{plan.left ? ` · ${t('plan.more', { n: plan.left })}` : ''}
+          </p>
+        </>
+      ) : <p className="text-muted-foreground">{t('plan.empty')}</p>}
+    </section>
   );
 }
 

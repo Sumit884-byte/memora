@@ -10,8 +10,8 @@ import { DAY } from '@/engine/reviewScheduler.js';
 import { setLocale, LANGUAGES } from './lib/i18n.js';
 import { DEFAULT_SETTINGS, applySettings, speech } from './lib/a11y.js';
 
-export const VIEWS = ['today', 'learn', 'practice', 'notes', 'tests', 'progress', 'teacher', 'settings'];
-export const PACK_VIEWS = new Set(['learn', 'practice', 'notes', 'tests', 'progress']);
+export const VIEWS = ['today', 'learn', 'practice', 'explore', 'notes', 'tests', 'progress', 'teacher', 'settings'];
+export const PACK_VIEWS = new Set(['learn', 'practice', 'explore', 'notes', 'tests', 'progress']);
 
 const AppCtx = createContext(null);
 export const useApp = () => useContext(AppCtx);

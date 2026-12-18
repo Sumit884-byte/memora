@@ -5,6 +5,10 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { handleGenerate } from '../server/handler.js';
+
+// The AI pack builder reads its key from .env.local (never shipped to the browser).
+try { process.loadEnvFile(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.env.local')); } catch { /* optional */ }
 
 // Serves the production build in dist/ (run `npm run build` first; `npm start` does both).
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -27,6 +31,13 @@ const TYPES = {
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
+    if (url.pathname === '/api/generate-pack') {
+      let body = '';
+      for await (const chunk of req) { body += chunk; if (body.length > 10_000) break; }
+      const { status, json } = await handleGenerate({ method: req.method, headers: req.headers, body, ip: req.socket.remoteAddress });
+      res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(json));
+      return;
+    }
     let rel = decodeURIComponent(url.pathname);
     if (rel.endsWith('/')) rel += 'index.html';
     const file = path.join(root, path.normalize(rel));

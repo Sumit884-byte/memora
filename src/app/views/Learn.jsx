@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { cn } from 'cn';
-import { CheckCircle2Icon, RotateCcwIcon, LightbulbIcon, ClockIcon, ArrowRightIcon, CircleHelpIcon, SparklesIcon, XIcon } from 'lucide-react';
+import { CheckCircle2Icon, RotateCcwIcon, LightbulbIcon, ClockIcon, ArrowRightIcon, CircleHelpIcon, SparklesIcon, XIcon, SearchIcon, RepeatIcon, LayersIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -9,6 +9,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { next, submit } from '@/engine/index.js';
 import { matchesAny } from '@/engine/answerMatching.js';
 import { toggleBookmark } from '@/engine/practiceSets.js';
+import { explainMistake } from '@/features/explainMistake.js';
 import { useApp } from '../store.jsx';
 import { t, formatWhen, getLocale } from '../lib/i18n.js';
 import { pct, focusId } from '../lib/text.js';
@@ -201,19 +202,7 @@ function Feedback({ fb, lang, onNext }) {
           <Rich as="p" text={q.explanation} className="leading-relaxed" />
         </section>
 
-        {fb.diagnosis?.type === 'misconception' ? (
-          <section className="rounded-lg border border-warning/40 bg-warning/10 p-4">
-            <h4 className="font-semibold">{t('fb.likelyCause')}: {fb.diagnosis.misconception.label}</h4>
-            <p className="mt-1">{fb.diagnosis.misconception.description}</p>
-            <p className="mt-1 text-sm text-muted-foreground">{fb.diagnosis.evidence}</p>
-          </section>
-        ) : null}
-        {fb.diagnosis?.type === 'prerequisite' ? (
-          <section className="rounded-lg border border-warning/40 bg-warning/10 p-4">
-            <h4 className="font-semibold">{t('fb.prereq')}: {fb.diagnosis.skill.name}</h4>
-            <p className="mt-1">{fb.diagnosis.evidence}</p>
-          </section>
-        ) : null}
+        {!fb.correct ? <ExplainMistake fb={fb} onNext={onNext} /> : null}
 
         {fb.intervention ? <Activity iv={fb.intervention} /> : null}
 
@@ -239,6 +228,62 @@ function Feedback({ fb, lang, onNext }) {
         <ReadAloud getText={() => speakParts.join('. ')} lang={lang} rate={settings.speechRate} />
       </CardFooter>
     </Card>
+  );
+}
+
+// Explain my mistake: why this answer is wrong, the idea behind it, a simpler
+// way in, and similar questions to practise. Built from the engine's diagnosis
+// and this device's history only.
+function ExplainMistake({ fb, onNext }) {
+  const { pack, state, now, setFocus } = useApp();
+  const [ex] = useState(() => explainMistake(pack, state, fb, now()));
+  if (!ex) return null;
+  const practise = (label, ids) => { setFocus({ label, ids: new Set(ids) }); onNext(); };
+  // Questions on the building block alone.
+  const prereqIds = ex.prerequisite ? pack.questions.filter((q) => q.skills.length === 1 && q.skills[0] === ex.prerequisite.id).map((q) => q.id) : [];
+  return (
+    <section aria-labelledby="explain-h" className="explain space-y-4 rounded-lg border border-warning/40 bg-warning/10 p-4">
+      <h4 id="explain-h" className="flex items-center gap-2 font-semibold"><SearchIcon className="size-4" aria-hidden="true" />{t('ex.title')}</h4>
+      {ex.yourAnswer ? (
+        <p className="text-sm"><strong>{t('ex.youAnswered')}</strong> <Rich text={ex.yourAnswer} /></p>
+      ) : null}
+      <div>
+        <p className="font-semibold">
+          {ex.kind === 'misconception' ? `${t('fb.likelyCause')}: ${ex.label}` : ex.kind === 'prerequisite' ? `${t('fb.prereq')}: ${ex.label}` : t('ex.whyWrong')}
+        </p>
+        <Rich as="p" text={ex.why} className="mt-1" />
+        {ex.history?.count > 1 ? (
+          <p className="mt-2 flex items-start gap-1.5 text-sm text-muted-foreground">
+            <RepeatIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            {t(ex.history.status === 'active' ? 'ex.recurring' : 'ex.recurringImproving', { n: ex.history.count })}
+          </p>
+        ) : null}
+      </div>
+      {ex.simpler.length ? (
+        <Collapsible>
+          <CollapsibleTrigger className="flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
+            <LightbulbIcon className="size-4" aria-hidden="true" />{t('ex.simpler')}
+          </CollapsibleTrigger>
+          <CollapsibleContent className="pt-2">
+            <ol className="list-decimal space-y-1 pl-5 text-sm">{ex.simpler.map((x, i) => <Rich as="li" key={i} text={x} />)}</ol>
+            {ex.example ? <p className="mt-2 text-sm italic"><strong className="not-italic">{t('fb.example')}:</strong> <Rich text={ex.example} /></p> : null}
+          </CollapsibleContent>
+        </Collapsible>
+      ) : null}
+      <p className="text-sm">{ex.check ? t('ex.checkNext') : t('ex.checkLater')}</p>
+      <div className="flex flex-wrap gap-2">
+        {ex.similar.length ? (
+          <Button type="button" variant="outline" size="sm" onClick={() => practise(ex.label ?? t('ex.similarLabel'), ex.similar)}>
+            <RepeatIcon />{t('ex.similar', { n: ex.similar.length })}
+          </Button>
+        ) : null}
+        {ex.prerequisite && prereqIds.length ? (
+          <Button type="button" variant="outline" size="sm" onClick={() => practise(ex.prerequisite.name, prereqIds)}>
+            <LayersIcon />{t('ex.revisePrereq', { skill: ex.prerequisite.name })}
+          </Button>
+        ) : null}
+      </div>
+    </section>
   );
 }
 

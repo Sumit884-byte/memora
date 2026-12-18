@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { cn } from 'cn';
 import {
   HouseIcon, BrainIcon, TargetIcon, ClipboardCheckIcon, TrendingUpIcon, UsersIcon, SettingsIcon,
-  MenuIcon, WifiIcon, WifiOffIcon, CloudCheckIcon, MoonIcon, SunIcon,
+  FlaskConicalIcon, MenuIcon, WifiIcon, WifiOffIcon, CloudCheckIcon, MoonIcon, SunIcon,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -12,11 +12,13 @@ import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { useApp, PACK_VIEWS } from './store.jsx';
 import { PackOptions } from './components/common.jsx';
+import { QuickJump, BackToTop } from './components/navigation.jsx';
 import { t, getLocale, LANGUAGES } from './lib/i18n.js';
 import { localizePack, packLocales } from '@/packs/registry.js';
 import { Today } from './views/Today.jsx';
 import { Learn } from './views/Learn.jsx';
 import { Practice } from './views/Practice.jsx';
+import { Explore } from './views/Explore.jsx';
 import { Notes } from './views/Notes.jsx';
 import { Tests } from './views/Tests.jsx';
 import { Progress } from './views/Progress.jsx';
@@ -27,6 +29,7 @@ const NAV = [
   { view: 'today', icon: HouseIcon },
   { view: 'learn', icon: BrainIcon },
   { view: 'practice', icon: TargetIcon },
+  { view: 'explore', icon: FlaskConicalIcon },
   { view: 'tests', icon: ClipboardCheckIcon },
   { view: 'progress', icon: TrendingUpIcon },
   { view: 'teacher', icon: UsersIcon },
@@ -223,6 +226,7 @@ export function App() {
             </Sheet>
             {PACK_VIEWS.has(view) ? <PackPicker /> : <div className="flex-1 lg:hidden"><Logo onPage /></div>}
             <div className="ml-auto flex items-center gap-2">
+              <QuickJump />
               <NetStatus />
               <ThemeToggle />
             </div>
@@ -236,6 +240,7 @@ export function App() {
           </main>
         </div>
       </div>
+      <BackToTop />
       <Toaster theme={isDark ? 'dark' : 'light'} position="bottom-right" />
     </TooltipProvider>
   );
@@ -245,6 +250,7 @@ function View({ view }) {
   switch (view) {
     case 'learn': return <Learn />;
     case 'practice': return <Practice />;
+    case 'explore': return <Explore />;
     case 'notes': return <Notes />;
     case 'tests': return <Tests />;
     case 'progress': return <Progress />;
