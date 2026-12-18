@@ -106,7 +106,10 @@ async function chat(apiKey, messages, signal) {
       messages,
       response_format: { type: 'json_object' },
       temperature: 0.4,
-      max_tokens: 16000,
+      // The router can pick a reasoning model; unlimited "thinking" used up the whole
+      // budget and cut the pack off. Low effort keeps some care and leaves room for the pack.
+      reasoning_effort: process.env.FIREWORKS_REASONING || 'low',
+      max_tokens: 32000,
     }),
   });
   if (!res.ok) {
@@ -115,6 +118,9 @@ async function chat(apiKey, messages, signal) {
   }
   const data = await res.json();
   const content = data.choices?.[0]?.message?.content ?? '';
+  if (data.choices?.[0]?.finish_reason === 'length') {
+    throw Object.assign(new Error('The AI draft was too long and got cut off. Try a narrower topic.'), { status: 502 });
+  }
   const json = content.slice(content.indexOf('{'), content.lastIndexOf('}') + 1);
   try {
     return { text: content, obj: JSON.parse(json) };
