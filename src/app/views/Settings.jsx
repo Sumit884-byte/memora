@@ -14,6 +14,7 @@ import { t, LANGUAGES } from '../lib/i18n.js';
 import { speech } from '../lib/a11y.js';
 import { focusId } from '../lib/text.js';
 import { PageHeader, ConfirmDialog } from '../components/common.jsx';
+import { StudentQrCard } from '../components/QrTransfer.jsx';
 
 export function Settings() {
   const { settings: s, locale, updateSettings, resetAll } = useApp();
@@ -119,6 +120,16 @@ export function Settings() {
             actionLabel={t('set.clearAll')}
             onConfirm={async () => { await resetAll(); focusId('main'); }}
           />
+        </CardContent>
+      </Card>
+
+      <Card className="mt-6">
+        <CardHeader>
+          <CardTitle><h3>Offline QR transfer</h3></CardTitle>
+          <CardDescription>Share an anonymous summary QR code with your teacher, or scan an assignment QR code with no internet.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <StudentQrCard />
         </CardContent>
       </Card>
     </div>

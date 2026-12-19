@@ -21,6 +21,7 @@ import { t } from '../lib/i18n.js';
 import { download, focusId, pct } from '../lib/text.js';
 import { SectionNav } from '../components/navigation.jsx';
 import { SectionTitle, FileButton, Board, BoardTitle, PackOptions, useLimit, SubjectFilter, matchesSubject } from '../components/common.jsx';
+import { TeacherQrPanel } from '../components/QrTransfer.jsx';
 
 const cohortCache = new Map();
 let lastSource = 'synthetic';
@@ -232,6 +233,11 @@ export function Teacher() {
           setChosen(res.pack.id);
           show({ ok: true, text: t('ai.ok', { topic: res.pack.topic }), list: res.warnings.length ? res.warnings : null });
         }} onFailed={(list) => show({ ok: false, text: t('ai.fail'), list })} />
+        <TeacherQrPanel
+          pack={entry?.pack ?? null}
+          onSummaryImported={async () => { setSource('imported'); await refreshSummaries(); }}
+          onPackInstalled={async (p) => { setChosen(p.id); show({ ok: true, text: t('teacher.imported.ok', { topic: p.topic }) }); }}
+        />
       </section>
     </div>
   );
