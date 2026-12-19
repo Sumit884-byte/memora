@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { cn } from 'cn';
 import {
   HouseIcon, BrainIcon, TargetIcon, ClipboardCheckIcon, TrendingUpIcon, UsersIcon, SettingsIcon,
-  FlaskConicalIcon, MenuIcon, WifiIcon, WifiOffIcon, CloudCheckIcon, MoonIcon, SunIcon,
+  FlaskConicalIcon, BarChart3Icon, MenuIcon, WifiIcon, WifiOffIcon, CloudCheckIcon, MoonIcon, SunIcon,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -24,6 +24,8 @@ import { Tests } from './views/Tests.jsx';
 import { Progress } from './views/Progress.jsx';
 import { Teacher } from './views/Teacher.jsx';
 import { Settings } from './views/Settings.jsx';
+import { Proof } from './views/Proof.jsx';
+import { ProfileSwitcher } from './components/ProfileSwitcher.jsx';
 
 const NAV = [
   { view: 'today', icon: HouseIcon },
@@ -33,6 +35,7 @@ const NAV = [
   { view: 'tests', icon: ClipboardCheckIcon },
   { view: 'progress', icon: TrendingUpIcon },
   { view: 'teacher', icon: UsersIcon },
+  { view: 'proof', icon: BarChart3Icon },
   { view: 'settings', icon: SettingsIcon },
 ];
 
@@ -227,6 +230,7 @@ export function App() {
             {PACK_VIEWS.has(view) ? <PackPicker /> : <div className="flex-1 lg:hidden"><Logo onPage /></div>}
             <div className="ml-auto flex items-center gap-2">
               <QuickJump />
+              <ProfileSwitcher />
               <NetStatus />
               <ThemeToggle />
             </div>
@@ -255,6 +259,7 @@ function View({ view }) {
     case 'tests': return <Tests />;
     case 'progress': return <Progress />;
     case 'teacher': return <Teacher />;
+    case 'proof': return <Proof />;
     case 'settings': return <Settings />;
     default: return <Today />;
   }

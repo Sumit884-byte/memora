@@ -75,7 +75,7 @@ export function BackToTop() {
   );
 }
 
-const PAGES = ['today', 'learn', 'practice', 'explore', 'notes', 'tests', 'progress', 'teacher', 'settings'];
+const PAGES = ['today', 'learn', 'practice', 'explore', 'notes', 'tests', 'progress', 'teacher', 'proof', 'settings'];
 const MAX_RESULTS = 12;
 
 /** Words in the query must all appear (in any order) in the text. */
